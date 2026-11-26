@@ -1,0 +1,169 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { portfolioContent, type Locale } from '../data/portfolio';
+import SiteHeader from './SiteHeader.astro';
+
+interface Props { locale: Locale }
+
+const { locale } = Astro.props;
+const fr = locale === 'fr';
+const alternatePath = fr ? '/en/articles/talos-linux/' : '/fr/articles/talos-linux/';
+const caseStudyPath = `/${locale}/projects/homelab/`;
+const { nav } = portfolioContent[locale];
+
+const copy = fr ? {
+  title: 'Passer mon homelab à Talos Linux',
+  description: 'Comment j’ai migré mon cluster Kubernetes d’Ubuntu vers Talos Linux, en commençant par ce portfolio.',
+  category: 'Retour d’expérience',
+  back: 'Retour à l’étude du homelab',
+  snapshot: 'État de la migration au 25 novembre 2026',
+  intro: 'Le 11 novembre 2026, j’ai déplacé ce portfolio d’un cluster Kubernetes sur Ubuntu vers un nouveau cluster Talos. J’ai gardé la même image conteneur pour que le test porte sur la plateforme et sur le routage. Le site était un bon premier candidat, car il ne dépend d’aucune base de données.',
+  sections: [
+    {
+      title: 'Ce que Talos change côté machines',
+      paragraphs: [
+        'Talos Linux est un système immuable conçu pour Kubernetes. L’administration des nœuds passe par l’API Talos et le client talosctl. La configuration déclarative décrit les paramètres de chaque machine, dont son rôle, son réseau et son disque d’installation.',
+        'Dans le homelab, Talos gère les machines et Flux continue de réconcilier les applications Kubernetes. J’ai préparé une liste explicite des applications à déployer sur le nouveau cluster afin de les transférer une par une. Le cluster Ubuntu est resté disponible pendant la transition.',
+      ],
+    },
+    {
+      title: 'Migrer le portfolio avant les services avec état',
+      paragraphs: [
+        'J’ai déployé le portfolio sur Talos, vérifié sa réponse avant d’y envoyer le trafic public, puis répété le retour vers Ubuntu. Après la bascule, j’ai comparé les réponses publiques à celles du site précédent et vérifié que Flux voyait le déploiement en bonne santé.',
+        'Une application qui écrit dans une base de données demande une autre préparation. Son retour arrière doit prendre en compte les écritures arrivées depuis la bascule. C’était une raison de commencer par un site statique et de tester le routage indépendamment de la restauration des données.',
+      ],
+    },
+    {
+      title: 'Deux nœuds Talos et un troisième à migrer',
+      paragraphs: [
+        'Le premier nœud Talos a accueilli le nouveau cluster. Le second, équipé d’une GTX 1080, l’a rejoint le 24 novembre. J’ai vérifié que Kubernetes voyait le GPU, exécuté un test d’inférence isolé avec Ollama et testé la lecture et l’écriture d’un volume NFS depuis les deux nœuds.',
+        'À ce stade, les deux membres etcd sont nécessaires au quorum. Le prochain jalon est de convertir la dernière machine Ubuntu et de l’ajouter comme troisième nœud du plan de contrôle. Cela permettra à etcd de tolérer la perte d’un membre, mais le NAS restera un point de dépendance partagé.',
+      ],
+    },
+  ],
+  docs: 'Documentation de Talos Linux',
+} : {
+  title: 'Moving my homelab to Talos Linux',
+  description: 'How I moved my Kubernetes homelab from Ubuntu to Talos Linux, starting with this portfolio.',
+  category: 'Field notes',
+  back: 'Back to the homelab case study',
+  snapshot: 'Migration status as of November 25, 2026',
+  intro: 'On November 11, 2026, I moved this portfolio from a Kubernetes cluster on Ubuntu to a new Talos cluster. I kept the same container image so I could test the platform and routing. The portfolio was a good first candidate because it has no database.',
+  sections: [
+    {
+      title: 'What Talos changes on each machine',
+      paragraphs: [
+        'Talos Linux is an immutable operating system built for Kubernetes. The Talos API and its talosctl client handle node administration. Declarative machine configuration describes settings such as the node role, network and installation disk.',
+        'In the homelab, Talos manages the machines and Flux continues to reconcile the Kubernetes applications. I used an explicit list of applications to deploy to the new cluster so I could move them one at a time. The Ubuntu cluster stayed available during the transition.',
+      ],
+    },
+    {
+      title: 'Move the portfolio before stateful services',
+      paragraphs: [
+        'I deployed the portfolio to Talos, checked its response before sending it public traffic and rehearsed switching back to Ubuntu. After the cutover, I compared the public responses with the previous site and checked that Flux reported a healthy deployment.',
+        'An application that writes to a database needs a different rollback plan. Any writes made since the cutover have to be accounted for. That was one reason to start with a static site and test routing independently of data recovery.',
+      ],
+    },
+    {
+      title: 'Two Talos nodes and one still to migrate',
+      paragraphs: [
+        'The first Talos node hosted the new cluster. The second, equipped with a GTX 1080, joined on November 24. I checked that Kubernetes could see the GPU, ran an isolated Ollama inference test and confirmed that both nodes could read and write to a test NFS volume.',
+        'At this stage, etcd quorum requires both members. The next milestone is to convert the last Ubuntu machine and join it as the third control-plane node. With three members, etcd can tolerate the loss of one. The NAS will remain a shared dependency.',
+      ],
+    },
+  ],
+  docs: 'Talos Linux documentation',
+};
+---
+
+<BaseLayout title={`${copy.title} | Tom Mendy`} description={copy.description} locale={locale} alternatePath={alternatePath}>
+  <SiteHeader locale={locale} nav={nav} alternatePath={alternatePath} />
+  <main id="content">
+    <article class="talos-article shell">
+      <header class="talos-hero">
+        <a class="back-link" href={caseStudyPath}><span aria-hidden="true">←</span>{copy.back}</a>
+        <p class="eyebrow">{copy.category}</p>
+        <h1>{copy.title}</h1>
+        <p class="talos-summary">{copy.description}</p>
+        <p class="talos-date"><time datetime="2026-11-25">{copy.snapshot}</time></p>
+      </header>
+
+      <div class="talos-body">
+        <p class="talos-intro">{copy.intro}</p>
+        {copy.sections.map(section => (
+          <section>
+            <h2>{section.title}</h2>
+            {section.paragraphs.map(paragraph => <p>{paragraph}</p>)}
+          </section>
+        ))}
+        <a class="text-link" href="https://docs.siderolabs.com/talos/">{copy.docs}<span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+  </main>
+</BaseLayout>
+
+<style>
+  .talos-article {
+    padding-block: clamp(28px, 6vw, 88px) var(--section-space);
+  }
+
+  .talos-hero {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: clamp(24px, 4vw, 48px);
+  }
+
+  .talos-hero .eyebrow {
+    margin-top: clamp(22px, 4vw, 54px);
+  }
+
+  .talos-hero h1 {
+    max-width: 16ch;
+    margin: 0;
+    color: var(--accent);
+    font-size: clamp(2.6rem, 8vw, 7.25rem);
+    font-weight: 800;
+    line-height: .98;
+    letter-spacing: -.055em;
+    text-wrap: balance;
+  }
+
+  .talos-summary {
+    max-width: 55ch;
+    margin: 1.25rem 0 .75rem;
+    font-size: clamp(1.05rem, 2.1vw, 1.4rem);
+    font-weight: 750;
+  }
+
+  .talos-date {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: .875rem;
+  }
+
+  .talos-body {
+    max-width: 65ch;
+    margin: clamp(24px, 5vw, 68px) auto 0;
+  }
+
+  .talos-intro {
+    margin: 0;
+    font-size: clamp(1.1rem, 2vw, 1.3rem);
+    font-weight: 700;
+  }
+
+  .talos-body section {
+    margin-block: 2.2rem;
+  }
+
+  .talos-body section h2 {
+    margin: 0;
+    font-size: clamp(1.45rem, 3vw, 2.25rem);
+    line-height: 1.15;
+    letter-spacing: -.04em;
+  }
+
+  .talos-body section p {
+    margin: .8rem 0;
+    color: var(--ink-soft);
+  }
+</style>

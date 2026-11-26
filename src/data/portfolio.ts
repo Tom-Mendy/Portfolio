@@ -73,7 +73,7 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
     metrics: [
       { value: '< 3 min', label: 'pour déployer, contre environ 10 minutes auparavant' },
       { value: '5 min', label: 'pour traiter une charge Java qui demandait environ 30 minutes' },
-      { value: '3 nœuds', label: 'dans mon cluster Kubernetes personnel' },
+      { value: '3 nœuds', label: 'dans mon homelab Kubernetes' },
       { value: 'CKAD', label: 'certification valide jusqu’en août 2028' },
     ],
     projects: {
@@ -86,7 +86,7 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
         {
           name: 'Homelab Kubernetes',
           eyebrow: 'Projet phare · personnel et public',
-          description: 'Un cluster de trois nœuds piloté par Flux et Helm. J’y gère l’ingress, les secrets, PostgreSQL, le stockage NFS, l’observabilité et les procédures de reprise.',
+          description: 'Un homelab de trois machines avec des applications Kubernetes pilotées par Flux et Helm. J’y gère l’ingress, les secrets, PostgreSQL, le stockage NFS, l’observabilité et les procédures de reprise.',
           tags: ['Kubernetes', 'Flux', 'Helm', 'Infisical', 'CloudNativePG'],
           repository: 'https://github.com/Tom-Mendy/homelab',
           caseStudy: '/fr/projects/homelab/',
@@ -186,7 +186,7 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
     metrics: [
       { value: '< 3 min', label: 'to deploy, down from roughly 10 minutes' },
       { value: '5 min', label: 'for a Java workload that previously took about 30 minutes' },
-      { value: '3 nodes', label: 'in my personal Kubernetes cluster' },
+      { value: '3 nodes', label: 'in my Kubernetes homelab' },
       { value: 'CKAD', label: 'certification valid through August 2028' },
     ],
     projects: {
@@ -199,7 +199,7 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
         {
           name: 'Kubernetes homelab',
           eyebrow: 'Featured project · personal and public',
-          description: 'A three-node cluster managed with Flux and Helm. I run ingress, secrets, PostgreSQL, shared NFS storage, observability and recovery procedures.',
+          description: 'A three-machine homelab with Kubernetes applications managed by Flux and Helm. I run ingress, secrets, PostgreSQL, shared NFS storage, observability and recovery procedures.',
           tags: ['Kubernetes', 'Flux', 'Helm', 'Infisical', 'CloudNativePG'],
           repository: 'https://github.com/Tom-Mendy/homelab',
           caseStudy: '/en/projects/homelab/',

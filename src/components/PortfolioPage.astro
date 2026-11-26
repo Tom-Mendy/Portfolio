@@ -4,88 +4,121 @@ import SiteHeader from './SiteHeader.astro';
 import ClusterDiagram from './ClusterDiagram.astro';
 
 interface Props { content: PortfolioContent }
+
 const { content } = Astro.props;
-const alternatePath = content.locale === 'fr' ? '/en/' : '/fr/';
-const cvLabel = content.locale === 'fr' ? 'Télécharger mon CV, PDF en français' : 'Download my CV, French PDF';
+const french = content.locale === 'fr';
+const alternatePath = french ? '/en/' : '/fr/';
+const cvLabel = french ? 'Télécharger mon CV, PDF en français' : 'Download my CV, French PDF';
+const [featured, ...projects] = content.projects.items;
 ---
 
 <SiteHeader locale={content.locale} nav={content.nav} alternatePath={alternatePath} home />
 
 <main id="content">
-  <section class="hero shell">
+  <section class="hero shell" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <p class="eyebrow">{content.hero.eyebrow}</p>
-      <h1>{content.hero.title}</h1>
+      <p class="hero-role">{content.hero.eyebrow}</p>
+      <h1 id="hero-title">Tom Mendy<span aria-hidden="true">.</span></h1>
+      <p class="hero-statement">{content.hero.title}</p>
       <p class="hero-intro">{content.hero.intro}</p>
-      <p class="availability"><span aria-hidden="true"></span>{content.hero.availability}</p>
       <div class="button-row">
-        <a class="button primary" href="mailto:contact@tom-mendy.com">{content.hero.contact}<span aria-hidden="true">↗</span></a>
+        <a class="button primary" href="#projects">{french ? 'Voir les projets' : 'View projects'}<span aria-hidden="true">↓</span></a>
         <a class="button secondary" href="/downloads/Tom-Mendy-CV-2027.pdf" download aria-label={cvLabel}>{content.hero.cv}<span aria-hidden="true">↓</span></a>
       </div>
       <div class="social-row">
-        <a href="https://github.com/Tom-Mendy" rel="me">GitHub <span aria-hidden="true">↗</span></a>
-        <a href="https://linkedin.com/in/tom-mendy" rel="me">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href="mailto:contact@tom-mendy.com">{content.hero.contact}</a>
+        <a href="https://github.com/Tom-Mendy" rel="me">GitHub</a>
+        <a href="https://linkedin.com/in/tom-mendy" rel="me">LinkedIn</a>
       </div>
     </div>
-    <div class="hero-visual">
-      <div class="visual-label"><span>git push</span><span>reconcile</span><span>running</span></div>
-      <ClusterDiagram label={content.hero.diagramLabel} />
+
+    <div class="hero-aside">
+      <figure class="hero-visual">
+        <img src="/homelab-illustration.webp" alt={french ? 'Trois mini-PC empilés dans un rack et reliés à un switch Ethernet.' : 'Three mini PCs in a rack, connected to an Ethernet switch.'} width="1100" height="826" fetchpriority="high" />
+        <figcaption>{french ? 'Homelab Kubernetes, illustration' : 'Kubernetes homelab, illustration'}</figcaption>
+      </figure>
+      <p class="availability"><span aria-hidden="true"></span>{content.hero.availability}</p>
     </div>
   </section>
 
-  <section class="metrics-band" aria-label={content.locale === 'fr' ? 'Chiffres clés' : 'Key figures'}>
-    <div class="shell metrics-grid">
-      {content.metrics.map((metric, index) => (
-        <article class="metric">
-          <span class="metric-index">0{index + 1}</span>
-          <strong>{metric.value}</strong>
-          <p>{metric.label}</p>
-        </article>
+  <section class="metrics-band shell" aria-label={french ? 'Chiffres clés' : 'Key figures'}>
+    <dl class="metrics-grid">
+      {content.metrics.map(metric => (
+        <div class="metric">
+          <dt>{metric.value}</dt>
+          <dd>{metric.label}</dd>
+        </div>
       ))}
-    </div>
+    </dl>
   </section>
 
-  <section class="section shell" id="projects">
+  <section class="section shell" id="projects" aria-labelledby="projects-title">
     <header class="section-heading">
-      <p class="eyebrow">{content.projects.eyebrow}</p>
-      <h2>{content.projects.title}</h2>
+      <div>
+        <p class="eyebrow">{content.projects.eyebrow}</p>
+        <h2 id="projects-title">{content.projects.title}</h2>
+      </div>
       <p>{content.projects.intro}</p>
     </header>
-    <div class="project-grid">
-      {content.projects.items.map((project, index) => (
-        <article class:list={['project-card', { featured: index === 0 }]}>
-          <div class="project-copy">
-            <p class="card-eyebrow">{project.eyebrow}</p>
+    <article class="featured-project">
+      <div class="featured-copy">
+        <p class="eyebrow">{featured.eyebrow}</p>
+        <h3>{featured.name}</h3>
+        <p>{featured.description}</p>
+        <ul class="tag-list" aria-label={french ? 'Technologies' : 'Technologies used'}>
+          {featured.tags.map(tag => <li>{tag}</li>)}
+        </ul>
+        <div class="button-row">
+          {featured.caseStudy && <a class="button primary" href={featured.caseStudy}>{content.projects.read}<span aria-hidden="true">↗</span></a>}
+          {featured.repository && <a class="text-link" href={featured.repository}>{content.projects.source}<span aria-hidden="true">↗</span></a>}
+        </div>
+        <a class="text-link featured-article-link" href={`/${content.locale}/articles/talos-linux/`}>
+          {french ? 'Lire le retour sur la migration Talos' : 'Read about the Talos migration'}<span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <div class="featured-visual">
+        <figure>
+          <ClusterDiagram label={content.hero.diagramLabel} />
+          <figcaption>{french ? 'Architecture avant la migration Talos' : 'Architecture before the Talos migration'}</figcaption>
+        </figure>
+      </div>
+    </article>
+    <div class="project-list">
+      {projects.map(project => (
+        <article class="project-entry">
+          <div>
+            <p class="eyebrow">{project.eyebrow}</p>
             <h3>{project.name}</h3>
+          </div>
+          <div class="project-description">
             <p>{project.description}</p>
-            <ul class="tag-list" aria-label="Technologies">
+            <ul class="tag-list" aria-label={french ? 'Technologies' : 'Technologies used'}>
               {project.tags.map(tag => <li>{tag}</li>)}
             </ul>
-            <div class="card-links">
-              {project.caseStudy && <a class="text-link" href={project.caseStudy}>{content.projects.read}<span aria-hidden="true">→</span></a>}
-              {project.repository && <a class="text-link muted" href={project.repository}>{content.projects.source}<span aria-hidden="true">↗</span></a>}
-            </div>
           </div>
-          {index === 0 && <div class="project-flow" aria-hidden="true"><span>Git</span><i></i><span>Flux</span><i></i><span>Helm</span><i></i><span>K8s</span></div>}
+          <div class="project-links">
+            {project.caseStudy && <a class="text-link" href={project.caseStudy}>{content.projects.read}<span aria-hidden="true">↗</span></a>}
+            {project.repository && <a class="text-link" href={project.repository}>{content.projects.source}<span aria-hidden="true">↗</span></a>}
+          </div>
         </article>
       ))}
     </div>
   </section>
 
-  <section class="section section-dark" id="experience">
+  <section class="section experience-section" id="experience" aria-labelledby="experience-title">
     <div class="shell experience-layout">
-      <header class="section-heading sticky-heading">
-        <p class="eyebrow">{content.experience.eyebrow}</p>
-        <h2>{content.experience.title}</h2>
+      <header class="section-heading">
+        <div>
+          <p class="eyebrow">{content.experience.eyebrow}</p>
+          <h2 id="experience-title">{content.experience.title}</h2>
+        </div>
       </header>
       <div class="timeline">
-        {content.experience.items.map((job, index) => (
+        {content.experience.items.map(job => (
           <article class="timeline-item">
-            <span class="timeline-number">0{index + 1}</span>
-            <div class="timeline-head">
-              <div><h3>{job.company}</h3><p>{job.role}</p></div>
-              <div class="timeline-meta"><time>{job.period}</time>{job.status && <span>{job.status}</span>}</div>
-            </div>
+            <p class="timeline-meta">{job.period}{job.status && <span>{job.status}</span>}</p>
+            <h3>{job.company}</h3>
+            <p class="timeline-role">{job.role}</p>
             <ul>{job.bullets.map(bullet => <li>{bullet}</li>)}</ul>
           </article>
         ))}
@@ -93,42 +126,48 @@ const cvLabel = content.locale === 'fr' ? 'Télécharger mon CV, PDF en françai
     </div>
   </section>
 
-  <section class="section shell" id="skills">
-    <header class="section-heading narrow">
-      <p class="eyebrow">{content.skills.eyebrow}</p>
-      <h2>{content.skills.title}</h2>
+  <section class="section shell" id="skills" aria-labelledby="skills-title">
+    <header class="section-heading">
+      <div>
+        <p class="eyebrow">{content.skills.eyebrow}</p>
+        <h2 id="skills-title">{content.skills.title}</h2>
+      </div>
     </header>
-    <div class="skills-grid">
-      {content.skills.groups.map((group, index) => (
-        <article class="skill-group">
-          <span>0{index + 1}</span>
-          <h3>{group.name}</h3>
-          <p>{group.items.join(' · ')}</p>
+    <div class="skills-layout">
+      <div class="skills-index">
+        {content.skills.groups.map(group => (
+          <article class="skill-group">
+            <h3>{group.name}</h3>
+            <ul class="tag-list">
+              {group.items.map(item => <li>{item}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+      <div class="credentials">
+        <article class="credential certification">
+          <p class="eyebrow">{content.profile.certificationLabel}</p>
+          <p class="certification-mark" aria-hidden="true">CKAD</p>
+          <h3>{content.profile.certificationTitle}</h3>
+          <p>{content.profile.certificationDetail}</p>
         </article>
-      ))}
-    </div>
-    <div class="credentials-grid">
-      <article class="credential accent-card" data-watermark="CKAD">
-        <p>{content.profile.certificationLabel}</p>
-        <h3>{content.profile.certificationTitle}</h3>
-        <span>{content.profile.certificationDetail}</span>
-      </article>
-      <article class="credential">
-        <p>{content.profile.educationLabel}</p>
-        <h3>{content.profile.educationTitle}</h3>
-        <span>{content.profile.educationDetail}</span>
-      </article>
-      <article class="credential">
-        <p>{content.profile.languageLabel}</p>
-        <h3>{content.profile.languageDetail}</h3>
-      </article>
+        <article class="credential">
+          <p class="eyebrow">{content.profile.educationLabel}</p>
+          <h3>{content.profile.educationTitle}</h3>
+          <p>{content.profile.educationDetail}</p>
+        </article>
+        <article class="credential">
+          <p class="eyebrow">{content.profile.languageLabel}</p>
+          <h3>{content.profile.languageDetail}</h3>
+        </article>
+      </div>
     </div>
   </section>
 
-  <section class="contact-section" id="contact">
+  <section class="contact-section" id="contact" aria-labelledby="contact-title">
     <div class="shell contact-inner">
       <p class="eyebrow">{content.contact.eyebrow}</p>
-      <h2>{content.contact.title}</h2>
+      <h2 id="contact-title">{content.contact.title}</h2>
       <p>{content.contact.body}</p>
       <div class="button-row">
         <a class="button light" href="mailto:contact@tom-mendy.com">{content.contact.email}<span aria-hidden="true">↗</span></a>
@@ -141,6 +180,6 @@ const cvLabel = content.locale === 'fr' ? 'Télécharger mon CV, PDF en françai
 <footer class="site-footer">
   <div class="shell footer-inner">
     <p>{content.footer}</p>
-    <div><a href="mailto:contact@tom-mendy.com">contact@tom-mendy.com</a><a href="#content">{content.locale === 'fr' ? 'Haut de page ↑' : 'Back to top ↑'}</a></div>
+    <div><a href="mailto:contact@tom-mendy.com">contact@tom-mendy.com</a><a href="#content">{french ? 'Haut de page ↑' : 'Back to top ↑'}</a></div>
   </div>
 </footer>
