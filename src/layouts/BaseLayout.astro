@@ -36,6 +36,22 @@ const structuredDataJson = structuredData
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#f0eff9" />
+    <script is:inline>
+      {
+        let savedTheme;
+        try {
+          savedTheme = localStorage.getItem('portfolio-theme');
+        } catch {
+          // The light theme is available without storage.
+        }
+        if (savedTheme === 'auto' || savedTheme === 'dark') {
+          document.documentElement.dataset.theme = savedTheme;
+          if (savedTheme === 'dark' || matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.querySelector('meta[name="theme-color"]').content = '#15152e';
+          }
+        }
+      }
+    </script>
     <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
     <link rel="icon" type="image/x-icon" sizes="64x64" href="/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />

@@ -1,4 +1,5 @@
 ---
+import ThemePicker from './ThemePicker.astro';
 import type { Locale, PortfolioContent } from '../data/portfolio';
 
 interface Props {
@@ -27,9 +28,12 @@ const anchor = (id: string) => home ? `#${id}` : `${homePath}#${id}`;
       <a href={anchor('skills')}>{nav.skills}</a>
       <a href={anchor('contact')}>{nav.contact}</a>
     </nav>
-    <a class="language-link" href={alternatePath} hreflang={alternateLocale} lang={alternateLocale}>
-      {nav.language}
-      <span aria-hidden="true">↗</span>
-    </a>
+    <div class="header-actions">
+      <ThemePicker locale={locale} />
+      <a class="language-link" href={alternatePath} hreflang={alternateLocale} lang={alternateLocale}>
+        {nav.language}
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
   </div>
 </header>

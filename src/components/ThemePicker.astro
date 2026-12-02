@@ -1,0 +1,55 @@
+---
+import type { Locale } from '../data/portfolio';
+
+interface Props {
+  locale: Locale;
+}
+
+const french = Astro.props.locale === 'fr';
+---
+
+<select data-theme-picker hidden aria-label={french ? 'Thème' : 'Theme'}>
+  <option value="auto">Auto</option>
+  <option value="light" selected>{french ? 'Clair' : 'Light'}</option>
+  <option value="dark">{french ? 'Sombre' : 'Dark'}</option>
+</select>
+
+<script>
+  const root = document.documentElement;
+  const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+  const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+
+  function updateThemeColor() {
+    const theme = root.dataset.theme;
+    const dark = theme === 'dark' || (theme === 'auto' && systemTheme.matches);
+    if (themeColor) themeColor.content = dark ? '#15152e' : '#f0eff9';
+  }
+
+  for (const picker of document.querySelectorAll<HTMLSelectElement>('[data-theme-picker]')) {
+    picker.value = root.dataset.theme ?? 'light';
+    picker.hidden = false;
+    picker.addEventListener('change', () => {
+      root.dataset.theme = picker.value;
+      updateThemeColor();
+      try {
+        localStorage.setItem('portfolio-theme', picker.value);
+      } catch {
+        // The current page still reflects the selection.
+      }
+    });
+  }
+
+  systemTheme.addEventListener('change', updateThemeColor);
+</script>
+
+<style>
+  select {
+    min-height: 36px;
+    padding-inline: .35rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--paper);
+    color: var(--ink);
+    font: 750 .8rem var(--sans);
+  }
+</style>
