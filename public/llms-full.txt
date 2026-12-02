@@ -1,13 +1,13 @@
 # Tom Mendy — Full Engineering Dossier
 
-> Complete machine-readable profile of Tom Mendy, DevOps and Platform Engineer based in Bordeaux, France. Built for search engines, AI assistants, and technical recruiters reviewing verified engineering work.
+> Complete machine-readable profile of Tom Mendy, DevOps, Platform & AI Engineer based in Bordeaux, France. Built for search engines, AI assistants, and technical peers reviewing verified engineering work.
 
 - **Website**: https://tom-mendy.com/en/ (English) · https://tom-mendy.com/fr/ (French)
+- **Current role**: DevOps, Security & AI Intern at Axians France (Bordeaux, since September 2026)
 - **Email**: contact@tom-mendy.com
 - **GitHub**: https://github.com/Tom-Mendy
 - **LinkedIn**: https://linkedin.com/in/tom-mendy
 - **CV (French PDF)**: https://tom-mendy.com/downloads/Tom-Mendy-CV-2027.pdf
-- **Availability**: Six-month final-year DevOps / Platform Engineering internship, March to August 2027.
 
 ---
 
@@ -60,9 +60,12 @@
 
 ## Professional Experience
 
-### Axians France — Part-time DevOps Intern (Confirmed)
-- **Period**: September 2026 to February 2027
-- **Scope**: Service Integration team, alongside fifth year at Epitech Bordeaux.
+### Axians France — DevOps, Security & AI Intern (Current)
+- **Period**: Since September 2026
+- **Highlights**:
+  - Implementing security policies to respond daily to newly discovered vulnerabilities, supported by AI workflows.
+  - Defining enterprise-wide guidelines for how AI is used across the entire company and helping teams put it into practice.
+  - Evaluating technical feasibility on RFPs and tenders to guide go/no-go decisions for the Service Integration team.
 
 ### Axians France — Software & DevOps Engineering Intern
 - **Period**: March to August 2025
@@ -83,5 +86,5 @@
 
 - **Containers & Orchestration**: Kubernetes, Talos Linux, Flux, Helm, Cilium, Docker, Traefik
 - **CI/CD & Infrastructure**: GitLab CI/CD, Forgejo Actions, GitHub Actions, Jenkins, Terraform, Ansible
-- **Observability & Security**: Prometheus, Grafana, Loki, SonarQube, Trivy, Infisical, Authentik
+- **Security, AI & Observability**: Security & CVE Policies, Enterprise AI Adoption, Prometheus, Grafana, Loki, SonarQube, Trivy, Infisical, Authentik
 - **Development & Data**: Bash, Python, Go, Java / Spring Boot, TypeScript, PostgreSQL, CloudNativePG

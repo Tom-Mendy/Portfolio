@@ -67,18 +67,18 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
   fr: {
     locale: 'fr',
     meta: {
-      title: 'Tom Mendy | DevOps & Platform Engineer',
-      description: 'Portfolio de Tom Mendy, étudiant Epitech certifié CKAD, à la recherche d’un stage de fin d’études DevOps ou Platform Engineering en 2027.',
+      title: 'Tom Mendy | DevOps, Platform & AI Engineer',
+      description: 'Portfolio de Tom Mendy, étudiant en 5e année à Epitech Bordeaux et certifié CKAD, en poste chez Axians France sur la sécurité, l’adoption de l’IA et les plateformes Kubernetes.',
     },
     nav: { work: 'Projets', experience: 'Expérience', skills: 'Compétences', contact: 'Contact', language: 'English' },
     hero: {
-      eyebrow: 'DevOps / Platform Engineer · Bordeaux',
-      title: 'Je rends les déploiements plus courts et les systèmes plus prévisibles.',
-      intro: 'En 5e année à Epitech et certifié CKAD. J’ai travaillé sur les pipelines CI/CD, Kubernetes et l’observabilité en entreprise et sur mon cluster Talos Linux.',
-      availability: 'Stage de fin d’études · 6 mois · mars à août 2027',
+      eyebrow: 'DevOps · Platform · Sécurité & IA · Bordeaux',
+      title: 'Je construis des plateformes résilientes et je déploie l’IA en production.',
+      intro: 'En 5e année à Epitech et certifié CKAD. Chez Axians France, je définis les usages de l’IA à l’échelle de l’entreprise, je renforce la sécurité face aux vulnérabilités quotidiennes et j’exploite mon cluster Talos Linux en GitOps.',
+      availability: 'En poste · DevOps, Sécurité & IA chez Axians France · Bordeaux',
       contact: 'Me contacter',
       cv: 'Télécharger mon CV',
-      diagramLabel: 'Schéma montrant un changement Git traversant Forgejo Actions et Flux vers un cluster Talos Linux à trois nœuds control-plane, avec Cilium, CloudNativePG, Infisical et Prometheus.',
+      diagramLabel: 'Explorateur 3D interactif du cluster Talos Linux à trois nœuds control-plane avec Cilium, Flux, CloudNativePG, Infisical et les pods en cours d’exécution.',
     },
     metrics: [
       { value: '< 3 min', label: 'pour déployer, contre environ 10 minutes auparavant' },
@@ -130,14 +130,18 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
     },
     experience: {
       eyebrow: 'Expérience',
-      title: 'Automatiser, mesurer, recommencer.',
+      title: 'Sécuriser, automatiser, déployer l’IA.',
       items: [
         {
           company: 'Axians France',
-          role: 'Stage DevOps à temps partiel',
-          period: 'sept. 2026 à févr. 2027',
-          status: 'Stage confirmé',
-          bullets: ['Mission au sein de l’équipe Intégration de Services, en parallèle de la 5e année à Epitech.'],
+          role: 'Stagiaire DevOps, Sécurité & IA',
+          period: 'depuis sept. 2026',
+          status: 'En cours',
+          bullets: [
+            'Mise en place de politiques de sécurité pour répondre au quotidien aux vulnérabilités détectées, en s’appuyant sur l’IA.',
+            'Définition du cadre et des usages de l’IA à l’échelle de toute l’entreprise, et accompagnement de sa mise en application auprès des équipes.',
+            'Analyse de faisabilité technique sur des appels d’offres afin d’éclairer les décisions de l’équipe Intégration de Services.',
+          ],
         },
         {
           company: 'Axians France',
@@ -166,7 +170,7 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       groups: [
         { name: 'Conteneurs et orchestration', items: ['Kubernetes', 'Talos Linux', 'Flux', 'Helm', 'Cilium', 'Docker', 'Traefik'] },
         { name: 'CI/CD et infrastructure', items: ['GitLab CI/CD', 'Forgejo Actions', 'GitHub Actions', 'Jenkins', 'Terraform', 'Ansible'] },
-        { name: 'Observabilité et sécurité', items: ['Prometheus', 'Grafana', 'Loki', 'SonarQube', 'Trivy', 'Infisical', 'Authentik'] },
+        { name: 'Sécurité, IA et observabilité', items: ['Politiques sécurité & CVE', 'Adoption IA entreprise', 'Prometheus', 'Grafana', 'Loki', 'SonarQube', 'Trivy', 'Infisical', 'Authentik'] },
         { name: 'Développement et données', items: ['Bash', 'Python', 'Go', 'Java / Spring Boot', 'TypeScript', 'PostgreSQL', 'CloudNativePG'] },
       ],
     },
@@ -181,9 +185,9 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       languageDetail: 'Français natif · anglais professionnel B2',
     },
     contact: {
-      eyebrow: 'Mars 2027',
-      title: 'Je cherche une équipe qui traite la plateforme comme un produit.',
-      body: 'Je suis disponible pour un stage de fin d’études de six mois, de mars à août 2027. Le plus simple est de m’écrire directement.',
+      eyebrow: 'Échanger',
+      title: 'Parlons plateforme, sécurité ou IA.',
+      body: 'Actuellement en poste chez Axians France à Bordeaux sur les sujets DevOps, sécurité et adoption de l’IA. Toujours partant pour échanger sur Kubernetes, GitOps ou vos enjeux techniques.',
       email: 'Écrire un e-mail',
       copyEmail: 'Copier l’adresse',
       copied: 'Adresse copiée',
@@ -194,18 +198,18 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
   en: {
     locale: 'en',
     meta: {
-      title: 'Tom Mendy | DevOps & Platform Engineer',
-      description: 'Tom Mendy’s portfolio. Epitech student and CKAD-certified engineer seeking a six-month DevOps or Platform Engineering internship in 2027.',
+      title: 'Tom Mendy | DevOps, Platform & AI Engineer',
+      description: 'Tom Mendy’s portfolio. Fifth-year Epitech student and CKAD-certified engineer at Axians France working on security policies, enterprise AI adoption, and Kubernetes platforms.',
     },
     nav: { work: 'Projects', experience: 'Experience', skills: 'Skills', contact: 'Contact', language: 'Français' },
     hero: {
-      eyebrow: 'DevOps / Platform Engineer · Bordeaux, France',
-      title: 'I make deployments shorter and systems more predictable.',
-      intro: 'I’m a fifth-year Epitech student and a Certified Kubernetes Application Developer. I work on CI/CD, Kubernetes and observability in industry and on my Talos Linux cluster.',
-      availability: 'Final-year internship · 6 months · March to August 2027',
+      eyebrow: 'DevOps · Platform · Security & AI · Bordeaux',
+      title: 'I build resilient platforms and bring AI into everyday engineering.',
+      intro: 'Fifth-year Epitech student and Certified Kubernetes Application Developer. At Axians France, I define company-wide AI usage, build security policies against daily vulnerabilities, and operate my GitOps Talos Linux cluster.',
+      availability: 'Currently · DevOps, Security & AI at Axians France · Bordeaux',
       contact: 'Contact me',
       cv: 'Download my CV',
-      diagramLabel: 'Diagram showing a Git change moving through Forgejo Actions and Flux into a three-node Talos Linux control-plane cluster backed by Cilium, CloudNativePG, Infisical and Prometheus.',
+      diagramLabel: 'Interactive 3D explorer of the three-node Talos Linux control-plane cluster showing Cilium, Flux, CloudNativePG, Infisical, and live running pods.',
     },
     metrics: [
       { value: '< 3 min', label: 'to deploy, down from roughly 10 minutes' },
@@ -257,14 +261,18 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
     },
     experience: {
       eyebrow: 'Experience',
-      title: 'Automate, measure, repeat.',
+      title: 'Secure, automate, operationalise AI.',
       items: [
         {
           company: 'Axians France',
-          role: 'Part-time DevOps intern',
-          period: 'Sep. 2026 to Feb. 2027',
-          status: 'Confirmed placement',
-          bullets: ['Joining the Service Integration team alongside my fifth year at Epitech.'],
+          role: 'DevOps, Security & AI Intern',
+          period: 'since Sep. 2026',
+          status: 'Current',
+          bullets: [
+            'Implementing security policies to respond daily to newly discovered vulnerabilities, supported by AI workflows.',
+            'Defining enterprise-wide guidelines for how AI is used across the entire company and helping teams put it into practice.',
+            'Evaluating technical feasibility on RFPs and tenders to guide go/no-go decisions for the Service Integration team.',
+          ],
         },
         {
           company: 'Axians France',
@@ -293,7 +301,7 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       groups: [
         { name: 'Containers and orchestration', items: ['Kubernetes', 'Talos Linux', 'Flux', 'Helm', 'Cilium', 'Docker', 'Traefik'] },
         { name: 'CI/CD and infrastructure', items: ['GitLab CI/CD', 'Forgejo Actions', 'GitHub Actions', 'Jenkins', 'Terraform', 'Ansible'] },
-        { name: 'Observability and security', items: ['Prometheus', 'Grafana', 'Loki', 'SonarQube', 'Trivy', 'Infisical', 'Authentik'] },
+        { name: 'Security, AI and observability', items: ['Security & CVE Policies', 'Enterprise AI Adoption', 'Prometheus', 'Grafana', 'Loki', 'SonarQube', 'Trivy', 'Infisical', 'Authentik'] },
         { name: 'Development and data', items: ['Bash', 'Python', 'Go', 'Java / Spring Boot', 'TypeScript', 'PostgreSQL', 'CloudNativePG'] },
       ],
     },
@@ -308,9 +316,9 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       languageDetail: 'Native French · professional English B2',
     },
     contact: {
-      eyebrow: 'March 2027',
-      title: 'I am looking for a team that treats its platform as a product.',
-      body: 'I am available for a six-month final-year internship from March to August 2027. Email is the quickest way to reach me.',
+      eyebrow: 'Get in touch',
+      title: 'Let’s talk platforms, security, or AI.',
+      body: 'Currently working at Axians France in Bordeaux across DevOps, security policies, and enterprise AI adoption. Always glad to discuss Kubernetes, GitOps, or engineering challenges.',
       email: 'Send an email',
       copyEmail: 'Copy email',
       copied: 'Email copied',

@@ -2,7 +2,7 @@
 import type { PortfolioContent } from '../data/portfolio';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
-import HomelabExplorer from './HomelabExplorer.astro';
+import Cluster3DExplorer from './Cluster3DExplorer.astro';
 
 interface Props { content: PortfolioContent }
 
@@ -11,18 +11,40 @@ const french = content.locale === 'fr';
 const alternatePath = french ? '/en/' : '/fr/';
 const cvLabel = french ? 'Télécharger mon CV, PDF en français' : 'Download my CV, French PDF';
 const [featured, ...projects] = content.projects.items;
-const asciiBackdrop = [
-  ':: 44.8378N 0.5792W :: talos.v1.14.6 :: k8s.v1.37.1 :: etcd.quorum[3/3] :: cilium.ebpf ::',
-  '++ flux.reconcile(kustomizations=30, helmreleases=9) :: cnpg.clusters=13x2 :: nfs-k8s ::',
-  '-- gitleaks.ok :: kubeconform.strict :: sunday.talos-maintenance :: ckad.2028 --------',
-].join('\n');
+
+const tickerItems = french
+  ? [
+      'TALOS LINUX v1.14',
+      'KUBERNETES v1.37 HA',
+      'QUORUM ETCD 3/3',
+      'CILIUM eBPF',
+      'FLUX GITOPS',
+      '13× CLOUDNATIVEPG',
+      'POLITIQUES SÉCURITÉ & IA',
+      'ADOPTION IA ENTREPRISE',
+      'CKAD 2028',
+    ]
+  : [
+      'TALOS LINUX v1.14',
+      'KUBERNETES v1.37 HA',
+      '3/3 ETCD QUORUM',
+      'CILIUM eBPF',
+      'FLUX GITOPS',
+      '13× CLOUDNATIVEPG',
+      'AI SECURITY POLICIES',
+      'ENTERPRISE AI ADOPTION',
+      'CKAD 2028',
+    ];
 ---
 
 <SiteHeader locale={content.locale} nav={content.nav} alternatePath={alternatePath} home />
 
 <main id="content">
   <section class="hero-stage" aria-labelledby="hero-title">
-    <pre class="hero-ascii" aria-hidden="true">{asciiBackdrop}</pre>
+    <div class="hero-bg-layer" aria-hidden="true">
+      <canvas class="hero-ascii-canvas" data-hero-canvas></canvas>
+    </div>
+
     <div class="shell hero-telemetry" aria-hidden="true">
       <span class="telemetry-item">
         <span class="telemetry-index">00</span>
@@ -30,20 +52,21 @@ const asciiBackdrop = [
       </span>
       <span class="telemetry-item telemetry-cluster">
         <span class="telemetry-pulse"></span>
-        <span>TALOS v1.14 · K8s v1.37 · 3/3 ETCD</span>
+        <span>TALOS v1.14 · K8s v1.37 · 3/3 ETCD · 3D LIVE</span>
       </span>
     </div>
-    <div class="hero shell">
-      <div class="hero-copy">
+
+    <div class="hero-split shell">
+      <div class="hero-editorial">
         <p class="hero-role">{content.hero.eyebrow}</p>
         <h1 id="hero-title">Tom Mendy<span aria-hidden="true">.</span></h1>
+        <p class="availability"><span aria-hidden="true"></span>{content.hero.availability}</p>
         <p class="hero-statement">{content.hero.title}</p>
         <p class="hero-intro">{content.hero.intro}</p>
         <div class="button-row">
           <a class="button primary" href="#projects">{french ? 'Voir les projets' : 'View projects'}<span class="btn-arrow is-down" aria-hidden="true">↓</span></a>
           <a class="button secondary" href="/downloads/Tom-Mendy-CV-2027.pdf" download aria-label={cvLabel}>{content.hero.cv}<span class="btn-arrow is-down" aria-hidden="true">↓</span></a>
         </div>
-        <p class="availability"><span aria-hidden="true"></span>{content.hero.availability}</p>
         <div class="social-row">
           <a href="mailto:contact@tom-mendy.com">{content.hero.contact}</a>
           <a href="https://github.com/Tom-Mendy" rel="me">GitHub</a>
@@ -51,16 +74,27 @@ const asciiBackdrop = [
         </div>
       </div>
 
-      <div class="hero-aside">
-        <HomelabExplorer locale={content.locale} label={content.hero.diagramLabel} />
+      <div class="hero-universe" id="cluster-universe">
+        <Cluster3DExplorer locale={content.locale} variant="hero" />
       </div>
     </div>
   </section>
 
+  <div class="ticker-band" aria-hidden="true">
+    <div class="ticker-track">
+      {[...tickerItems, ...tickerItems].map(item => (
+        <span class="ticker-item">
+          <span class="ticker-dot"></span>
+          {item}
+        </span>
+      ))}
+    </div>
+  </div>
+
   <section class="metrics-band shell" aria-label={french ? 'Chiffres clés' : 'Key figures'}>
     <dl class="metrics-grid">
       {content.metrics.map((metric, idx) => (
-        <div class="metric">
+        <div class="metric" data-spotlight>
           <span class="metric-index" aria-hidden="true">0{idx + 1}</span>
           <dt>{metric.value}</dt>
           <dd>{metric.label}</dd>
@@ -77,7 +111,7 @@ const asciiBackdrop = [
       </div>
       <p>{content.projects.intro}</p>
     </header>
-    <article class="featured-project reveal">
+    <article class="featured-project reveal" data-spotlight data-tilt>
       <div class="featured-copy">
         <p class="eyebrow">{featured.eyebrow}</p>
         <h3>{featured.name}</h3>
@@ -97,7 +131,7 @@ const asciiBackdrop = [
         </figure>
       </div>
     </article>
-    <a class="field-note reveal" href={`/${content.locale}/articles/talos-linux/`}>
+    <a class="field-note reveal" data-spotlight href={`/${content.locale}/articles/talos-linux/`}>
       <span class="field-note-label">{french ? 'Retour d’expérience · déc. 2026' : 'Field notes · Dec 2026'}</span>
       <span>
         <strong>{french ? 'Migrer le homelab vers Talos Linux' : 'Moving the homelab to Talos Linux'}</strong>
@@ -107,7 +141,7 @@ const asciiBackdrop = [
     </a>
     <div class="project-list">
       {projects.map((project, index) => (
-        <article class="project-entry reveal">
+        <article class="project-entry reveal" data-spotlight>
           <div>
             <p class="eyebrow"><span class="entry-index" aria-hidden="true">0{index + 2}</span> {project.eyebrow}</p>
             <h3>{project.name}</h3>
@@ -176,7 +210,7 @@ const asciiBackdrop = [
         ))}
       </div>
       <div class="credentials reveal">
-        <article class="credential certification">
+        <article class="credential certification" data-spotlight data-tilt>
           <p class="eyebrow">{content.profile.certificationLabel}</p>
           <p class="certification-mark" aria-hidden="true">CKAD</p>
           <h3>{content.profile.certificationTitle}</h3>

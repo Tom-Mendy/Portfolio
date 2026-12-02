@@ -1,16 +1,17 @@
 # Tom Mendy
 
-> Bilingual portfolio of Tom Mendy, a DevOps and Platform Engineer based in Bordeaux, France. Fifth-year Epitech Bordeaux student and Linux Foundation Certified Kubernetes Application Developer (CKAD, valid through August 2028), seeking a six-month final-year internship from March to August 2027.
+> Bilingual portfolio of Tom Mendy, a DevOps, Platform & AI Engineer based in Bordeaux, France. Fifth-year Epitech Bordeaux student and Linux Foundation Certified Kubernetes Application Developer (CKAD, valid through August 2028), currently at Axians France working on AI-assisted security policies, company-wide AI adoption, and RFP technical feasibility.
 
 - Location: Bordeaux, France
+- Current role: DevOps, Security & AI Intern at Axians France
 - Contact: contact@tom-mendy.com
 - Languages: French (native), English (professional B2)
 - Full dossier: [llms-full.txt](https://tom-mendy.com/llms-full.txt)
 
 ## Key Pages (HTML & Markdown Mirrors)
 
-- [Portfolio (English)](https://tom-mendy.com/en/) ([Markdown](https://tom-mendy.com/en/index.md)): Overview, verified delivery metrics, featured infrastructure projects, experience timeline, skills, and contact details.
-- [Portfolio (Français)](https://tom-mendy.com/fr/) ([Markdown](https://tom-mendy.com/fr/index.md)): Version française complète du portfolio, métriques, projets, expériences, compétences et contact.
+- [Portfolio (English)](https://tom-mendy.com/en/) ([Markdown](https://tom-mendy.com/en/index.md)): Interactive 3D Talos cluster explorer, verified delivery metrics, featured infrastructure projects, experience timeline, skills, and contact details.
+- [Portfolio (Français)](https://tom-mendy.com/fr/) ([Markdown](https://tom-mendy.com/fr/index.md)): Version française complète du portfolio, explorateur 3D du cluster Talos, métriques, projets, expériences, compétences et contact.
 - [Kubernetes Homelab Case Study (EN)](https://tom-mendy.com/en/projects/homelab/) ([Markdown](https://tom-mendy.com/en/projects/homelab.md)): Three-node Talos Linux v1.14 / Kubernetes v1.37 HA control-plane cluster, Cilium, MetalLB, Traefik, Forgejo Actions CI gates, Flux (30 Kustomizations, 9 HelmReleases), Harbor, Authentik SSO, Infisical runtime secrets, 13 replicated CloudNativePG clusters, Synology NFS storage, and automated Sunday upgrades.
 - [Étude de cas Homelab Kubernetes (FR)](https://tom-mendy.com/fr/projects/homelab/) ([Markdown](https://tom-mendy.com/fr/projects/homelab.md)): Architecture détaillée du cluster Talos Linux à trois nœuds control-plane HA, Cilium, chaîne GitOps Flux, 13 clusters PostgreSQL CNPG répliqués, Infisical, stockage NFS et maintenance hebdomadaire automatisée.
 - [Whanos CI/CD Case Study (EN)](https://tom-mendy.com/en/projects/whanos/) ([Markdown](https://tom-mendy.com/en/projects/whanos.md)): Jenkins build and deployment platform supporting 8 languages, Terraform/Ansible/Kubespray provisioning on Linode, GHCR publishing, and optional Kubernetes deployment via `whanos.yml`.
@@ -22,6 +23,6 @@
 
 - [Tom-Mendy/homelab](https://github.com/Tom-Mendy/homelab): Public GitOps Talos Linux / Kubernetes homelab repository, Helm charts, CI validation scripts, and operational runbooks.
 - [Tom-Mendy/Whanos](https://github.com/Tom-Mendy/Whanos): Jenkins Job DSL, 8-language build pipeline, Terraform/Ansible provisioning, and Kubernetes manifest generator.
-- [CV (French PDF)](https://tom-mendy.com/downloads/Tom-Mendy-CV-2027.pdf): Curriculum Vitae for 2027 final-year internship applications.
+- [CV (French PDF)](https://tom-mendy.com/downloads/Tom-Mendy-CV-2027.pdf): Curriculum Vitae.
 - [GitHub Profile](https://github.com/Tom-Mendy): Public repositories and contributions.
 - [LinkedIn Profile](https://linkedin.com/in/tom-mendy): Professional profile and experience history.

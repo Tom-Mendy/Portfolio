@@ -38,10 +38,10 @@ export function createProfilePageStructuredData(locale: Locale, description: str
         url: pageUrl,
         email: 'mailto:contact@tom-mendy.com',
         image: `${SITE_URL}/social-card.png`,
-        jobTitle: french ? 'Ingénieur DevOps et Platform Engineer' : 'DevOps and Platform Engineer',
+        jobTitle: french ? 'Ingénieur DevOps, Plateforme & IA' : 'DevOps, Platform & AI Engineer',
         description: french
-          ? 'Ingénieur DevOps et Platform Engineer basé à Bordeaux, étudiant en 5e année à Epitech Bordeaux et certifié CKAD (Linux Foundation), spécialisé en Kubernetes, GitOps, CI/CD et observabilité.'
-          : 'DevOps and Platform Engineer based in Bordeaux, France. Fifth-year Epitech Bordeaux student and Linux Foundation CKAD-certified engineer focused on Kubernetes, GitOps, CI/CD, and observability.',
+          ? 'Ingénieur DevOps, Plateforme et IA basé à Bordeaux, étudiant en 5e année à Epitech Bordeaux et certifié CKAD (Linux Foundation), en poste chez Axians France sur les politiques de sécurité, l’adoption de l’IA en entreprise et Kubernetes.'
+          : 'DevOps, Platform & AI Engineer based in Bordeaux, France. Fifth-year Epitech Bordeaux student and Linux Foundation CKAD-certified engineer at Axians France focused on security policies, enterprise AI adoption, Kubernetes, and GitOps.',
         address: {
           '@type': 'PostalAddress',
           addressLocality: 'Bordeaux',
@@ -74,6 +74,8 @@ export function createProfilePageStructuredData(locale: Locale, description: str
           'CloudNativePG',
           'DevOps',
           'Platform Engineering',
+          'Security Policies',
+          'Enterprise AI Adoption',
           'GitOps',
           'Flux',
           'Helm',

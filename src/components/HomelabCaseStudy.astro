@@ -3,6 +3,7 @@ import type { Locale, PortfolioContent } from '../data/portfolio';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
 import ClusterDiagram from './ClusterDiagram.astro';
+import Cluster3DExplorer from './Cluster3DExplorer.astro';
 
 interface Props {
   locale: Locale;
@@ -159,6 +160,9 @@ const sections = [
     <div class="study-content">
       <section id="architecture" class="study-section">
         <h2>{copy.architecture}</h2>
+        <div class="study-3d-wrap">
+          <Cluster3DExplorer locale={locale} variant="embedded" />
+        </div>
         <figure class="study-figure">
           <ClusterDiagram label={copy.diagramLabel} />
           <figcaption>{copy.architectureBody}</figcaption>
@@ -386,6 +390,10 @@ const sections = [
     font-weight: 800;
     line-height: 1;
     letter-spacing: -.05em;
+  }
+
+  .study-3d-wrap {
+    margin-bottom: clamp(22px, 3vw, 34px);
   }
 
   .study-figure {

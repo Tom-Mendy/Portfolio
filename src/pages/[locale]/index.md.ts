@@ -16,7 +16,7 @@ export const GET: APIRoute = ({ params }) => {
     '',
     `> ${content.hero.title} ${content.hero.intro}`,
     '',
-    `- **${fr ? 'Disponibilité' : 'Availability'}**: ${content.hero.availability}`,
+    `- **${fr ? 'Poste actuel' : 'Current role'}**: ${content.hero.availability}`,
     `- **URL**: https://tom-mendy.com/${locale}/`,
     `- **Email**: contact@tom-mendy.com`,
     `- **GitHub**: https://github.com/Tom-Mendy`,

@@ -110,6 +110,13 @@ Deux polices auto-hébergées via Astro Fonts (zéro requête Google Fonts exter
 | Cadres éditoriaux phares | `22px–24px` | `.featured-project`, `.credential.certification`, `.error-card` |
 | Pilules / tags | `999px` | `.tag-list li`, `.project-status`, `.caption-badge` |
 
+### 5.1 Signatures interactives & 3D (`v1.1`)
+- **Univers Cluster 3D (`Cluster3DExplorer`)** : nuage de particules 3D temps réel (`src/scripts/cluster3d.ts`), orbite libre 360° à la souris/au tactile, zoom, mode **Plein écran**, plongée caméra animée **à l’intérieur des nœuds** (`node1`, `node2`, `node3`) puis **inspection interactive de chaque pod** avec HUD synchronisé (et repli HTML structuré sans JS).
+- **Champ ASCII réactif au curseur (`src/scripts/fx.ts`)** : trame télémétrique légère dans l’horizon du Hero réagissant au pointeur sans nuire à la lisibilité.
+- **Navigation pilule vitrée** : `.main-nav` encapsulée dans une pilule translucide centrée sur desktop, accompagnée de la barre de progression pure CSS.
+- **Spotlight spéculaire & tilt 3D subtil** : `[data-spotlight]` et `[data-tilt]` sur les cartes phares et métriques (désactivés automatiquement sur tactile et sous `prefers-reduced-motion: reduce`).
+- **Bandeau cinétique de compétences** : défilement continu pause-au-survol, figé sous `prefers-reduced-motion: reduce`.
+
 ### Règles d'interaction
 - **Cibles tactiles** : `min-height: 44px` sur tous les liens, boutons, radios, sélecteurs et accordéons.
 - **Focus visible** : `outline: 3px solid var(--accent); outline-offset: 4px;` (et `--mint` sur surfaces sombres).
