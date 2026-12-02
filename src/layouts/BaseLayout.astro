@@ -2,6 +2,7 @@
 import { Font } from 'astro:assets';
 import '../styles/global.css';
 import type { Locale } from '../data/portfolio';
+import CommandPalette from '../components/CommandPalette.astro';
 
 interface Props {
   title: string;
@@ -105,5 +106,14 @@ const structuredDataJson = structuredData
   <body>
     <a class="skip-link" href="#content">{locale === 'fr' ? 'Aller au contenu' : 'Skip to content'}</a>
     <slot />
+    <CommandPalette locale={locale} />
+    <div class="cursor-halo" data-cursor-halo aria-hidden="true">
+      <span class="cursor-dot"></span>
+      <span class="cursor-label" data-cursor-label></span>
+    </div>
+    <script>
+      import '../scripts/cluster3d';
+      import '../scripts/fx';
+    </script>
   </body>
 </html>

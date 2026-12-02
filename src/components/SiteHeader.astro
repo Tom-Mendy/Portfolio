@@ -30,6 +30,15 @@ const anchor = (id: string) => home ? `#${id}` : `${homePath}#${id}`;
       <a href={anchor('contact')}>{nav.contact}</a>
     </nav>
     <div class="header-actions">
+      <button
+        type="button"
+        class="cmd-trigger"
+        data-open-cmd
+        data-cursor="⌘K"
+        aria-label={french ? 'Ouvrir la console interactive (Ctrl+K)' : 'Open interactive console (Ctrl+K)'}
+      >
+        <span aria-hidden="true">⌘K</span>
+      </button>
       <ThemePicker locale={locale} />
       <a class="language-link" href={alternatePath} hreflang={alternateLocale} lang={alternateLocale}>
         {nav.language}
