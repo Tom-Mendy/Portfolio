@@ -1,0 +1,87 @@
+# Tom Mendy — Full Engineering Dossier
+
+> Complete machine-readable profile of Tom Mendy, DevOps and Platform Engineer based in Bordeaux, France. Built for search engines, AI assistants, and technical recruiters reviewing verified engineering work.
+
+- **Website**: https://tom-mendy.com/en/ (English) · https://tom-mendy.com/fr/ (French)
+- **Email**: contact@tom-mendy.com
+- **GitHub**: https://github.com/Tom-Mendy
+- **LinkedIn**: https://linkedin.com/in/tom-mendy
+- **CV (French PDF)**: https://tom-mendy.com/downloads/Tom-Mendy-CV-2027.pdf
+- **Availability**: Six-month final-year DevOps / Platform Engineering internship, March to August 2027.
+
+---
+
+## Summary & Verified Metrics
+
+- **Deployment time**: Reduced Angular and Spring Boot deployment duration from roughly 10 minutes to **under 3 minutes** (Axians France, 2025).
+- **Java workload processing**: Parallelized a Java batch workload via multithreading, reducing execution time from roughly 30 minutes to **5 minutes** on comparable load (Axians France, 2025).
+- **Homelab platform**: Operates a **3-node HA Talos Linux v1.14.6 / Kubernetes v1.37.1** control-plane cluster (`node1` 8 vCPU, `node2` 4 vCPU, `node3` 24 vCPU with GTX 1080 GPU — full 3-member etcd quorum) with Cilium, MetalLB, Traefik, cert-manager, Flux (30 Kustomizations, 9 HelmReleases), Harbor, Authentik SSO, Infisical runtime secrets, 13 CloudNativePG PostgreSQL clusters replicated across 2 instances, Synology NFS storage, Prometheus/Grafana, and automated Sunday upgrades.
+- **Certification**: **CKAD** (Certified Kubernetes Application Developer), issued by the Linux Foundation in August 2026, valid through August 2028.
+- **Education**: **Epitech Bordeaux** — Master-level Expert in Information Technology (RNCP Level 7), 2022–2027.
+- **Languages**: French (native), English (professional B2).
+
+---
+
+## Featured Projects
+
+### 1. Kubernetes Homelab (Personal · Public)
+- **Case study**: https://tom-mendy.com/en/projects/homelab/ (EN) · https://tom-mendy.com/fr/projects/homelab/ (FR)
+- **Repository**: https://github.com/Tom-Mendy/homelab
+- **Architecture (verified December 2, 2026)**:
+  - **01 · GitOps Delivery**: Self-hosted Forgejo Git repository inside the cluster, Forgejo Actions CI running offline validation gates (`gitleaks`, `./scripts/check-storage-policy.sh`, `./scripts/test-helm-chart.sh`, `./scripts/render-local-charts-for-kubeconform.sh`, `kubeconform -strict`), Harbor private registry & proxy cache with Trivy, Verdaccio npm cache, GitHub Actions ARC runners, and Flux reconciling 30 Kustomizations & 9 HelmReleases with explicit `dependsOn` ordering.
+  - **02 · Talos Linux Cluster**: Three physical control-plane hosts on Talos Linux v1.14.6 / Kubernetes v1.37.1 (`node1` 8 vCPU / 8 GB RAM, `node2` 4 vCPU / 16 GB RAM, `node3` 24 vCPU / 32 GB RAM + NVIDIA GTX 1080 GPU) with full 3-member etcd quorum, Cilium CNI (+ Envoy), MetalLB L2, Traefik ingress, and cert-manager ACME DNS-01 TLS.
+  - **03 · Platform, Data & Maintenance**: 13 CloudNativePG PostgreSQL clusters (each running 2 replicated instances across distinct hosts with PodDisruptionBudgets and automated backups), Authentik SSO/OIDC, Infisical Operator (`InfisicalStaticSecret`), Synology NAS shared `nfs-k8s` StorageClass (`Retain`), Prometheus (`node-exporter`, `kube-state-metrics`, NFS probe) + Grafana, and 4 automated Sunday `talos-maintenance` CronJobs with pre/post etcd and PostgreSQL guards.
+- **Documented limits**: Synology NAS (`nfs-k8s`) and home internet uplink remain shared single points of dependency (mitigated by automated backups, not off-site HA storage); GPU workloads remain pinned to `node3`.
+- **Documented runbooks in repository**: `docs/architecture.md`, `docs/talos-migration.md`, `docs/talos-cluster-maintenance.md`, `docs/flux-gitops.md`, `docs/kubernetes-storage.md`, `docs/backup-procedures.md`, `docs/disaster-recovery.md`, `scripts/check-storage-policy.sh`.
+
+### 2. Whanos (Epitech Project · 2024 · Public)
+- **Case study**: https://tom-mendy.com/en/projects/whanos/ (EN) · https://tom-mendy.com/fr/projects/whanos/ (FR)
+- **Repository**: https://github.com/Tom-Mendy/Whanos
+- **Provisioning**: Terraform provisions four Linode instances; Ansible installs Jenkins on a dedicated host and deploys Kubernetes via Kubespray.
+- **CI/CD & Language Detection**: `jenkins/job_dsl.groovy` generates base image jobs and a `link-project` job. `jenkins/build.sh` inspects a repository and matches exactly one language across 8 stacks (5 core: `Makefile` -> C, `app/pom.xml` -> Java, `package.json` -> JavaScript, `requirements.txt` -> Python, `app/main.bf` -> Befunge; 3 bonus: `app/go.mod` -> Go, `CMakeLists.txt` -> C++, `Cargo.toml` -> Rust), failing fast on 0 or >1 match.
+- **Build & Deploy**: Builds using the repository `Dockerfile` or falls back to `Dockerfile.standalone`, pushes `ghcr.io/<owner>/whanos-<job>-<lang>:latest`, and if `whanos.yml` is present, runs `generate_kubernetes_cluster.py` and applies `whanos-deployment.yaml` and `whanos-service.yaml`. Without `whanos.yml`, the pipeline cleanly stops after publishing the container image.
+
+### 3. Sumfleet (Epitech Final-Year Project / EIP · Since 2025 · Private Repository)
+- **Status**: Private repository, in progress.
+- **Tom's Platform Scope**:
+  - Standardized local developer environments with Dev Containers (Next.js, ElysiaJS, PostgreSQL).
+  - Containerised Playwright end-to-end test suites before release.
+  - Reproducible staging and production deployments with Docker Compose.
+
+---
+
+## Technical Writing
+
+### Migrating the Homelab to Talos Linux
+- **Article**: https://tom-mendy.com/en/articles/talos-linux/ (EN) · https://tom-mendy.com/fr/articles/talos-linux/ (FR)
+- **Focus**: Complete migration from Ubuntu to a 3-node HA Talos Linux v1.14.6 control-plane cluster (`node2` bootstrapped Nov 8 / portfolio cut over Nov 11 with rehearsed rollback, `node3` with GTX 1080 joined Nov 24, `node1` converted Nov 25 for full 3/3 etcd quorum), followed by 13 replicated CNPG databases and automated Sunday `talos-maintenance` upgrades.
+
+---
+
+## Professional Experience
+
+### Axians France — Part-time DevOps Intern (Confirmed)
+- **Period**: September 2026 to February 2027
+- **Scope**: Service Integration team, alongside fifth year at Epitech Bordeaux.
+
+### Axians France — Software & DevOps Engineering Intern
+- **Period**: March to August 2025
+- **Highlights**:
+  - Migrated repositories and CI/CD pipelines from Azure DevOps to GitLab CI/CD with SonarQube, Docker, and Trivy.
+  - Automated Angular and Spring Boot deployments across Windows Server and Linux, reducing deployment time from ~10 minutes to < 3 minutes.
+  - Parallelized a Java processing workload using multithreading, reducing runtime from ~30 minutes to 5 minutes on comparable input.
+
+### Belharra Numérique — DevOps Intern
+- **Period**: July to December 2023
+- **Highlights**:
+  - Containerised Spring Boot applications and authored a Helm chart for a Kubernetes proof of concept.
+  - Provisioned Linux test servers and set up JMeter load testing alongside Prometheus, Grafana, Loki, and Promtail.
+
+---
+
+## Technical Skills
+
+- **Containers & Orchestration**: Kubernetes, Talos Linux, Flux, Helm, Cilium, Docker, Traefik
+- **CI/CD & Infrastructure**: GitLab CI/CD, Forgejo Actions, GitHub Actions, Jenkins, Terraform, Ansible
+- **Observability & Security**: Prometheus, Grafana, Loki, SonarQube, Trivy, Infisical, Authentik
+- **Development & Data**: Bash, Python, Go, Java / Spring Boot, TypeScript, PostgreSQL, CloudNativePG

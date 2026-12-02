@@ -10,76 +10,163 @@ interface Props {
 const { locale, label } = Astro.props;
 const french = locale === 'fr';
 const layers = french ? [
-  { id: 'delivery', name: 'Déploiement', detail: 'La CI valide les changements dans Git. Flux réconcilie ensuite le cluster avec les manifests et les charts Helm.' },
-  { id: 'compute', name: 'Nœuds', detail: 'Un nœud héberge le plan de contrôle. Les deux autres exécutent les applications et l’un dispose d’un GPU.' },
-  { id: 'services', name: 'Services', detail: 'Infisical fournit les secrets à l’exécution, le NAS partage les volumes via NFS et Grafana affiche les signaux du cluster.' },
+  {
+    id: 'delivery',
+    step: '01',
+    name: 'Livraison',
+    detail: 'Forgejo Actions vérifie secrets (gitleaks), charts Helm, politique de stockage et schémas kubeconform. Flux réconcilie ensuite 30 Kustomizations et 9 HelmReleases.',
+    command: 'gitleaks && kubeconform -strict .forgejo-rendered && flux reconcile kustomization cluster',
+  },
+  {
+    id: 'compute',
+    step: '02',
+    name: 'Nœuds',
+    detail: 'Trois machines sous Talos Linux v1.14 forment un plan de contrôle HA (quorum etcd 3/3) sur Kubernetes v1.37, avec Cilium, MetalLB, Traefik et une GTX 1080 sur node3.',
+    command: 'node1 (CP · 8 vCPU) · node2 (CP · 4 vCPU) · node3 (CP · 24 vCPU + GTX 1080)',
+  },
+  {
+    id: 'services',
+    step: '03',
+    name: 'Plateforme',
+    detail: '13 clusters PostgreSQL CloudNativePG répliqués sur 2 instances, Authentik SSO, Infisical, Harbor, stockage Synology NFS, Prometheus/Grafana et maintenance automatique le dimanche.',
+    command: '13× CNPG (2 replicas) · nfs-k8s · InfisicalStaticSecret · talos-maintenance',
+  },
 ] : [
-  { id: 'delivery', name: 'Delivery', detail: 'CI checks changes in Git. Flux then reconciles the cluster with the manifests and Helm charts.' },
-  { id: 'compute', name: 'Nodes', detail: 'One node runs the control plane. The other two run applications, and one has a GPU.' },
-  { id: 'services', name: 'Services', detail: 'Infisical supplies runtime secrets, the NAS shares volumes over NFS, and Grafana displays cluster telemetry.' },
+  {
+    id: 'delivery',
+    step: '01',
+    name: 'Delivery',
+    detail: 'Forgejo Actions runs gitleaks, Helm rendering, storage policy checks and strict kubeconform validation. Flux then reconciles 30 Kustomizations and 9 HelmReleases.',
+    command: 'gitleaks && kubeconform -strict .forgejo-rendered && flux reconcile kustomization cluster',
+  },
+  {
+    id: 'compute',
+    step: '02',
+    name: 'Nodes',
+    detail: 'Three machines on Talos Linux v1.14 form an HA control plane (3-member etcd quorum) on Kubernetes v1.37, powered by Cilium, MetalLB, Traefik and a GTX 1080 on node3.',
+    command: 'node1 (CP · 8 vCPU) · node2 (CP · 4 vCPU) · node3 (CP · 24 vCPU + GTX 1080)',
+  },
+  {
+    id: 'services',
+    step: '03',
+    name: 'Platform',
+    detail: '13 CloudNativePG PostgreSQL clusters replicated across 2 instances, Authentik SSO, Infisical, Harbor, Synology NFS storage, Prometheus/Grafana and unattended Sunday upgrades.',
+    command: '13× CNPG (2 replicas) · nfs-k8s · InfisicalStaticSecret · talos-maintenance',
+  },
 ];
 ---
 
 <figure class="explorer">
   <figcaption class="explorer-caption">
-    <strong>{french ? 'Architecture du homelab' : 'Homelab architecture'}</strong>
-    <span>{french ? 'Avant Talos' : 'Before Talos'}</span>
+    <span class="caption-title">
+      <span class="caption-dot" aria-hidden="true"></span>
+      <strong>{french ? 'Cluster Talos en exploitation' : 'Live Talos cluster'}</strong>
+    </span>
+    <span class="caption-badge">{french ? '3/3 etcd · Interactif' : '3/3 etcd · Interactive'}</span>
   </figcaption>
+
   <fieldset class="explorer-layers">
-    <legend class="visually-hidden">{french ? 'Couche du homelab' : 'Homelab layer'}</legend>
+    <legend class="visually-hidden">{french ? 'Inspecter une couche du homelab' : 'Inspect a homelab layer'}</legend>
     <div class="layer-options">
       {layers.map((layer, index) => (
         <label>
-          <input type="radio" name="homelab-layer" value={layer.id} aria-describedby={`homelab-${layer.id}`} checked={index === 0} />
-          <span>{layer.name}</span>
+          <input
+            type="radio"
+            name="homelab-layer"
+            value={layer.id}
+            aria-describedby={`homelab-${layer.id}`}
+            checked={index === 0}
+          />
+          <span class="option-step" aria-hidden="true">{layer.step}</span>
+          <span class="option-name">{layer.name}</span>
         </label>
       ))}
     </div>
+
     <ClusterDiagram label={label} />
-    <div class="layer-descriptions" aria-live="polite">
-      {layers.map(layer => <p id={`homelab-${layer.id}`} data-layer={layer.id}><strong>{layer.name}.</strong> {layer.detail}</p>)}
+
+    <div class="layer-descriptions">
+      {layers.map(layer => (
+        <div id={`homelab-${layer.id}`} data-layer={layer.id} class="layer-panel">
+          <p><strong>{layer.name}.</strong> {layer.detail}</p>
+          <code class="layer-command">{layer.command}</code>
+        </div>
+      ))}
     </div>
   </fieldset>
-  <a class="explorer-link" href={`/${locale}/projects/homelab/#architecture`}>
-    {french ? 'Voir l’architecture complète' : 'View the full architecture'} <span aria-hidden="true">↗</span>
-  </a>
+
+  <div class="explorer-footer">
+    <a class="explorer-link" href={`/${locale}/projects/homelab/#architecture`}>
+      {french ? 'Lire l’étude d’architecture' : 'Read the architecture study'} <span aria-hidden="true">↗</span>
+    </a>
+    <a class="explorer-repo" href="https://github.com/Tom-Mendy/homelab">
+      GitHub <span aria-hidden="true">↗</span>
+    </a>
+  </div>
 </figure>
 
 <style>
   .explorer {
-    --edge: #514866;
+    --edge: #2c3257;
+    color-scheme: only dark;
     margin: 0;
-    padding: clamp(10px, 2vw, 22px);
+    padding: clamp(12px, 2vw, 20px);
     border: 1px solid var(--edge);
-    border-radius: 16px;
-    background: #191629;
-    color: #f0eff9;
-    box-shadow: 0 24px 60px -32px #161032b3;
+    border-radius: 18px;
+    background: linear-gradient(180deg, #13162b, #0c0e1d);
+    color: #f4f6ff;
+    box-shadow:
+      0 32px 72px -30px #0a0c19cc,
+      0 0 0 1px #ffffff08,
+      inset 0 1px 0 #ffffff14;
   }
 
   .explorer-caption {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: .25rem .75rem;
     align-items: center;
-    padding: .2rem .25rem .4rem;
+    gap: .35rem .75rem;
+    padding: .1rem .15rem .55rem;
     font: .75rem/1.4 var(--mono);
   }
 
-  .explorer-caption span { color: #c4bbe9; }
+  .caption-title {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+  }
+
+  .caption-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--mint);
+    box-shadow: 0 0 0 3px #8ff5c624;
+  }
+
+  .caption-badge {
+    padding: .16rem .55rem;
+    border: 1px solid #323961;
+    border-radius: 999px;
+    background: #161a33;
+    color: #cfd4ef;
+    font-size: .7rem;
+  }
 
   .explorer-layers {
     min-inline-size: 0;
-    margin: .65rem 0 0;
+    margin: .45rem 0 0;
     padding: 0;
     border: 0;
   }
 
-  .visually-hidden {
+  .visually-hidden,
+  .layer-options input {
     position: absolute;
     width: 1px;
     height: 1px;
+    margin: 0;
     padding: 0;
     overflow: hidden;
     clip-path: inset(50%);
@@ -89,76 +176,167 @@ const layers = french ? [
   .layer-options {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: .3rem;
-    margin-bottom: .65rem;
+    gap: 5px;
+    padding: 4px;
+    margin-bottom: .75rem;
+    border: 1px solid #262c4d;
+    border-radius: 11px;
+    background: #090b17;
   }
 
   .layer-options label {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: .3rem;
+    gap: .35rem;
     min-height: 44px;
-    padding: .35rem .2rem;
-    border: 1px solid var(--edge);
-    border-radius: 7px;
+    padding: .4rem .35rem;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: #c5cae6;
     cursor: pointer;
+    transition: background-color .18s ease, border-color .18s ease, color .18s ease;
   }
-  .layer-options input {
-    flex: none;
-    margin: 0;
-    accent-color: var(--mint);
-    color-scheme: dark;
+
+  .option-step {
+    color: #939bc4;
+    font: 700 .7rem/1 var(--mono);
   }
-  .layer-options span {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: clamp(.73rem, 1.5vw, .875rem);
+
+  .option-name {
+    font-size: clamp(.74rem, 1.4vw, .85rem);
     font-weight: 800;
     line-height: 1.15;
     text-align: center;
   }
-  label:has(input:checked), label:hover { border-color: var(--mint); color: var(--mint); }
-  label:has(input:checked) { background: #24332e; }
-  label:has(input:focus-visible), .explorer a:focus-visible { outline: 3px solid var(--mint); outline-offset: 2px; }
+
+  .layer-options label:hover {
+    color: #f4f6ff;
+    background: #161a33;
+  }
+
+  .layer-options label:has(input:checked) {
+    border-color: #499473;
+    background: #132922;
+    color: var(--mint);
+    box-shadow: inset 0 1px 0 #8ff5c626;
+  }
+
+  .layer-options label:has(input:checked) .option-step {
+    color: var(--mint);
+  }
+
+  .layer-options label:has(input:focus-visible),
+  .explorer a:focus-visible {
+    outline: 3px solid var(--mint);
+    outline-offset: 2px;
+  }
+
   .layer-descriptions {
-    min-height: 4.9rem;
-    padding: .65rem .25rem .1rem;
+    min-height: 7rem;
+    padding: .8rem .15rem .2rem;
   }
-  .layer-descriptions p {
+
+  .layer-panel p {
     margin: 0;
-    color: #ddd6f4;
-    font-size: .875rem;
-    line-height: 1.45;
-  }
-  @supports selector(:has(*)) {
-    .explorer:has(input[value="delivery"]:checked) [data-layer]:not([data-layer="delivery"]),
-    .explorer:has(input[value="compute"]:checked) [data-layer]:not([data-layer="compute"]),
-    .explorer:has(input[value="services"]:checked) [data-layer]:not([data-layer="services"]) { display: none; }
+    color: #dbe0f7;
+    font-size: .85rem;
+    line-height: 1.48;
   }
 
-  @supports not selector(:has(*)) {
-    .layer-options { display: none; }
+  .layer-panel strong {
+    color: var(--mint);
   }
 
-  @media (max-width: 380px) {
-    .layer-options label { flex-direction: column; }
+  .layer-command {
+    display: block;
+    margin-top: .55rem;
+    padding: .45rem .65rem;
+    border: 1px solid #262c4d;
+    border-radius: 7px;
+    background: #090b17;
+    color: #cfd4ef;
+    font: 500 .72rem/1.45 var(--mono);
+    overflow-wrap: anywhere;
   }
 
-  .explorer-link {
+  .explorer-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: .25rem 1rem;
+    margin-top: .4rem;
+    padding-top: .35rem;
+    border-top: 1px solid #232847;
+  }
+
+  .explorer-link,
+  .explorer-repo {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    gap: .5rem;
-    padding-inline: .25rem;
-    color: var(--mint);
-    font-size: .8rem;
+    gap: .45rem;
+    padding-inline: .15rem;
+    font-size: .82rem;
     font-weight: 800;
     text-underline-offset: .25em;
   }
 
-  .explorer:has(input[value="delivery"]:checked) { --delivery-edge: var(--mint); }
-  .explorer:has(input[value="compute"]:checked) { --compute-edge: var(--mint); }
-  .explorer:has(input[value="services"]:checked) { --services-edge: var(--mint); }
+  .explorer-link { color: var(--mint); }
+  .explorer-repo { color: #cfd4ef; }
+  .explorer-repo:hover { color: var(--mint); }
+
+  @supports selector(:has(*)) {
+    .explorer:has(input[value="delivery"]:checked) [data-layer]:not([data-layer="delivery"]),
+    .explorer:has(input[value="compute"]:checked) [data-layer]:not([data-layer="compute"]),
+    .explorer:has(input[value="services"]:checked) [data-layer]:not([data-layer="services"]) {
+      display: none;
+    }
+
+    .explorer:has(input[value="delivery"]:checked) {
+      --delivery-edge: var(--mint);
+      --delivery-bg: #132922;
+      --delivery-glow: 0 0 0 1px #8ff5c635, 0 10px 22px -14px #8ff5c666;
+      --delivery-trace: var(--mint);
+      --compute-opacity: .74;
+      --services-opacity: .74;
+      --services-connector-opacity: .6;
+    }
+
+    .explorer:has(input[value="compute"]:checked) {
+      --compute-edge: var(--mint);
+      --compute-tile-edge: #499473;
+      --compute-bg: #132922;
+      --compute-glow: 0 0 0 1px #8ff5c635, 0 12px 26px -16px #8ff5c666;
+      --delivery-opacity: .74;
+      --services-opacity: .74;
+      --delivery-connector-opacity: .6;
+      --services-connector-opacity: .6;
+    }
+
+    .explorer:has(input[value="services"]:checked) {
+      --services-edge: var(--mint);
+      --services-bg: #132922;
+      --services-glow: 0 0 0 1px #8ff5c635, 0 10px 22px -14px #8ff5c666;
+      --services-trace: var(--mint);
+      --delivery-opacity: .74;
+      --compute-opacity: .74;
+      --delivery-connector-opacity: .6;
+    }
+  }
+
+  @supports not selector(:has(*)) {
+    .layer-options { display: none; }
+    .layer-panel + .layer-panel { margin-top: .75rem; }
+  }
+
+  @media (max-width: 390px) {
+    .option-step { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .layer-options label { transition: none; }
+  }
 </style>

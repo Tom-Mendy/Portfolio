@@ -2,10 +2,10 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import HomelabCaseStudy from '../../../components/HomelabCaseStudy.astro';
 import { portfolioContent } from '../../../data/portfolio';
-import { createEditorialStructuredData } from '../../../data/seo';
+import { createEditorialStructuredData, SITE_LAST_MODIFIED } from '../../../data/seo';
 const content = portfolioContent.en;
 const title = 'Kubernetes homelab';
-const description = 'A case study of Tom Mendy’s Kubernetes homelab, managed with Flux, Helm, Infisical and shared NFS storage.';
+const description = 'Case study of Tom Mendy’s Talos Linux / Kubernetes homelab: 3 HA control-plane nodes, Cilium, Flux, 13 replicated CloudNativePG clusters, Infisical and shared NFS storage.';
 const structuredData = createEditorialStructuredData({
   site: Astro.site!,
   path: Astro.url.pathname,
@@ -13,8 +13,11 @@ const structuredData = createEditorialStructuredData({
   title,
   description,
   image: '/homelab-illustration.webp',
+  datePublished: '2026-10-31',
+  dateModified: SITE_LAST_MODIFIED,
+  keywords: ['Talos Linux', 'Kubernetes', 'Homelab', 'Cilium', 'Flux', 'Helm', 'GitOps', 'CloudNativePG', 'Infisical', 'NFS'],
 });
 ---
-<BaseLayout title={`${title} | Tom Mendy`} description={description} ogType="article" structuredData={structuredData} locale="en" alternatePath="/fr/projects/homelab/">
+<BaseLayout title={`${title} | Tom Mendy`} description={description} ogType="article" publishedTime="2026-10-31" modifiedTime={SITE_LAST_MODIFIED} structuredData={structuredData} locale="en" alternatePath="/fr/projects/homelab/">
   <HomelabCaseStudy locale="en" nav={content.nav} />
 </BaseLayout>

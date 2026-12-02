@@ -1,9 +1,10 @@
 ---
 import type { Locale } from '../data/portfolio';
 import { portfolioContent } from '../data/portfolio';
-import { createEditorialStructuredData } from '../data/seo';
+import { createEditorialStructuredData, SITE_LAST_MODIFIED } from '../data/seo';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
 
 interface Props { locale: Locale }
 
@@ -13,47 +14,86 @@ const alternatePath = `/${french ? 'en' : 'fr'}/projects/whanos/`;
 const { nav, projects } = portfolioContent[locale];
 const project = projects.items.find(item => item.name === 'Whanos')!;
 const repository = project.repository!;
+
+const languages = [
+  { name: 'C', marker: 'Makefile', tier: french ? 'Cœur' : 'Core' },
+  { name: 'Java', marker: 'app/pom.xml', tier: french ? 'Cœur' : 'Core' },
+  { name: 'JavaScript', marker: 'package.json', tier: french ? 'Cœur' : 'Core' },
+  { name: 'Python', marker: 'requirements.txt', tier: french ? 'Cœur' : 'Core' },
+  { name: 'Befunge', marker: 'app/main.bf', tier: french ? 'Cœur' : 'Core' },
+  { name: 'Go', marker: 'app/go.mod', tier: 'Bonus' },
+  { name: 'C++', marker: 'CMakeLists.txt', tier: 'Bonus' },
+  { name: 'Rust', marker: 'Cargo.toml', tier: 'Bonus' },
+];
+
 const copy = french ? {
   title: 'Whanos, du dépôt Git à Kubernetes',
-  intro: 'Whanos est un projet Epitech de 2024. La chaîne prend un dépôt Git en entrée, détecte le langage et publie une image Docker. Un fichier whanos.yml permet au projet de demander aussi un déploiement sur Kubernetes.',
+  intro: 'Whanos est un projet Epitech de 2024. La chaîne prend un dépôt Git en entrée, détecte automatiquement son langage parmi 8 piles prises en charge et publie une image Docker sur GHCR. Un fichier whanos.yml permet en plus au dépôt de demander son déploiement sur Kubernetes.',
   stages: 'Chemin d’un dépôt',
+  detectionTitle: 'Détection déterministe de 8 langages',
+  detectionBody: 'Le script jenkins/build.sh vérifie des marqueurs précis à la racine du dépôt. Si zéro ou plusieurs langages correspondent simultanément, la construction échoue explicitement au lieu de deviner. En l’absence de Dockerfile personnalisé, le pipeline applique l’image standalone associée.',
   decision: 'Deux sorties pour le même pipeline',
-  image: 'Image seule',
-  deployment: 'Image et déploiement',
-  imageBody: 'Sans whanos.yml, Jenkins publie l’image sur GitHub Container Registry et s’arrête. Le dépôt obtient ainsi un artefact utilisable même sans configuration Kubernetes.',
-  deploymentBody: 'Avec whanos.yml, le pipeline génère un Deployment et un Service NodePort. Le fichier indique que le projet doit aussi être déployé sur le cluster.',
+  decisionLegend: 'Choisir un scénario de sortie du pipeline Whanos',
+  image: 'Sans whanos.yml',
+  deployment: 'Avec whanos.yml',
+  imageHeading: 'Image Docker publiée sur GHCR uniquement',
+  deploymentHeading: 'Image GHCR + Deployment et Service Kubernetes',
+  imageBody: 'Sans whanos.yml, Jenkins construit l’image (via le Dockerfile du dépôt ou Dockerfile.standalone), la pousse sur GitHub Container Registry sous whanos-<job>-<langage>:latest, puis s’arrête proprement.',
+  imageCommand: 'docker build -f docker_images/<lang>/Dockerfile.standalone → docker push ghcr.io/.../whanos-<job>-<lang>:latest',
+  deploymentBody: 'Avec whanos.yml, le pipeline authentifie kubectl, exécute generate_kubernetes_cluster.py pour produire whanos-deployment.yaml et whanos-service.yaml (NodePort), puis applique les deux manifests sur le cluster.',
+  deploymentCommand: 'generate_kubernetes_cluster.py <image> && kubectl apply -f whanos-deployment.yaml -f whanos-service.yaml',
   evidence: 'Vérifier le fonctionnement dans le code',
-  evidenceBody: 'Le dépôt public sépare la configuration des jobs Jenkins, la logique de construction et les applications d’exemple. Ces exemples permettent de comparer les fichiers détectés selon le langage.',
-  build: 'Script de construction',
-  jobs: 'Définition des jobs Jenkins',
-  examples: 'Applications d’exemple',
+  evidenceBody: 'Le dépôt public sépare la définition des jobs Jenkins (Job DSL), la logique de détection et de publication, ainsi que les applications d’exemple pour chaque langage.',
+  build: 'Script de détection, build et déploiement',
+  jobs: 'Définition Groovy des jobs Jenkins (link-project et base images)',
+  examples: 'Applications d’exemple multi-langages',
   back: 'Retour aux projets',
 } : {
   title: 'Whanos, from a Git repository to Kubernetes',
-  intro: 'Whanos is a 2024 Epitech project. It takes a Git repository, detects the language and publishes a Docker image. Projects can also request a Kubernetes deployment by including a whanos.yml file.',
+  intro: 'Whanos is a 2024 Epitech project. It takes a Git repository, detects its language across 8 supported stacks and publishes a Docker image to GHCR. Projects can also request a Kubernetes deployment by including a whanos.yml file.',
   stages: 'What happens to a repository',
+  detectionTitle: 'Deterministic detection across 8 languages',
+  detectionBody: 'jenkins/build.sh inspects specific marker files in the repository. If zero or more than one language matches, the build fails explicitly rather than guessing. When no custom Dockerfile is provided, the pipeline falls back to the language’s standalone base image.',
   decision: 'Two outputs from one pipeline',
-  image: 'Image only',
-  deployment: 'Image and deployment',
-  imageBody: 'Without whanos.yml, Jenkins publishes the image to GitHub Container Registry and stops. The project gets a usable artifact without Kubernetes configuration.',
-  deploymentBody: 'With whanos.yml, the pipeline generates a Deployment and a NodePort Service. The file tells the pipeline to deploy the project to the cluster as well.',
+  decisionLegend: 'Choose a Whanos pipeline output scenario',
+  image: 'Without whanos.yml',
+  deployment: 'With whanos.yml',
+  imageHeading: 'Docker image published to GHCR only',
+  deploymentHeading: 'GHCR image + Kubernetes Deployment and Service',
+  imageBody: 'Without whanos.yml, Jenkins builds the image (from the repo Dockerfile or Dockerfile.standalone), pushes whanos-<job>-<lang>:latest to GitHub Container Registry, and exits cleanly.',
+  imageCommand: 'docker build -f docker_images/<lang>/Dockerfile.standalone → docker push ghcr.io/.../whanos-<job>-<lang>:latest',
+  deploymentBody: 'With whanos.yml, the pipeline configures kubectl, runs generate_kubernetes_cluster.py to render whanos-deployment.yaml and whanos-service.yaml (NodePort), and applies both manifests to the cluster.',
+  deploymentCommand: 'generate_kubernetes_cluster.py <image> && kubectl apply -f whanos-deployment.yaml -f whanos-service.yaml',
   evidence: 'Follow the implementation in the code',
-  evidenceBody: 'The public repository separates Jenkins job configuration, build logic and example applications. The examples show which files the pipeline can use to detect each language.',
-  build: 'Build script',
-  jobs: 'Jenkins job definitions',
-  examples: 'Example applications',
+  evidenceBody: 'The public repository separates Jenkins Job DSL definitions, language detection and publishing logic, and example repositories for each supported stack.',
+  build: 'Detection, build and deploy script',
+  jobs: 'Jenkins Job DSL (link-project and base images)',
+  examples: 'Multi-language example applications',
   back: 'Back to projects',
 };
+
 const structuredData = createEditorialStructuredData({
   site: Astro.site!,
   path: Astro.url.pathname,
   locale,
   title: copy.title,
   description: project.description,
+  datePublished: '2024-12-01',
+  dateModified: SITE_LAST_MODIFIED,
+  keywords: ['Whanos', 'Jenkins', 'Docker', 'Kubernetes', 'Terraform', 'Ansible', 'CI/CD'],
 });
 ---
 
-<BaseLayout title={`${copy.title} | Tom Mendy`} description={project.description} locale={locale} alternatePath={alternatePath} ogType="article" structuredData={structuredData}>
+<BaseLayout
+  title={`${copy.title} | Tom Mendy`}
+  description={project.description}
+  locale={locale}
+  alternatePath={alternatePath}
+  ogType="article"
+  publishedTime="2024-12-01"
+  modifiedTime={SITE_LAST_MODIFIED}
+  structuredData={structuredData}
+>
   <SiteHeader locale={locale} nav={nav} alternatePath={alternatePath} />
   <main id="content" class="shell whanos">
     <article>
@@ -72,24 +112,116 @@ const structuredData = createEditorialStructuredData({
       </section>
 
       <section class="whanos-section">
+        <h2>{copy.detectionTitle}</h2>
+        <p>{copy.detectionBody}</p>
+        <ul class="lang-grid" aria-label={copy.detectionTitle}>
+          {languages.map(lang => (
+            <li>
+              <div class="lang-top">
+                <strong>{lang.name}</strong>
+                <span>{lang.tier}</span>
+              </div>
+              <code>{lang.marker}</code>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="whanos-section">
         <h2>{copy.decision}</h2>
-        <div class="whanos-paths">
-          <div><h3>{copy.image}</h3><p>{copy.imageBody}</p></div>
-          <div><h3>{copy.deployment}</h3><p>{copy.deploymentBody}</p></div>
-        </div>
+        <fieldset class="pipeline-switch">
+          <legend class="sr-only">{copy.decisionLegend}</legend>
+          <div class="switch-tabs">
+            <label>
+              <input type="radio" name="whanos-mode" value="deploy" checked />
+              <span>{copy.deployment}</span>
+            </label>
+            <label>
+              <input type="radio" name="whanos-mode" value="image" />
+              <span>{copy.image}</span>
+            </label>
+          </div>
+          <div
+            class="whanos-diagram"
+            role="img"
+            aria-label={french
+              ? 'Schéma du pipeline Whanos : dépôt Git, détection par Jenkins parmi 8 langages, publication sur GHCR, puis déploiement Kubernetes conditionné par whanos.yml.'
+              : 'Whanos pipeline diagram: Git repository, Jenkins 8-language detection, GHCR image push, and optional Kubernetes deployment gated by whanos.yml.'}
+          >
+            <ol class="whanos-flow" aria-hidden="true">
+              <li class="flow-node is-core">
+                <strong>Git repo</strong>
+                <small>{french ? 'source applicative' : 'app source'}</small>
+              </li>
+              <li class="flow-sep">
+                <svg viewBox="0 0 20 12" fill="none"><path d="M1 6h16M13 2l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </li>
+              <li class="flow-node is-core">
+                <strong>Jenkins</strong>
+                <small>build.sh · 8 langs</small>
+              </li>
+              <li class="flow-sep">
+                <svg viewBox="0 0 20 12" fill="none"><path d="M1 6h16M13 2l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </li>
+              <li class="flow-node is-core">
+                <strong>GHCR</strong>
+                <small>whanos-*:latest</small>
+              </li>
+              <li class="flow-sep flow-sep-k8s">
+                <svg viewBox="0 0 20 12" fill="none"><path d="M1 6h16M13 2l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </li>
+              <li class="flow-node is-k8s">
+                <span class="k8s-head">
+                  <strong>Kubernetes</strong>
+                  <span class="k8s-badge k8s-on">{french ? 'whanos.yml' : 'whanos.yml'}</span>
+                  <span class="k8s-badge k8s-off">{french ? 'ignoré' : 'skipped'}</span>
+                </span>
+                <small>Deployment + Service</small>
+              </li>
+            </ol>
+          </div>
+          <div class="whanos-paths">
+            <div data-mode="deploy">
+              <h3>{copy.deploymentHeading}</h3>
+              <p>{copy.deploymentBody}</p>
+              <code>{copy.deploymentCommand}</code>
+            </div>
+            <div data-mode="image">
+              <h3>{copy.imageHeading}</h3>
+              <p>{copy.imageBody}</p>
+              <code>{copy.imageCommand}</code>
+            </div>
+          </div>
+        </fieldset>
       </section>
 
       <section class="whanos-section">
         <h2>{copy.evidence}</h2>
         <p>{copy.evidenceBody}</p>
-        <ul>
-          <li><a class="text-link" href={`${repository}/blob/main/jenkins/build.sh`}>{copy.build}</a></li>
-          <li><a class="text-link" href={`${repository}/blob/main/jenkins/job_dsl.groovy`}>{copy.jobs}</a></li>
-          <li><a class="text-link" href={`${repository}/tree/main/whanos_example_apps`}>{copy.examples}</a></li>
+        <ul class="evidence-list">
+          <li>
+            <a href={`${repository}/blob/main/jenkins/build.sh`}>
+              <span>{copy.build}</span>
+              <code>jenkins/build.sh ↗</code>
+            </a>
+          </li>
+          <li>
+            <a href={`${repository}/blob/main/jenkins/job_dsl.groovy`}>
+              <span>{copy.jobs}</span>
+              <code>jenkins/job_dsl.groovy ↗</code>
+            </a>
+          </li>
+          <li>
+            <a href={`${repository}/tree/main/whanos_example_apps`}>
+              <span>{copy.examples}</span>
+              <code>whanos_example_apps/ ↗</code>
+            </a>
+          </li>
         </ul>
       </section>
     </article>
   </main>
+  <SiteFooter locale={locale} />
 </BaseLayout>
 
 <style>
@@ -98,6 +230,7 @@ const structuredData = createEditorialStructuredData({
   h1 {
     max-width: 17ch;
     margin: 0;
+    color: var(--accent);
     font-size: clamp(2.6rem, 1.8rem + 5vw, 5.75rem);
     line-height: 1.02;
     letter-spacing: -.055em;
@@ -112,14 +245,258 @@ const structuredData = createEditorialStructuredData({
   }
   h2 { margin: 0 0 1rem; line-height: 1.15; font-size: clamp(1.55rem, 1.3rem + 1.4vw, 2.6rem); }
   h3 { margin: 0; }
-  .whanos-stages, .whanos-paths {
+
+  .whanos-stages {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
     gap: 1rem;
+    padding-inline-start: 1.5rem;
   }
-  .whanos-stages { padding-inline-start: 1.5rem; }
-  .whanos-stages li, .whanos-paths > div { padding: 1rem; border: 1px solid var(--line); border-radius: 9px; }
-  .whanos-paths > div:last-child { border-color: var(--accent); background: var(--accent-light); }
+  .whanos-stages li { padding: 1.1rem; border: 1px solid var(--line); border-radius: 10px; }
   .whanos-stages li::marker { color: var(--accent); font: 750 .85rem var(--mono); }
-  .whanos-stages p, .whanos-paths p { margin-bottom: 0; }
+  .whanos-stages p { margin-bottom: 0; }
+
+  .lang-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr));
+    gap: .7rem;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .lang-grid li {
+    padding: .8rem .95rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--paper-strong);
+  }
+  .lang-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: .5rem;
+    margin-bottom: .3rem;
+  }
+  .lang-top span {
+    color: var(--ink-soft);
+    font: 700 .7rem/1 var(--mono);
+    text-transform: uppercase;
+  }
+  .lang-grid code {
+    color: var(--accent);
+    font: 600 .78rem/1.4 var(--mono);
+  }
+
+  .pipeline-switch {
+    min-inline-size: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .switch-tabs {
+    display: inline-grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 100%;
+    gap: 5px;
+    margin-bottom: 1rem;
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--paper-strong);
+  }
+  .switch-tabs label {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: .45rem .85rem;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-size: .85rem;
+    font-weight: 800;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+  }
+  .switch-tabs input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .switch-tabs label:has(input:checked) {
+    border-color: var(--accent);
+    background: var(--accent-fill);
+    color: var(--white);
+  }
+  .switch-tabs label:has(input:focus-visible) {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .whanos-diagram {
+    color-scheme: only dark;
+    container-type: inline-size;
+    margin-bottom: 1rem;
+    padding: clamp(12px, 2.5vw, 20px);
+    border: 1px solid #2c3257;
+    border-radius: 14px;
+    background:
+      radial-gradient(circle at 88% 0%, #2d32db33, transparent 52%),
+      radial-gradient(circle, #ffffff11 1px, transparent 1px) 0 0 / 16px 16px,
+      #0a0c19;
+    color: #f4f6ff;
+  }
+  .whanos-flow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1.15fr) 20px minmax(0, 1fr) 20px minmax(0, 1.25fr);
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .flow-node {
+    min-width: 0;
+    padding: 10px 11px;
+    border: 1px solid #499473;
+    border-radius: 10px;
+    background: #132922;
+    box-shadow: inset 0 1px 0 #8ff5c624;
+    transition: border-color .2s ease, background-color .2s ease, opacity .2s ease;
+  }
+  .flow-node strong {
+    display: block;
+    color: #f4f6ff;
+    font: 650 .82rem/1.25 var(--mono);
+  }
+  .flow-node small {
+    display: block;
+    margin-top: 3px;
+    color: #cfd4ef;
+    font-size: .74rem;
+    line-height: 1.3;
+  }
+  .flow-sep {
+    display: grid;
+    place-items: center;
+    color: var(--mint);
+    transition: color .2s ease, opacity .2s ease;
+  }
+  .flow-sep svg {
+    width: 18px;
+    height: 12px;
+  }
+  .k8s-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 6px;
+  }
+  .k8s-badge {
+    padding: 1px 5px;
+    border-radius: 4px;
+    font: 700 .64rem/1.35 var(--mono);
+  }
+  .k8s-on {
+    border: 1px solid #3f7c62;
+    background: #0d211b;
+    color: var(--mint);
+  }
+  .k8s-off {
+    display: none;
+    border: 1px solid #4a527d;
+    background: #161a33;
+    color: #cfd4ef;
+  }
+
+  @container (max-width: 620px) {
+    .whanos-flow {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 6px;
+    }
+    .flow-sep svg {
+      rotate: 90deg;
+    }
+  }
+
+  .whanos-paths {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 1rem;
+  }
+  .whanos-paths > div {
+    min-width: 0;
+    padding: 1.2rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    transition: border-color .2s ease, background-color .2s ease, box-shadow .2s ease;
+  }
+  .whanos-paths p { margin: .6rem 0 .85rem; }
+  .whanos-paths code {
+    display: block;
+    max-width: 100%;
+    padding: .65rem .8rem;
+    border-radius: 8px;
+    background: var(--dark-panel);
+    color: var(--mint);
+    font: 500 .76rem/1.5 var(--mono);
+    overflow-wrap: anywhere;
+  }
+
+  @supports selector(:has(*)) {
+    .pipeline-switch:has(input[value="deploy"]:checked) [data-mode="deploy"],
+    .pipeline-switch:has(input[value="image"]:checked) [data-mode="image"] {
+      border-color: var(--accent);
+      background: var(--accent-light);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+    .pipeline-switch:has(input[value="image"]:checked) .is-k8s {
+      border-style: dashed;
+      border-color: #59517a;
+      background: #17132a;
+      box-shadow: none;
+    }
+    .pipeline-switch:has(input[value="image"]:checked) .flow-sep-k8s {
+      color: #8c82b8;
+      opacity: .75;
+    }
+    .pipeline-switch:has(input[value="image"]:checked) .k8s-on {
+      display: none;
+    }
+    .pipeline-switch:has(input[value="image"]:checked) .k8s-off {
+      display: inline-block;
+    }
+  }
+  @supports not selector(:has(*)) {
+    .switch-tabs { display: none; }
+  }
+
+  .evidence-list {
+    margin: 1rem 0 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+    list-style: none;
+  }
+  .evidence-list li { border-bottom: 1px solid var(--line); }
+  .evidence-list a {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: .35rem 1rem;
+    min-height: 48px;
+    padding-block: .8rem;
+    text-decoration: none;
+  }
+  .evidence-list a:hover { color: var(--accent); }
+  .evidence-list a span { font-weight: 700; }
+  .evidence-list code { color: var(--accent); font: 600 .8rem/1.4 var(--mono); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .switch-tabs label, .whanos-paths > div, .flow-node, .flow-sep { transition: none; }
+  }
 </style>

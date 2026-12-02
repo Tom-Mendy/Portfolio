@@ -26,7 +26,26 @@ export default defineConfig({
     },
   ],
   integrations: [sitemap({
-    filter: page => page !== 'https://tom-mendy.com/',
+    filter: page => page !== 'https://tom-mendy.com/' && !page.endsWith('.md'),
+    i18n: {
+      defaultLocale: 'fr',
+      locales: {
+        fr: 'fr',
+        en: 'en',
+      },
+    },
+    serialize(item) {
+      const frLink = item.links?.find(link => link.lang === 'fr');
+      if (frLink && !item.links?.some(link => link.lang === 'x-default')) {
+        item.links = [...(item.links ?? []), { lang: 'x-default', url: frLink.url }];
+      }
+      if (item.url.includes('/articles/talos-linux/')) {
+        item.lastmod = '2026-11-25';
+      } else {
+        item.lastmod = '2026-12-02';
+      }
+      return item;
+    },
   })],
   i18n: {
     locales: ['fr', 'en'],

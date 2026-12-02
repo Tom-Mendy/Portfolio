@@ -1,33 +1,122 @@
 import type { Locale } from './portfolio';
 
+const SITE_URL = 'https://tom-mendy.com';
+const PERSON_ID = `${SITE_URL}/#tom-mendy`;
+const WEBSITE_ID = `${SITE_URL}/#website`;
+export const SITE_LAST_MODIFIED = '2026-12-02';
+
 export function createProfilePageStructuredData(locale: Locale, description: string) {
-  const pageUrl = locale === 'fr' ? 'https://tom-mendy.com/fr/' : 'https://tom-mendy.com/en/';
+  const french = locale === 'fr';
+  const pageUrl = french ? `${SITE_URL}/fr/` : `${SITE_URL}/en/`;
 
   return {
     '@context': 'https://schema.org',
-    '@type': 'ProfilePage',
-    url: pageUrl,
-    inLanguage: locale,
-    mainEntity: {
-      '@id': 'https://tom-mendy.com/fr/#tom-mendy',
-      '@type': 'Person',
-      name: 'Tom Mendy',
-      url: 'https://tom-mendy.com/fr/',
-      jobTitle: locale === 'fr' ? 'Ingénieur DevOps et Platform Engineer' : 'DevOps and Platform Engineer',
-      description,
-      sameAs: [
-        'https://github.com/Tom-Mendy',
-        'https://linkedin.com/in/tom-mendy',
-      ],
-      knowsAbout: [
-        'Kubernetes',
-        'DevOps',
-        'Platform Engineering',
-        'CI/CD',
-        'Infrastructure as Code',
-        'Observability',
-      ],
-    },
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': WEBSITE_ID,
+        name: 'Tom Mendy',
+        url: `${SITE_URL}/`,
+        inLanguage: ['fr', 'en'],
+        author: { '@id': PERSON_ID },
+      },
+      {
+        '@type': 'ProfilePage',
+        '@id': `${pageUrl}#profile`,
+        url: pageUrl,
+        name: 'Tom Mendy | DevOps & Platform Engineer',
+        description,
+        inLanguage: locale,
+        dateModified: SITE_LAST_MODIFIED,
+        isPartOf: { '@id': WEBSITE_ID },
+        mainEntity: { '@id': PERSON_ID },
+      },
+      {
+        '@type': 'Person',
+        '@id': PERSON_ID,
+        name: 'Tom Mendy',
+        url: pageUrl,
+        email: 'mailto:contact@tom-mendy.com',
+        image: `${SITE_URL}/social-card.png`,
+        jobTitle: french ? 'Ingénieur DevOps et Platform Engineer' : 'DevOps and Platform Engineer',
+        description: french
+          ? 'Ingénieur DevOps et Platform Engineer basé à Bordeaux, étudiant en 5e année à Epitech Bordeaux et certifié CKAD (Linux Foundation), spécialisé en Kubernetes, GitOps, CI/CD et observabilité.'
+          : 'DevOps and Platform Engineer based in Bordeaux, France. Fifth-year Epitech Bordeaux student and Linux Foundation CKAD-certified engineer focused on Kubernetes, GitOps, CI/CD, and observability.',
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Bordeaux',
+          addressCountry: 'FR',
+        },
+        alumniOf: {
+          '@type': 'CollegeOrUniversity',
+          name: 'Epitech Bordeaux',
+        },
+        hasCredential: {
+          '@type': 'EducationalOccupationalCredential',
+          name: 'Certified Kubernetes Application Developer (CKAD)',
+          credentialCategory: 'certification',
+          recognizedBy: {
+            '@type': 'Organization',
+            name: 'Linux Foundation',
+          },
+          validFrom: '2026-08',
+          validUntil: '2028-08',
+        },
+        knowsLanguage: ['fr', 'en'],
+        sameAs: [
+          'https://github.com/Tom-Mendy',
+          'https://linkedin.com/in/tom-mendy',
+        ],
+        knowsAbout: [
+          'Kubernetes',
+          'Talos Linux',
+          'Cilium',
+          'CloudNativePG',
+          'DevOps',
+          'Platform Engineering',
+          'GitOps',
+          'Flux',
+          'Helm',
+          'CI/CD',
+          'Docker',
+          'Terraform',
+          'Ansible',
+          'Infrastructure as Code',
+          'Observability',
+        ],
+      },
+      {
+        '@type': 'ItemList',
+        '@id': `${pageUrl}#projects`,
+        name: french ? 'Projets sélectionnés' : 'Selected projects',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            item: {
+              '@type': 'SoftwareSourceCode',
+              name: french ? 'Homelab Kubernetes' : 'Kubernetes homelab',
+              url: `${SITE_URL}/${locale}/projects/homelab/`,
+              codeRepository: 'https://github.com/Tom-Mendy/homelab',
+              programmingLanguage: ['YAML', 'Bash', 'Helm'],
+              author: { '@id': PERSON_ID },
+            },
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            item: {
+              '@type': 'SoftwareSourceCode',
+              name: 'Whanos',
+              url: `${SITE_URL}/${locale}/projects/whanos/`,
+              codeRepository: 'https://github.com/Tom-Mendy/Whanos',
+              programmingLanguage: ['Groovy', 'Bash', 'Python', 'Terraform', 'Ansible'],
+              author: { '@id': PERSON_ID },
+            },
+          },
+        ],
+      },
+    ],
   };
 }
 
@@ -38,35 +127,71 @@ interface EditorialPage {
   title: string;
   description: string;
   image?: string;
+  datePublished?: string;
+  dateModified?: string;
+  keywords?: string[];
 }
 
-export function createEditorialStructuredData({ site, path, locale, title, description, image }: EditorialPage) {
+export function createEditorialStructuredData({
+  site,
+  path,
+  locale,
+  title,
+  description,
+  image = '/social-card.png',
+  datePublished = '2026-11-25',
+  dateModified = SITE_LAST_MODIFIED,
+  keywords,
+}: EditorialPage) {
   const url = new URL(path, site).href;
-  const authorUrl = new URL(`/${locale}/`, site).href;
+  const homeUrl = new URL(`/${locale}/`, site).href;
+  const socialCardUrl = new URL('/social-card.png', site).href;
+  const imageUrl = new URL(image, site).href;
+  const images = imageUrl === socialCardUrl ? imageUrl : [socialCardUrl, imageUrl];
 
   return {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'Article',
+        '@type': 'TechArticle',
         '@id': `${url}#article`,
         mainEntityOfPage: url,
         headline: title,
         description,
         inLanguage: locale,
+        datePublished,
+        dateModified,
+        image: images,
+        isPartOf: { '@id': WEBSITE_ID },
         author: {
-          '@id': new URL('/fr/#tom-mendy', site).href,
+          '@id': PERSON_ID,
           '@type': 'Person',
           name: 'Tom Mendy',
-          url: authorUrl,
+          url: homeUrl,
         },
-        ...(image && { image: new URL(image, site).href }),
+        publisher: {
+          '@id': PERSON_ID,
+          '@type': 'Person',
+          name: 'Tom Mendy',
+          url: homeUrl,
+        },
+        ...(keywords && { keywords }),
       },
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: locale === 'fr' ? 'Portfolio de Tom Mendy' : 'Tom Mendy’s portfolio', item: authorUrl },
-          { '@type': 'ListItem', position: 2, name: title, item: url },
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: locale === 'fr' ? 'Portfolio de Tom Mendy' : 'Tom Mendy’s portfolio',
+            item: homeUrl,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: title,
+            item: url,
+          },
         ],
       },
     ],

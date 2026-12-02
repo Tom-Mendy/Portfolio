@@ -20,6 +20,7 @@ export interface Project {
   tags: string[];
   repository?: string;
   caseStudy?: string;
+  visibilityNote?: string;
   workflow?: { label: string; detail: string }[];
 }
 
@@ -50,7 +51,15 @@ export interface PortfolioContent {
     languageLabel: string;
     languageDetail: string;
   };
-  contact: { eyebrow: string; title: string; body: string; email: string; linkedin: string };
+  contact: {
+    eyebrow: string;
+    title: string;
+    body: string;
+    email: string;
+    copyEmail: string;
+    copied: string;
+    linkedin: string;
+  };
   footer: string;
 }
 
@@ -65,55 +74,56 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
     hero: {
       eyebrow: 'DevOps / Platform Engineer · Bordeaux',
       title: 'Je rends les déploiements plus courts et les systèmes plus prévisibles.',
-      intro: 'En 5e année à Epitech et certifié CKAD. J’ai travaillé sur les pipelines CI/CD, Kubernetes et l’observabilité en entreprise et dans mon homelab.',
+      intro: 'En 5e année à Epitech et certifié CKAD. J’ai travaillé sur les pipelines CI/CD, Kubernetes et l’observabilité en entreprise et sur mon cluster Talos Linux.',
       availability: 'Stage de fin d’études · 6 mois · mars à août 2027',
       contact: 'Me contacter',
       cv: 'Télécharger mon CV',
-      diagramLabel: 'Schéma montrant un changement Git traversant les contrôles CI, Flux et Helm avant d’atteindre un cluster Kubernetes à trois nœuds.',
+      diagramLabel: 'Schéma montrant un changement Git traversant Forgejo Actions et Flux vers un cluster Talos Linux à trois nœuds control-plane, avec Cilium, CloudNativePG, Infisical et Prometheus.',
     },
     metrics: [
       { value: '< 3 min', label: 'pour déployer, contre environ 10 minutes auparavant' },
       { value: '5 min', label: 'pour traiter une charge Java qui demandait environ 30 minutes' },
-      { value: '3 nœuds', label: 'dans le homelab avant Talos' },
+      { value: '3× Talos', label: 'cluster Kubernetes HA (quorum etcd, Cilium, Flux et 13 bases CNPG répliquées)' },
       { value: 'CKAD', label: 'certification valide jusqu’en août 2028' },
     ],
     projects: {
       eyebrow: 'Projets sélectionnés',
       title: 'Des systèmes qui tournent vraiment.',
-      intro: 'Le homelab est mon terrain d’exploitation. Whanos m’a appris à construire une chaîne de déploiement. Sumfleet me place à l’interface entre plateforme et produit.',
+      intro: 'Le homelab Talos Linux est mon terrain d’exploitation quotidien. Whanos m’a appris à concevoir une chaîne de livraison multi-langages. Sumfleet me place à l’interface entre plateforme et produit.',
       source: 'Voir le dépôt',
       read: 'Lire l’étude de cas',
       items: [
         {
           name: 'Homelab Kubernetes',
           eyebrow: 'Projet phare · personnel et public',
-          description: 'Un homelab de trois machines avec des applications Kubernetes pilotées par Flux et Helm. J’y gère l’ingress, les secrets, PostgreSQL, le stockage NFS, l’observabilité et les procédures de reprise.',
-          tags: ['Kubernetes', 'Flux', 'Helm', 'Infisical', 'CloudNativePG'],
+          description: 'Un cluster Talos Linux à trois nœuds control-plane (quorum etcd HA) réconcilié par Flux depuis Forgejo. J’y exploite Cilium, MetalLB, Traefik, cert-manager, Harbor, Authentik SSO, Infisical, 13 clusters PostgreSQL CloudNativePG répliqués sur 2 instances, le stockage NFS Synology, Prometheus/Grafana et la maintenance hebdomadaire automatisée.',
+          tags: ['Talos Linux', 'Kubernetes', 'Cilium', 'Flux', 'CloudNativePG', 'Infisical'],
           repository: 'https://github.com/Tom-Mendy/homelab',
           caseStudy: '/fr/projects/homelab/',
         },
         {
           name: 'Whanos',
           eyebrow: 'Projet Epitech · 2024',
-          description: 'Une plateforme Jenkins qui détecte la technologie d’un dépôt, construit et publie son image Docker, puis le déploie sur Kubernetes selon un fichier whanos.yml.',
+          description: 'Une plateforme Jenkins qui détecte automatiquement le langage d’un dépôt (8 langages pris en charge), construit et publie son image sur GHCR, puis le déploie sur Kubernetes si un fichier whanos.yml est présent.',
           tags: ['Jenkins', 'Docker', 'Kubernetes', 'Terraform', 'Ansible'],
           repository: 'https://github.com/Tom-Mendy/Whanos',
           caseStudy: '/fr/projects/whanos/',
           workflow: [
             { label: 'Provisionner', detail: 'Terraform crée quatre instances Linode. Ansible configure Jenkins sur une machine dédiée et installe Kubernetes via Kubespray.' },
-            { label: 'Construire', detail: 'Jenkins détecte le langage à partir des fichiers du dépôt et publie l’image sur GitHub Container Registry.' },
+            { label: 'Construire', detail: 'Jenkins détecte le langage parmi 8 piles (C, Java, JS, Python, Befunge, Go, C++, Rust) et publie l’image sur GitHub Container Registry.' },
             { label: 'Déployer', detail: 'Si whanos.yml est présent, le pipeline génère un Deployment et un Service Kubernetes. Sinon, il s’arrête après la publication de l’image.' },
           ],
         },
         {
           name: 'Sumfleet',
-          eyebrow: 'Projet de fin d’études · depuis 2025',
-          description: 'Environnements de développement standardisés avec Dev Containers, tests E2E Playwright conteneurisés et déploiements staging et production avec Docker Compose.',
+          eyebrow: 'Projet de fin d’études (EIP) · depuis 2025',
+          description: 'Mon périmètre plateforme sur ce projet d’équipe : environnements de développement reproductibles avec Dev Containers, tests E2E Playwright conteneurisés et déploiements staging et production avec Docker Compose.',
           tags: ['Next.js', 'ElysiaJS', 'PostgreSQL', 'Playwright', 'Docker'],
+          visibilityNote: 'Dépôt privé · projet en cours',
           workflow: [
-            { label: 'Développer', detail: 'Les Dev Containers définissent un environnement reproductible pour lancer le projet en local.' },
-            { label: 'Tester', detail: 'Playwright exécute les tests de bout en bout dans des conteneurs.' },
-            { label: 'Déployer', detail: 'Docker Compose définit les services de staging et de production.' },
+            { label: 'Développer', detail: 'Les Dev Containers unifient l’outillage local (Next.js, ElysiaJS, PostgreSQL) pour limiter les écarts entre postes.' },
+            { label: 'Tester', detail: 'Playwright exécute les tests de bout en bout dans des conteneurs isolés avant la mise en ligne.' },
+            { label: 'Déployer', detail: 'Docker Compose décrit les services de staging et de production de manière reproductible.' },
           ],
         },
       ],
@@ -154,10 +164,10 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       eyebrow: 'Boîte à outils',
       title: 'Les outils que j’utilise pour livrer et exploiter.',
       groups: [
-        { name: 'Conteneurs et orchestration', items: ['Docker', 'Kubernetes', 'Helm', 'Traefik', 'NFS'] },
-        { name: 'CI/CD et infrastructure', items: ['GitLab CI/CD', 'GitHub Actions', 'Jenkins', 'Terraform', 'Ansible'] },
-        { name: 'Observabilité et sécurité', items: ['Prometheus', 'Grafana', 'Loki', 'SonarQube', 'Trivy', 'Infisical'] },
-        { name: 'Développement et données', items: ['Bash', 'Python', 'Go', 'Java / Spring Boot', 'TypeScript', 'PostgreSQL'] },
+        { name: 'Conteneurs et orchestration', items: ['Kubernetes', 'Talos Linux', 'Flux', 'Helm', 'Cilium', 'Docker', 'Traefik'] },
+        { name: 'CI/CD et infrastructure', items: ['GitLab CI/CD', 'Forgejo Actions', 'GitHub Actions', 'Jenkins', 'Terraform', 'Ansible'] },
+        { name: 'Observabilité et sécurité', items: ['Prometheus', 'Grafana', 'Loki', 'SonarQube', 'Trivy', 'Infisical', 'Authentik'] },
+        { name: 'Développement et données', items: ['Bash', 'Python', 'Go', 'Java / Spring Boot', 'TypeScript', 'PostgreSQL', 'CloudNativePG'] },
       ],
     },
     profile: {
@@ -175,6 +185,8 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       title: 'Je cherche une équipe qui traite la plateforme comme un produit.',
       body: 'Je suis disponible pour un stage de fin d’études de six mois, de mars à août 2027. Le plus simple est de m’écrire directement.',
       email: 'Écrire un e-mail',
+      copyEmail: 'Copier l’adresse',
+      copied: 'Adresse copiée',
       linkedin: 'Voir mon LinkedIn',
     },
     footer: 'Conçu et développé par Tom Mendy avec Astro.',
@@ -189,55 +201,56 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
     hero: {
       eyebrow: 'DevOps / Platform Engineer · Bordeaux, France',
       title: 'I make deployments shorter and systems more predictable.',
-      intro: 'I’m a fifth-year Epitech student and a Certified Kubernetes Application Developer. I work on CI/CD, Kubernetes and observability in industry and in my homelab.',
+      intro: 'I’m a fifth-year Epitech student and a Certified Kubernetes Application Developer. I work on CI/CD, Kubernetes and observability in industry and on my Talos Linux cluster.',
       availability: 'Final-year internship · 6 months · March to August 2027',
       contact: 'Contact me',
       cv: 'Download my CV',
-      diagramLabel: 'Diagram showing a Git change passing through CI checks, Flux and Helm before reaching a three-node Kubernetes cluster.',
+      diagramLabel: 'Diagram showing a Git change moving through Forgejo Actions and Flux into a three-node Talos Linux control-plane cluster backed by Cilium, CloudNativePG, Infisical and Prometheus.',
     },
     metrics: [
       { value: '< 3 min', label: 'to deploy, down from roughly 10 minutes' },
       { value: '5 min', label: 'for a Java workload that previously took about 30 minutes' },
-      { value: '3 nodes', label: 'in the homelab before Talos' },
+      { value: '3× Talos', label: 'HA Kubernetes cluster (etcd quorum, Cilium, Flux & 13 replicated CNPG databases)' },
       { value: 'CKAD', label: 'certification valid through August 2028' },
     ],
     projects: {
       eyebrow: 'Selected work',
       title: 'Systems that actually run.',
-      intro: 'The homelab is where I practise operations. Whanos taught me how to build a delivery system. Sumfleet puts me at the boundary between platform and product work.',
+      intro: 'The Talos Linux homelab is where I practise daily operations. Whanos taught me how to build a multi-language delivery system. Sumfleet puts me at the boundary between platform and product work.',
       source: 'View repository',
       read: 'Read the case study',
       items: [
         {
           name: 'Kubernetes homelab',
           eyebrow: 'Featured project · personal and public',
-          description: 'A three-machine homelab with Kubernetes applications managed by Flux and Helm. I run ingress, secrets, PostgreSQL, shared NFS storage, observability and recovery procedures.',
-          tags: ['Kubernetes', 'Flux', 'Helm', 'Infisical', 'CloudNativePG'],
+          description: 'A three-node Talos Linux control-plane cluster (HA etcd quorum) reconciled by Flux from Forgejo. It runs Cilium, MetalLB, Traefik, cert-manager, Harbor, Authentik SSO, Infisical, 13 CloudNativePG PostgreSQL clusters replicated across 2 instances, Synology NFS storage, Prometheus/Grafana and automated weekly upgrades.',
+          tags: ['Talos Linux', 'Kubernetes', 'Cilium', 'Flux', 'CloudNativePG', 'Infisical'],
           repository: 'https://github.com/Tom-Mendy/homelab',
           caseStudy: '/en/projects/homelab/',
         },
         {
           name: 'Whanos',
           eyebrow: 'Epitech project · 2024',
-          description: 'A Jenkins platform that detects a repository’s technology, builds and publishes its Docker image, then deploys it to Kubernetes from a whanos.yml file.',
+          description: 'A Jenkins platform that detects a repository’s language across 8 supported stacks, builds and publishes its Docker image to GHCR, then deploys it to Kubernetes when a whanos.yml file is present.',
           tags: ['Jenkins', 'Docker', 'Kubernetes', 'Terraform', 'Ansible'],
           repository: 'https://github.com/Tom-Mendy/Whanos',
           caseStudy: '/en/projects/whanos/',
           workflow: [
             { label: 'Provision', detail: 'Terraform provisions four Linode instances. Ansible sets up a dedicated Jenkins host and installs Kubernetes through Kubespray.' },
-            { label: 'Build', detail: 'Jenkins detects the language from repository files and publishes the image to GitHub Container Registry.' },
+            { label: 'Build', detail: 'Jenkins detects the language across 8 stacks (C, Java, JS, Python, Befunge, Go, C++, Rust) and publishes the image to GitHub Container Registry.' },
             { label: 'Deploy', detail: 'When whanos.yml exists, the pipeline generates a Kubernetes Deployment and Service. Otherwise it stops after publishing the image.' },
           ],
         },
         {
           name: 'Sumfleet',
-          eyebrow: 'Final-year project · since 2025',
-          description: 'Standardised development environments with Dev Containers, containerised Playwright E2E tests, and staging and production deployments with Docker Compose.',
+          eyebrow: 'Final-year project (EIP) · since 2025',
+          description: 'My platform scope on this team project: reproducible local setups with Dev Containers, containerised Playwright E2E tests, and staging and production deployments with Docker Compose.',
           tags: ['Next.js', 'ElysiaJS', 'PostgreSQL', 'Playwright', 'Docker'],
+          visibilityNote: 'Private repository · in progress',
           workflow: [
-            { label: 'Develop', detail: 'Dev Containers define a reproducible environment for running the project locally.' },
-            { label: 'Test', detail: 'Playwright runs end-to-end tests in containers.' },
-            { label: 'Deploy', detail: 'Docker Compose defines the staging and production services.' },
+            { label: 'Develop', detail: 'Dev Containers standardise local tooling (Next.js, ElysiaJS, PostgreSQL) so every teammate runs the same environment.' },
+            { label: 'Test', detail: 'Playwright runs end-to-end tests inside isolated containers before release.' },
+            { label: 'Deploy', detail: 'Docker Compose defines the staging and production services reproducibly.' },
           ],
         },
       ],
@@ -278,10 +291,10 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       eyebrow: 'Toolbox',
       title: 'Tools I use to ship and operate software.',
       groups: [
-        { name: 'Containers and orchestration', items: ['Docker', 'Kubernetes', 'Helm', 'Traefik', 'NFS'] },
-        { name: 'CI/CD and infrastructure', items: ['GitLab CI/CD', 'GitHub Actions', 'Jenkins', 'Terraform', 'Ansible'] },
-        { name: 'Observability and security', items: ['Prometheus', 'Grafana', 'Loki', 'SonarQube', 'Trivy', 'Infisical'] },
-        { name: 'Development and data', items: ['Bash', 'Python', 'Go', 'Java / Spring Boot', 'TypeScript', 'PostgreSQL'] },
+        { name: 'Containers and orchestration', items: ['Kubernetes', 'Talos Linux', 'Flux', 'Helm', 'Cilium', 'Docker', 'Traefik'] },
+        { name: 'CI/CD and infrastructure', items: ['GitLab CI/CD', 'Forgejo Actions', 'GitHub Actions', 'Jenkins', 'Terraform', 'Ansible'] },
+        { name: 'Observability and security', items: ['Prometheus', 'Grafana', 'Loki', 'SonarQube', 'Trivy', 'Infisical', 'Authentik'] },
+        { name: 'Development and data', items: ['Bash', 'Python', 'Go', 'Java / Spring Boot', 'TypeScript', 'PostgreSQL', 'CloudNativePG'] },
       ],
     },
     profile: {
@@ -299,6 +312,8 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       title: 'I am looking for a team that treats its platform as a product.',
       body: 'I am available for a six-month final-year internship from March to August 2027. Email is the quickest way to reach me.',
       email: 'Send an email',
+      copyEmail: 'Copy email',
+      copied: 'Email copied',
       linkedin: 'View LinkedIn',
     },
     footer: 'Designed and built by Tom Mendy with Astro.',

@@ -6,233 +6,372 @@ interface Props {
 const { label } = Astro.props;
 const french = Astro.currentLocale === 'fr';
 const delivery = [
-  { name: 'Git', role: 'Source' },
-  { name: 'CI', role: 'Validation' },
-  { name: 'Flux + Helm', role: 'GitOps' },
+  { name: 'Forgejo', role: 'Git · Harbor' },
+  { name: 'CI', role: french ? 'Contrôles' : 'Checks' },
+  { name: 'Flux', role: '30 Kust. · 9 HR' },
 ];
 const nodes = [
-  { name: 'node1', role: french ? 'Plan de contrôle' : 'Control plane' },
-  { name: 'node2', role: 'Worker' },
-  { name: 'node3', role: 'Worker + GPU' },
+  { name: 'node1', role: 'CP · 8 vCPU', badge: null },
+  { name: 'node2', role: 'CP · 4 vCPU', badge: null },
+  { name: 'node3', role: 'CP · 24 vCPU', badge: 'GPU' },
 ];
 const services = [
-  { name: 'Infisical', role: 'Secrets' },
-  { name: 'NFS', role: french ? 'Stockage' : 'Storage' },
-  { name: 'Grafana', role: french ? 'Observabilité' : 'Observability' },
+  { name: 'CNPG ×13', role: '2× PG · NFS' },
+  { name: 'Infisical', role: 'Secrets · SSO' },
+  { name: 'Grafana', role: 'Prometheus' },
 ];
 const summary = french
-  ? 'Un plan de contrôle et deux workers, dont un équipé d’un GPU. Infisical fournit les secrets, NFS le stockage et Grafana l’observabilité.'
-  : 'One control plane and two workers, including one with a GPU. Infisical supplies secrets, NFS provides storage, and Grafana supports observability.';
+  ? 'Un changement Git sur Forgejo passe par les contrôles CI et Flux (30 Kustomizations, 9 HelmReleases) vers un cluster Talos Linux v1.14 / Kubernetes v1.37 à trois nœuds control-plane avec quorum etcd HA et Cilium (node1 8 vCPU, node2 4 vCPU, node3 24 vCPU + GPU), connecté à 13 clusters PostgreSQL CloudNativePG répliqués, Infisical/Authentik SSO, stockage NFS Synology et Prometheus/Grafana.'
+  : 'A Git change on Forgejo flows through CI checks and Flux (30 Kustomizations, 9 HelmReleases) into a Talos Linux v1.14 / Kubernetes v1.37 three-node control-plane cluster with HA etcd quorum and Cilium (node1 8 vCPU, node2 4 vCPU, node3 24 vCPU + GPU), backed by 13 replicated CloudNativePG PostgreSQL clusters, Infisical/Authentik SSO, Synology NFS storage, and Prometheus/Grafana.';
 ---
 
 <div class="cluster-topology" role="img" aria-label={`${label} ${summary}`}>
-  <div class="topology-content" aria-hidden="true">
-    <ol class="delivery" data-topology="delivery">
-      {delivery.map(step => (
-        <li class="card">
-          <strong>{step.name}</strong>
-          <small>{step.role}</small>
-        </li>
-      ))}
-    </ol>
-
-    <div class="cluster" data-topology="compute">
-      <div class="cluster-heading">
-        <strong>Kubernetes</strong>
-        <small>{french ? '3 nœuds' : '3 nodes'}</small>
+  <div class="topology-canvas" aria-hidden="true">
+    <div class="tier" data-topology="delivery">
+      <div class="tier-head">
+        <span>01 · {french ? 'Livraison GitOps' : 'GitOps delivery'}</span>
+        <span>{french ? 'CI hors cluster → Flux' : 'Offline CI → Flux'}</span>
       </div>
-      <ul class="nodes">
+      <ol class="delivery-row">
+        {delivery.map((step, index) => (
+          <>
+            <li class="node-card">
+              <strong>{step.name}</strong>
+              <small>{step.role}</small>
+            </li>
+            {index < delivery.length - 1 && (
+              <li class="flow-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 12" fill="none">
+                  <path d="M1 6h19m-4.5-4.5L20.5 6l-5 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </li>
+            )}
+          </>
+        ))}
+      </ol>
+    </div>
+
+    <div class="bridge-vertical" data-connector="delivery">
+      <span class="bridge-line"></span>
+      <span class="bridge-tag">{french ? 'réconcilie' : 'reconcile'}</span>
+      <svg class="bridge-tip" viewBox="0 0 12 16" fill="none">
+        <path d="M6 0v13.5m-4-4L6 14l4-4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </div>
+
+    <div class="tier cluster-frame" data-topology="compute">
+      <div class="cluster-head">
+        <div class="cluster-title">
+          <span class="status-dot"></span>
+          <strong>Talos v1.14 · K8s v1.37</strong>
+        </div>
+        <span class="cluster-meta">3× CP · Cilium · Traefik</span>
+      </div>
+      <ul class="nodes-grid">
         {nodes.map(node => (
-          <li class="card">
-            <strong>{node.name}</strong>
+          <li class="node-card node-compute">
+            <div class="node-top">
+              <strong>{node.name}</strong>
+              {node.badge && <span class="node-badge">{node.badge}</span>}
+            </div>
             <small>{node.role}</small>
           </li>
         ))}
       </ul>
     </div>
 
-    <ul class="services" data-topology="services">
-      {services.map(service => (
-        <li class="card">
-          <strong>{service.name}</strong>
-          <small>{service.role}</small>
-        </li>
-      ))}
-    </ul>
+    <div class="bridge-manifold" data-connector="services">
+      <svg viewBox="0 0 600 34" preserveAspectRatio="none" fill="none">
+        <path d="M300 0V34" stroke="currentColor" stroke-width="1.4" vector-effect="non-scaling-stroke" />
+        <path d="M100 34V17H500V34" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+      </svg>
+    </div>
+
+    <div class="tier" data-topology="services">
+      <div class="tier-head">
+        <span>03 · {french ? 'Plateforme & données' : 'Platform & data'}</span>
+        <span>nfs-k8s · OIDC · TLS</span>
+      </div>
+      <ul class="services-grid">
+        {services.map(service => (
+          <li class="node-card">
+            <strong>{service.name}</strong>
+            <small>{service.role}</small>
+          </li>
+        ))}
+      </ul>
+    </div>
   </div>
 </div>
 
 <style>
   .cluster-topology {
-    --canvas: #100e1e;
-    --panel: #191629;
-    --tile: #221e35;
-    --edge: #514866;
-    --trace: #9185ad;
-    --ink: #f8f6ff;
-    --muted: #c7bfd9;
-    --diagram-accent: #c4f4d1;
-    --drop: 26px;
+    --canvas: #0a0c19;
+    --panel: #12152a;
+    --tile: #181c36;
+    --edge: #2c3257;
+    --trace: #6c73a8;
+    --ink: #f4f6ff;
+    --muted: #cfd4ef;
+    --subtle: #aeb5da;
+    --diagram-accent: #8ff5c6;
+    color-scheme: only dark;
     container-type: inline-size;
     min-width: 0;
-    border-radius: 12px;
-    background: var(--canvas);
+    border: 1px solid #262c4d;
+    border-radius: 14px;
+    background:
+      radial-gradient(circle at 86% 0%, #2d32db33, transparent 54%),
+      radial-gradient(circle at 12% 100%, #8ff5c614, transparent 48%),
+      radial-gradient(circle, #ffffff11 1px, transparent 1px) 0 0 / 16px 16px,
+      var(--canvas);
     color: var(--ink);
   }
 
-  .topology-content {
-    padding: clamp(9px, 3.2cqi, 24px);
-    font-size: clamp(.75rem, .68rem + .45cqi, .98rem);
+  .topology-canvas {
+    padding: clamp(12px, 3.2cqi, 22px);
+    font-size: clamp(.75rem, .68rem + .35cqi, .92rem);
     line-height: 1.3;
   }
 
+  .tier {
+    transition: opacity .22s ease;
+  }
+
+  .tier-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 2px 8px;
+    margin-bottom: 7px;
+    color: var(--subtle);
+    font: 600 clamp(.66rem, .62rem + .16cqi, .72rem)/1.3 var(--mono);
+    letter-spacing: .03em;
+    text-transform: uppercase;
+  }
+
+  .tier-head span:last-child {
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--subtle);
+  }
+
   ol, ul {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 6px;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .card {
-    position: relative;
+  .delivery-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(14px, 4cqi, 24px) minmax(0, 1fr) clamp(14px, 4cqi, 24px) minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .flow-arrow {
+    display: grid;
+    place-items: center;
+    color: var(--delivery-trace, var(--trace));
+    transition: color .22s ease;
+  }
+
+  .flow-arrow svg {
+    width: clamp(12px, 3.4cqi, 20px);
+    height: 12px;
+  }
+
+  .nodes-grid,
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(6px, 1.8cqi, 10px);
+  }
+
+  .node-card {
     min-width: 0;
-    padding: clamp(5px, 1.6cqi, 12px);
+    padding: clamp(7px, 1.9cqi, 11px) clamp(7px, 2cqi, 12px);
     border: 1px solid var(--edge);
-    border-radius: 7px;
+    border-radius: 9px;
     background: var(--tile);
+    box-shadow: inset 0 1px 0 #ffffff0c;
+    transition: border-color .22s ease, background-color .22s ease, box-shadow .22s ease;
   }
 
-  .card strong, .card small {
+  .node-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3px 6px;
+  }
+
+  .node-card strong,
+  .node-card small {
     display: block;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
 
-  .card strong {
+  .node-card strong {
     font-family: var(--mono);
+    font-size: clamp(.73rem, .67rem + .3cqi, .88rem);
     font-weight: 650;
+    letter-spacing: -.015em;
+    color: var(--ink);
   }
 
-  small {
-    font-size: clamp(.6875rem, .63rem + .3cqi, .82rem);
+  .node-card small {
+    margin-top: 2px;
+    font-size: clamp(.67rem, .63rem + .2cqi, .76rem);
     color: var(--muted);
   }
 
-  .card small { margin-top: 3px; }
-
-  .delivery {
-    --gap: clamp(12px, 4cqi, 23px);
-    position: relative;
-    gap: var(--gap);
-    margin-bottom: var(--drop);
+  .node-badge {
+    padding: 1px 5px;
+    border: 1px solid #3f7c62;
+    border-radius: 4px;
+    background: #122922;
+    color: var(--diagram-accent);
+    font: 700 .62rem/1.35 var(--mono);
+    letter-spacing: .04em;
   }
 
-  .delivery .card:not(:last-child)::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: calc(100% + 1px);
-    width: var(--gap);
-    height: 1px;
-    background: var(--trace);
+  .bridge-vertical {
+    display: grid;
+    justify-items: center;
+    color: var(--delivery-trace, var(--trace));
+    transition: color .22s ease, opacity .22s ease;
   }
 
-  .delivery .card:not(:last-child)::before {
-    content: '';
-    position: absolute;
-    top: calc(50% - 3px);
-    left: calc(100% + var(--gap) - 7px);
-    width: 7px;
-    height: 7px;
-    border-top: 1px solid var(--trace);
-    border-right: 1px solid var(--trace);
-    transform: rotate(45deg);
+  .bridge-line {
+    width: 1.4px;
+    height: 8px;
+    background: currentColor;
   }
 
-  .delivery::after {
-    content: '';
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    right: calc((100% - var(--gap) * 2) / 6);
-    height: calc(var(--drop) / 2);
-    border-right: 1px solid var(--trace);
-    border-bottom: 1px solid var(--trace);
-    border-bottom-right-radius: 5px;
+  .bridge-tag {
+    padding: 1px 8px;
+    border: 1px solid color-mix(in srgb, currentColor 55%, transparent);
+    border-radius: 999px;
+    background: var(--canvas);
+    color: var(--muted);
+    font: 600 .66rem/1.35 var(--mono);
   }
 
-  .cluster {
-    position: relative;
-    padding: clamp(6px, 1.9cqi, 14px);
-    border: 1px solid var(--edge);
-    border-radius: 9px;
-    background: var(--panel);
+  .bridge-tip {
+    width: 12px;
+    height: 15px;
   }
 
-  .cluster::before {
-    content: '';
-    position: absolute;
-    left: 50%;
-    bottom: 100%;
-    height: calc(var(--drop) / 2 + 1px);
-    border-left: 1px solid var(--trace);
+  .cluster-frame {
+    padding: clamp(9px, 2.2cqi, 14px);
+    border: 1px solid var(--compute-edge, #343b66);
+    border-radius: 12px;
+    background: linear-gradient(180deg, #161a33, var(--panel));
+    box-shadow: var(--compute-glow, inset 0 1px 0 #ffffff0e);
+    transition: border-color .22s ease, box-shadow .22s ease, opacity .22s ease;
   }
 
-  .cluster::after {
-    content: '';
-    position: absolute;
-    bottom: calc(100% + 2px);
-    left: calc(50% - 3px);
-    width: 7px;
-    height: 7px;
-    border-right: 1px solid var(--trace);
-    border-bottom: 1px solid var(--trace);
-    transform: rotate(45deg);
-  }
-
-  .cluster-heading {
+  .cluster-head {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    align-items: baseline;
+    align-items: center;
     gap: 4px 10px;
-    margin: 0 1px 7px;
+    margin-bottom: 9px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid #262c4d;
   }
 
-  .services {
-    position: relative;
-    margin-top: var(--drop);
+  .cluster-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
   }
 
-  .services::before {
-    content: '';
-    position: absolute;
-    bottom: 100%;
-    left: 50%;
-    height: var(--drop);
-    border-left: 1px solid var(--trace);
+  .cluster-title strong {
+    font-family: var(--mono);
+    font-size: clamp(.74rem, .69rem + .26cqi, .88rem);
+    font-weight: 700;
   }
 
-  .services::after {
-    content: '';
-    position: absolute;
-    bottom: calc(100% + var(--drop) / 2);
-    inset-inline: calc((100% - 12px) / 6);
-    height: 1px;
-    background: var(--trace);
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--diagram-accent);
+    box-shadow: 0 0 0 3px #8ff5c626;
   }
 
-  .services .card:not(:nth-child(2))::before {
-    content: '';
-    position: absolute;
-    bottom: 100%;
-    left: 50%;
-    height: calc(var(--drop) / 2);
-    border-left: 1px solid var(--trace);
+  .cluster-meta {
+    color: var(--subtle);
+    font: 600 clamp(.66rem, .62rem + .16cqi, .73rem)/1.3 var(--mono);
   }
 
-  .delivery .card { border-color: var(--delivery-edge, var(--edge)); }
-  .cluster { border-color: var(--compute-edge, var(--edge)); }
-  .services .card { border-color: var(--services-edge, var(--edge)); }
+  .bridge-manifold {
+    height: 26px;
+    color: var(--services-trace, var(--trace));
+    transition: color .22s ease, opacity .22s ease;
+  }
+
+  .bridge-manifold svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Active layer states driven by HomelabExplorer */
+  [data-topology="delivery"] { opacity: var(--delivery-opacity, 1); }
+  [data-topology="compute"] { opacity: var(--compute-opacity, 1); }
+  [data-topology="services"] { opacity: var(--services-opacity, 1); }
+  [data-connector="delivery"] { opacity: var(--delivery-connector-opacity, 1); }
+  [data-connector="services"] { opacity: var(--services-connector-opacity, 1); }
+
+  [data-topology="delivery"] .node-card {
+    border-color: var(--delivery-edge, var(--edge));
+    background: var(--delivery-bg, var(--tile));
+    box-shadow: var(--delivery-glow, inset 0 1px 0 #ffffff0c);
+  }
+
+  [data-topology="compute"] .node-card {
+    border-color: var(--compute-tile-edge, var(--edge));
+    background: var(--compute-bg, var(--tile));
+  }
+
+  [data-topology="services"] .node-card {
+    border-color: var(--services-edge, var(--edge));
+    background: var(--services-bg, var(--tile));
+    box-shadow: var(--services-glow, inset 0 1px 0 #ffffff0c);
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { box-shadow: 0 0 0 3px #8ff5c626; }
+    50% { box-shadow: 0 0 0 6px #8ff5c612; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .status-dot {
+      animation: pulse-dot 3.2s ease-in-out infinite;
+    }
+  }
+
+  @container (max-width: 360px) {
+    .tier-head span:last-child {
+      display: none;
+    }
+
+    .node-card {
+      padding: 6px;
+    }
+
+    .node-badge {
+      padding: 0 4px;
+      font-size: .58rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tier, .node-card, .flow-arrow, .bridge-vertical, .bridge-manifold, .cluster-frame {
+      transition: none;
+    }
+  }
 </style>

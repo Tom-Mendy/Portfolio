@@ -1,20 +1,27 @@
 # Tom Mendy
 
-> Portfolio bilingue de Tom Mendy, ingénieur DevOps et Platform Engineer basé à Bordeaux.
+> Bilingual portfolio of Tom Mendy, a DevOps and Platform Engineer based in Bordeaux, France. Fifth-year Epitech Bordeaux student and Linux Foundation Certified Kubernetes Application Developer (CKAD, valid through August 2028), seeking a six-month final-year internship from March to August 2027.
 
-## Pages principales
+- Location: Bordeaux, France
+- Contact: contact@tom-mendy.com
+- Languages: French (native), English (professional B2)
+- Full dossier: [llms-full.txt](https://tom-mendy.com/llms-full.txt)
 
-- [Portfolio en français](https://tom-mendy.com/fr/)
-- [Portfolio in English](https://tom-mendy.com/en/)
-- [Étude de cas du homelab Kubernetes](https://tom-mendy.com/fr/projects/homelab/)
-- [Kubernetes homelab case study](https://tom-mendy.com/en/projects/homelab/)
-- [Retour d’expérience sur la migration vers Talos Linux](https://tom-mendy.com/fr/articles/talos-linux/)
-- [Talos Linux migration field notes](https://tom-mendy.com/en/articles/talos-linux/)
-- [Étude de cas Whanos](https://tom-mendy.com/fr/projects/whanos/)
-- [Whanos CI/CD case study](https://tom-mendy.com/en/projects/whanos/)
-- [CV de Tom Mendy](https://tom-mendy.com/downloads/Tom-Mendy-CV-2027.pdf)
+## Key Pages (HTML & Markdown Mirrors)
 
-## Profils publics
+- [Portfolio (English)](https://tom-mendy.com/en/) ([Markdown](https://tom-mendy.com/en/index.md)): Overview, verified delivery metrics, featured infrastructure projects, experience timeline, skills, and contact details.
+- [Portfolio (Français)](https://tom-mendy.com/fr/) ([Markdown](https://tom-mendy.com/fr/index.md)): Version française complète du portfolio, métriques, projets, expériences, compétences et contact.
+- [Kubernetes Homelab Case Study (EN)](https://tom-mendy.com/en/projects/homelab/) ([Markdown](https://tom-mendy.com/en/projects/homelab.md)): Three-node Talos Linux v1.14 / Kubernetes v1.37 HA control-plane cluster, Cilium, MetalLB, Traefik, Forgejo Actions CI gates, Flux (30 Kustomizations, 9 HelmReleases), Harbor, Authentik SSO, Infisical runtime secrets, 13 replicated CloudNativePG clusters, Synology NFS storage, and automated Sunday upgrades.
+- [Étude de cas Homelab Kubernetes (FR)](https://tom-mendy.com/fr/projects/homelab/) ([Markdown](https://tom-mendy.com/fr/projects/homelab.md)): Architecture détaillée du cluster Talos Linux à trois nœuds control-plane HA, Cilium, chaîne GitOps Flux, 13 clusters PostgreSQL CNPG répliqués, Infisical, stockage NFS et maintenance hebdomadaire automatisée.
+- [Whanos CI/CD Case Study (EN)](https://tom-mendy.com/en/projects/whanos/) ([Markdown](https://tom-mendy.com/en/projects/whanos.md)): Jenkins build and deployment platform supporting 8 languages, Terraform/Ansible/Kubespray provisioning on Linode, GHCR publishing, and optional Kubernetes deployment via `whanos.yml`.
+- [Étude de cas Whanos (FR)](https://tom-mendy.com/fr/projects/whanos/) ([Markdown](https://tom-mendy.com/fr/projects/whanos.md)): Plateforme Jenkins de détection de 8 langages, publication d'images sur GHCR et déploiement Kubernetes piloté par `whanos.yml`.
+- [Talos Linux Migration Field Notes (EN)](https://tom-mendy.com/en/articles/talos-linux/) ([Markdown](https://tom-mendy.com/en/articles/talos-linux.md)): Engineering notes on migrating all three homelab hosts from Ubuntu to a 3-node HA Talos Linux cluster (3/3 etcd quorum) with rehearsed rollback procedures and automated Sunday maintenance.
+- [Retour d'expérience Talos Linux (FR)](https://tom-mendy.com/fr/articles/talos-linux/) ([Markdown](https://tom-mendy.com/fr/articles/talos-linux.md)): Notes techniques sur la migration complète des trois nœuds vers Talos Linux (quorum etcd 3/3), la répétition du retour arrière et la maintenance automatisée.
 
-- [GitHub](https://github.com/Tom-Mendy)
-- [LinkedIn](https://linkedin.com/in/tom-mendy)
+## Public Code & Documents
+
+- [Tom-Mendy/homelab](https://github.com/Tom-Mendy/homelab): Public GitOps Talos Linux / Kubernetes homelab repository, Helm charts, CI validation scripts, and operational runbooks.
+- [Tom-Mendy/Whanos](https://github.com/Tom-Mendy/Whanos): Jenkins Job DSL, 8-language build pipeline, Terraform/Ansible provisioning, and Kubernetes manifest generator.
+- [CV (French PDF)](https://tom-mendy.com/downloads/Tom-Mendy-CV-2027.pdf): Curriculum Vitae for 2027 final-year internship applications.
+- [GitHub Profile](https://github.com/Tom-Mendy): Public repositories and contributions.
+- [LinkedIn Profile](https://linkedin.com/in/tom-mendy): Professional profile and experience history.

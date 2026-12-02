@@ -9,17 +9,34 @@ interface Props {
   locale: Locale;
   alternatePath?: string;
   ogType?: "website" | "article";
+  publishedTime?: string;
+  modifiedTime?: string;
   noindex?: boolean;
   structuredData?: Record<string, unknown>;
 }
 
-const { title, description, locale, alternatePath, ogType = "website", noindex = false, structuredData } = Astro.props;
+const {
+  title,
+  description,
+  locale,
+  alternatePath,
+  ogType = "website",
+  publishedTime,
+  modifiedTime,
+  noindex = false,
+  structuredData,
+} = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const socialImage = new URL('/social-card.png', Astro.site);
-const socialImageAlt = 'Tom Mendy. DevOps & Platform Engineering. Kubernetes, GitOps, Infrastructure as Code.';
+const socialImageAlt = locale === 'fr'
+  ? 'Tom Mendy. Ingénieur DevOps et Platform Engineer. Kubernetes, GitOps, Infrastructure as Code.'
+  : 'Tom Mendy. DevOps & Platform Engineering. Kubernetes, GitOps, Infrastructure as Code.';
 const alternate = alternatePath ? new URL(alternatePath, Astro.site) : undefined;
 const frenchUrl = locale === 'fr' ? canonical : alternate;
 const englishUrl = locale === 'en' ? canonical : alternate;
+const normalizedPath = Astro.url.pathname.replace(/\/+$/, '');
+const markdownPath = normalizedPath === `/${locale}` ? `/${locale}/index.md` : `${normalizedPath}.md`;
+const markdownUrl = !noindex ? new URL(markdownPath, Astro.site) : undefined;
 const structuredDataJson = structuredData
   ? JSON.stringify(structuredData).replace(/</g, '\\u003c')
   : undefined;
@@ -33,9 +50,10 @@ const structuredDataJson = structuredData
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
+    <meta name="author" content="Tom Mendy" />
     <meta name="description" content={description} />
     <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#f7f5ff" />
+    <meta name="theme-color" content="#f7f7fc" />
     <script is:inline src="/theme.js"></script>
     <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
     <link rel="icon" type="image/x-icon" sizes="64x64" href="/favicon.ico" />
@@ -52,6 +70,9 @@ const structuredDataJson = structuredData
             <link rel="alternate" hreflang="x-default" href={frenchUrl} />
           </>
         )}
+        {markdownUrl && <link rel="alternate" type="text/markdown" href={markdownUrl} title={locale === 'fr' ? 'Version Markdown de cette page' : 'Markdown version of this page'} />}
+        <link rel="alternate" type="text/plain" href={new URL('/llms.txt', Astro.site)} title="LLMs summary" />
+        <link rel="alternate" type="text/plain" href={new URL('/llms-full.txt', Astro.site)} title="LLMs full dossier" />
       </>
     )}
     <meta property="og:type" content={ogType} />
@@ -66,6 +87,13 @@ const structuredDataJson = structuredData
     <meta property="og:site_name" content="Tom Mendy" />
     <meta property="og:locale" content={locale === 'fr' ? 'fr_FR' : 'en_GB'} />
     <meta property="og:locale:alternate" content={locale === 'fr' ? 'en_GB' : 'fr_FR'} />
+    {ogType === 'article' && (
+      <>
+        <meta property="article:author" content="Tom Mendy" />
+        {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+        {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
+      </>
+    )}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={socialImage} />
     <meta name="twitter:image:alt" content={socialImageAlt} />

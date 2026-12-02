@@ -11,12 +11,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 >
   <main id="content" class="error-page shell">
     <div class="error-card">
-      <p class="error-code">Erreur 404 · Error 404</p>
+      <p class="error-code">Erreur 404 · <span lang="en">Error 404</span></p>
       <h1>Page introuvable.</h1>
-      <p>Cette adresse ne mène nulle part. The page you requested could not be found.</p>
+      <p>Cette adresse ne mène nulle part. <span lang="en">The page you requested could not be found.</span></p>
       <div class="button-row">
         <a class="button primary" href="/fr/">Accueil en français</a>
-        <a class="button secondary" href="/en/" hreflang="en">English home</a>
+        <a class="button secondary" href="/en/" hreflang="en" lang="en">English home</a>
         <ThemePicker locale="fr" />
       </div>
     </div>
