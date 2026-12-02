@@ -30,3 +30,45 @@ export function createProfilePageStructuredData(locale: Locale, description: str
     },
   };
 }
+
+interface EditorialPage {
+  site: URL;
+  path: string;
+  locale: Locale;
+  title: string;
+  description: string;
+  image?: string;
+}
+
+export function createEditorialStructuredData({ site, path, locale, title, description, image }: EditorialPage) {
+  const url = new URL(path, site).href;
+  const authorUrl = new URL(`/${locale}/`, site).href;
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Article',
+        '@id': `${url}#article`,
+        mainEntityOfPage: url,
+        headline: title,
+        description,
+        inLanguage: locale,
+        author: {
+          '@id': new URL('/fr/#tom-mendy', site).href,
+          '@type': 'Person',
+          name: 'Tom Mendy',
+          url: authorUrl,
+        },
+        ...(image && { image: new URL(image, site).href }),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: locale === 'fr' ? 'Portfolio de Tom Mendy' : 'Tom Mendy’s portfolio', item: authorUrl },
+          { '@type': 'ListItem', position: 2, name: title, item: url },
+        ],
+      },
+    ],
+  };
+}

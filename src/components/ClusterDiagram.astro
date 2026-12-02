@@ -1,289 +1,238 @@
 ---
 interface Props {
   label: string;
-  compact?: boolean;
 }
 
-const { label, compact = false } = Astro.props;
-const fr = Astro.currentLocale === 'fr';
-const steps = [
+const { label } = Astro.props;
+const french = Astro.currentLocale === 'fr';
+const delivery = [
   { name: 'Git', role: 'Source' },
   { name: 'CI', role: 'Validation' },
-  { name: 'Flux + Helm', role: fr ? 'Réconciliation' : 'Reconciliation' },
+  { name: 'Flux + Helm', role: 'GitOps' },
 ];
 const nodes = [
-  { name: 'node1', role: fr ? 'Plan de contrôle' : 'Control plane' },
+  { name: 'node1', role: french ? 'Plan de contrôle' : 'Control plane' },
   { name: 'node2', role: 'Worker' },
   { name: 'node3', role: 'Worker + GPU' },
 ];
 const services = [
   { name: 'Infisical', role: 'Secrets' },
-  { name: 'NFS', role: fr ? 'Stockage' : 'Storage' },
-  { name: 'Grafana', role: fr ? 'Observabilité' : 'Observability' },
+  { name: 'NFS', role: french ? 'Stockage' : 'Storage' },
+  { name: 'Grafana', role: french ? 'Observabilité' : 'Observability' },
 ];
-const details = fr
-  ? 'Un plan de contrôle et deux workers, dont un équipé d’un GPU. Infisical gère les secrets, NFS le stockage et Grafana l’observabilité.'
-  : 'One control plane and two workers, including one with a GPU. Infisical handles secrets, NFS provides storage, and Grafana supports observability.';
+const summary = french
+  ? 'Un plan de contrôle et deux workers, dont un équipé d’un GPU. Infisical fournit les secrets, NFS le stockage et Grafana l’observabilité.'
+  : 'One control plane and two workers, including one with a GPU. Infisical supplies secrets, NFS provides storage, and Grafana supports observability.';
 ---
 
-<div class:list={['cluster-topology', { compact }]} role="img" aria-label={`${label} ${details}`}>
+<div class="cluster-topology" role="img" aria-label={`${label} ${summary}`}>
   <div class="topology-content" aria-hidden="true">
-    <div class="delivery">
-      {steps.map(step => (
-        <div class="delivery-step">
-          <small>{step.role}</small>
+    <ol class="delivery" data-topology="delivery">
+      {delivery.map(step => (
+        <li class="card">
           <strong>{step.name}</strong>
-        </div>
+          <small>{step.role}</small>
+        </li>
       ))}
-    </div>
+    </ol>
 
-    <div class="cluster">
+    <div class="cluster" data-topology="compute">
       <div class="cluster-heading">
         <strong>Kubernetes</strong>
-        <small>{fr ? '3 nœuds' : '3 nodes'}</small>
+        <small>{french ? '3 nœuds' : '3 nodes'}</small>
       </div>
-      <div class="nodes">
+      <ul class="nodes">
         {nodes.map(node => (
-          <div class="node">
-            <span class="node-vents"></span>
+          <li class="card">
             <strong>{node.name}</strong>
             <small>{node.role}</small>
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
 
-    <div class="services">
+    <ul class="services" data-topology="services">
       {services.map(service => (
-        <div class="service">
+        <li class="card">
           <strong>{service.name}</strong>
           <small>{service.role}</small>
-        </div>
+        </li>
       ))}
-    </div>
+    </ul>
   </div>
 </div>
 
 <style>
   .cluster-topology {
-    --board: #211c43;
-    --board-deep: #15152e;
-    --board-line: #8276b7;
-    --board-ink: #f0eff9;
-    --board-muted: #c4bbe9;
-    --board-mint: #c4f4d1;
-    --unit: clamp(17px, 5cqi, 34px);
+    --canvas: #100e1e;
+    --panel: #191629;
+    --tile: #221e35;
+    --edge: #514866;
+    --trace: #9185ad;
+    --ink: #f8f6ff;
+    --muted: #c7bfd9;
+    --diagram-accent: #c4f4d1;
+    --drop: 26px;
     container-type: inline-size;
-    width: 100%;
     min-width: 0;
-    background:
-      radial-gradient(circle, #dcd9ff22 1px, transparent 1.5px) 0 0 / 14px 14px,
-      var(--board-deep);
-    color: var(--board-ink);
-    border: 1px solid #dcd9ff33;
-    border-radius: 16px;
-  }
-
-  .cluster-topology.compact {
-    --unit: clamp(17px, 4.4cqi, 30px);
+    border-radius: 12px;
+    background: var(--canvas);
+    color: var(--ink);
   }
 
   .topology-content {
-    padding: var(--unit);
-    font-family: var(--mono, ui-monospace, monospace);
-    font-size: clamp(13px, 3cqi, 19px);
-    line-height: 1.25;
+    padding: clamp(9px, 3.2cqi, 24px);
+    font-size: clamp(.75rem, .68rem + .45cqi, .98rem);
+    line-height: 1.3;
   }
 
-  .topology-content strong,
-  .topology-content small {
-    display: block;
-  }
-
-  .topology-content small {
-    color: var(--board-muted);
-    font-size: clamp(10px, 2.2cqi, 13px);
-    font-weight: 500;
-  }
-
-  .delivery,
-  .nodes,
-  .services {
+  ol, ul {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
+
+  .card {
+    position: relative;
+    min-width: 0;
+    padding: clamp(5px, 1.6cqi, 12px);
+    border: 1px solid var(--edge);
+    border-radius: 7px;
+    background: var(--tile);
+  }
+
+  .card strong, .card small {
+    display: block;
+    overflow-wrap: anywhere;
+  }
+
+  .card strong {
+    font-family: var(--mono);
+    font-weight: 650;
+  }
+
+  small {
+    font-size: clamp(.6875rem, .63rem + .3cqi, .82rem);
+    color: var(--muted);
+  }
+
+  .card small { margin-top: 3px; }
 
   .delivery {
-    --trace-width: clamp(10px, 4cqi, 26px);
+    --gap: clamp(12px, 4cqi, 23px);
     position: relative;
-    grid-template-columns: .8fr .8fr 1.4fr;
-    gap: var(--trace-width);
-    margin-bottom: var(--unit);
+    gap: var(--gap);
+    margin-bottom: var(--drop);
   }
 
-  .delivery-step {
-    position: relative;
-    display: grid;
-    align-content: center;
-    gap: 3px;
-    padding: clamp(7px, 2cqi, 14px);
-    background: var(--board);
-    border: 1px solid var(--board-line);
-    border-radius: 5px;
-  }
-
-  .delivery-step:not(:last-child)::after {
+  .delivery .card:not(:last-child)::after {
     content: '';
     position: absolute;
     top: 50%;
-    left: 100%;
-    width: var(--trace-width);
+    left: calc(100% + 1px);
+    width: var(--gap);
+    height: 1px;
+    background: var(--trace);
+  }
+
+  .delivery .card:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    top: calc(50% - 3px);
+    left: calc(100% + var(--gap) - 7px);
+    width: 7px;
     height: 7px;
-    background: var(--board-line);
-    clip-path: polygon(0 calc(50% - .5px), calc(100% - 5px) calc(50% - .5px), calc(100% - 5px) 0, 100% 50%, calc(100% - 5px) 100%, calc(100% - 5px) calc(50% + .5px), 0 calc(50% + .5px));
-    transform: translateY(-50%);
+    border-top: 1px solid var(--trace);
+    border-right: 1px solid var(--trace);
+    transform: rotate(45deg);
   }
 
-  .delivery-step:last-child {
-    border-color: var(--board-mint);
-    color: var(--board-mint);
-  }
-
-  .delivery-step:last-child::after {
+  .delivery::after {
     content: '';
     position: absolute;
     top: 100%;
     left: 50%;
-    width: 7px;
-    height: calc(var(--unit) + 1px);
-    background: var(--board-mint);
-    clip-path: polygon(calc(50% - .5px) 0, calc(50% + .5px) 0, calc(50% + .5px) calc(100% - 5px), 100% calc(100% - 5px), 50% 100%, 0 calc(100% - 5px), calc(50% - .5px) calc(100% - 5px));
-    transform: translateX(-50%);
+    right: calc((100% - var(--gap) * 2) / 6);
+    height: calc(var(--drop) / 2);
+    border-right: 1px solid var(--trace);
+    border-bottom: 1px solid var(--trace);
+    border-bottom-right-radius: 5px;
   }
 
   .cluster {
     position: relative;
-    padding: clamp(11px, 3.7cqi, 24px);
-    background: var(--board);
-    border: 1px solid var(--board-line);
-    border-radius: 8px;
-    box-shadow: 0 6px 0 #322854, 0 7px 0 var(--board-line);
+    padding: clamp(6px, 1.9cqi, 14px);
+    border: 1px solid var(--edge);
+    border-radius: 9px;
+    background: var(--panel);
+  }
+
+  .cluster::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    height: calc(var(--drop) / 2 + 1px);
+    border-left: 1px solid var(--trace);
+  }
+
+  .cluster::after {
+    content: '';
+    position: absolute;
+    bottom: calc(100% + 2px);
+    left: calc(50% - 3px);
+    width: 7px;
+    height: 7px;
+    border-right: 1px solid var(--trace);
+    border-bottom: 1px solid var(--trace);
+    transform: rotate(45deg);
   }
 
   .cluster-heading {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
     justify-content: space-between;
-    gap: 4px 12px;
-    margin-bottom: clamp(23px, 6cqi, 35px);
-  }
-
-  .nodes {
-    --depth: clamp(7px, 2.6cqi, 16px);
-    gap: clamp(11px, 4cqi, 26px);
-    padding-right: var(--depth);
-  }
-
-  .node {
-    position: relative;
-    padding: clamp(7px, 2cqi, 12px);
-    background: #2d2654;
-    border: 1px solid var(--board-line);
-  }
-
-  .node::before,
-  .node::after {
-    content: '';
-    position: absolute;
-    background: #544780;
-  }
-
-  .node::before {
-    left: -1px;
-    bottom: 100%;
-    width: calc(100% + var(--depth) + 2px);
-    height: calc(var(--depth) + 1px);
-    clip-path: polygon(var(--depth) 0, 100% 0, calc(100% - var(--depth)) 100%, 0 100%);
-    background:
-      repeating-linear-gradient(90deg, transparent 0 6px, #7666a755 6px 7px) center / calc(100% - 30px) 45% no-repeat,
-      #544780;
-  }
-
-  .node::after {
-    top: calc(-1 * var(--depth) - 1px);
-    left: 100%;
-    width: calc(var(--depth) + 1px);
-    height: calc(100% + var(--depth) + 2px);
-    background: #342b60;
-    clip-path: polygon(0 var(--depth), 100% 0, 100% calc(100% - var(--depth)), 0 100%);
-  }
-
-  .node-vents {
-    display: block;
-    width: 60%;
-    max-width: 44px;
-    height: 4px;
-    margin-bottom: 7px;
-    color: var(--board-mint);
-    background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 5px);
-  }
-
-  .node:first-child .node-vents {
-    color: var(--board-muted);
-  }
-
-  .node small {
-    margin-top: 2px;
+    align-items: baseline;
+    gap: 4px 10px;
+    margin: 0 1px 7px;
   }
 
   .services {
-    --bus-length: clamp(18px, 5cqi, 31px);
     position: relative;
-    margin-top: calc(var(--unit) + var(--bus-length));
-    text-align: center;
+    margin-top: var(--drop);
   }
 
   .services::before {
     content: '';
     position: absolute;
-    bottom: calc(100% + var(--bus-length) / 2);
-    left: 16.666%;
-    right: 16.666%;
-    height: 1px;
-    background: var(--board-line);
+    bottom: 100%;
+    left: 50%;
+    height: var(--drop);
+    border-left: 1px solid var(--trace);
   }
 
   .services::after {
     content: '';
     position: absolute;
-    bottom: calc(100% + var(--bus-length) / 2);
-    left: 50%;
-    height: calc(var(--unit) + var(--bus-length) / 2 - 7px);
-    border-left: 1px solid var(--board-line);
+    bottom: calc(100% + var(--drop) / 2);
+    inset-inline: calc((100% - 12px) / 6);
+    height: 1px;
+    background: var(--trace);
   }
 
-  .service {
-    position: relative;
-  }
-
-  .service::before {
+  .services .card:not(:nth-child(2))::before {
     content: '';
     position: absolute;
+    bottom: 100%;
     left: 50%;
-    bottom: calc(100% + 4px);
-    height: calc(var(--bus-length) / 2 - 3px);
-    border-left: 1px solid var(--board-line);
+    height: calc(var(--drop) / 2);
+    border-left: 1px solid var(--trace);
   }
 
-  .service strong {
-    margin-bottom: 2px;
-  }
-
-  @container (max-width: 280px) {
-    .topology-content { padding: 11px; }
-    .topology-content small { font-family: var(--sans, sans-serif); }
-    .cluster { padding-inline: 8px; }
-    .node { padding-inline: 5px; }
-  }
+  .delivery .card { border-color: var(--delivery-edge, var(--edge)); }
+  .cluster { border-color: var(--compute-edge, var(--edge)); }
+  .services .card { border-color: var(--services-edge, var(--edge)); }
 </style>

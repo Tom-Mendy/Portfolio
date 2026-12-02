@@ -8,6 +8,10 @@
 - [Portfolio in English](https://tom-mendy.com/en/)
 - [Étude de cas du homelab Kubernetes](https://tom-mendy.com/fr/projects/homelab/)
 - [Kubernetes homelab case study](https://tom-mendy.com/en/projects/homelab/)
+- [Retour d’expérience sur la migration vers Talos Linux](https://tom-mendy.com/fr/articles/talos-linux/)
+- [Talos Linux migration field notes](https://tom-mendy.com/en/articles/talos-linux/)
+- [Étude de cas Whanos](https://tom-mendy.com/fr/projects/whanos/)
+- [Whanos CI/CD case study](https://tom-mendy.com/en/projects/whanos/)
 - [CV de Tom Mendy](https://tom-mendy.com/downloads/Tom-Mendy-CV-2027.pdf)
 
 ## Profils publics

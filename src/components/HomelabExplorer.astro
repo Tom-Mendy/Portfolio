@@ -1,0 +1,164 @@
+---
+import type { Locale } from '../data/portfolio';
+import ClusterDiagram from './ClusterDiagram.astro';
+
+interface Props {
+  locale: Locale;
+  label: string;
+}
+
+const { locale, label } = Astro.props;
+const french = locale === 'fr';
+const layers = french ? [
+  { id: 'delivery', name: 'Déploiement', detail: 'La CI valide les changements dans Git. Flux réconcilie ensuite le cluster avec les manifests et les charts Helm.' },
+  { id: 'compute', name: 'Nœuds', detail: 'Un nœud héberge le plan de contrôle. Les deux autres exécutent les applications et l’un dispose d’un GPU.' },
+  { id: 'services', name: 'Services', detail: 'Infisical fournit les secrets à l’exécution, le NAS partage les volumes via NFS et Grafana affiche les signaux du cluster.' },
+] : [
+  { id: 'delivery', name: 'Delivery', detail: 'CI checks changes in Git. Flux then reconciles the cluster with the manifests and Helm charts.' },
+  { id: 'compute', name: 'Nodes', detail: 'One node runs the control plane. The other two run applications, and one has a GPU.' },
+  { id: 'services', name: 'Services', detail: 'Infisical supplies runtime secrets, the NAS shares volumes over NFS, and Grafana displays cluster telemetry.' },
+];
+---
+
+<figure class="explorer">
+  <figcaption class="explorer-caption">
+    <strong>{french ? 'Architecture du homelab' : 'Homelab architecture'}</strong>
+    <span>{french ? 'Avant Talos' : 'Before Talos'}</span>
+  </figcaption>
+  <fieldset class="explorer-layers">
+    <legend class="visually-hidden">{french ? 'Couche du homelab' : 'Homelab layer'}</legend>
+    <div class="layer-options">
+      {layers.map((layer, index) => (
+        <label>
+          <input type="radio" name="homelab-layer" value={layer.id} aria-describedby={`homelab-${layer.id}`} checked={index === 0} />
+          <span>{layer.name}</span>
+        </label>
+      ))}
+    </div>
+    <ClusterDiagram label={label} />
+    <div class="layer-descriptions" aria-live="polite">
+      {layers.map(layer => <p id={`homelab-${layer.id}`} data-layer={layer.id}><strong>{layer.name}.</strong> {layer.detail}</p>)}
+    </div>
+  </fieldset>
+  <a class="explorer-link" href={`/${locale}/projects/homelab/#architecture`}>
+    {french ? 'Voir l’architecture complète' : 'View the full architecture'} <span aria-hidden="true">↗</span>
+  </a>
+</figure>
+
+<style>
+  .explorer {
+    --edge: #514866;
+    margin: 0;
+    padding: clamp(10px, 2vw, 22px);
+    border: 1px solid var(--edge);
+    border-radius: 16px;
+    background: #191629;
+    color: #f0eff9;
+    box-shadow: 0 24px 60px -32px #161032b3;
+  }
+
+  .explorer-caption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .25rem .75rem;
+    align-items: center;
+    padding: .2rem .25rem .4rem;
+    font: .75rem/1.4 var(--mono);
+  }
+
+  .explorer-caption span { color: #c4bbe9; }
+
+  .explorer-layers {
+    min-inline-size: 0;
+    margin: .65rem 0 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .layer-options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .3rem;
+    margin-bottom: .65rem;
+  }
+
+  .layer-options label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .3rem;
+    min-height: 44px;
+    padding: .35rem .2rem;
+    border: 1px solid var(--edge);
+    border-radius: 7px;
+    cursor: pointer;
+  }
+  .layer-options input {
+    flex: none;
+    margin: 0;
+    accent-color: var(--mint);
+    color-scheme: dark;
+  }
+  .layer-options span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(.73rem, 1.5vw, .875rem);
+    font-weight: 800;
+    line-height: 1.15;
+    text-align: center;
+  }
+  label:has(input:checked), label:hover { border-color: var(--mint); color: var(--mint); }
+  label:has(input:checked) { background: #24332e; }
+  label:has(input:focus-visible), .explorer a:focus-visible { outline: 3px solid var(--mint); outline-offset: 2px; }
+  .layer-descriptions {
+    min-height: 4.9rem;
+    padding: .65rem .25rem .1rem;
+  }
+  .layer-descriptions p {
+    margin: 0;
+    color: #ddd6f4;
+    font-size: .875rem;
+    line-height: 1.45;
+  }
+  @supports selector(:has(*)) {
+    .explorer:has(input[value="delivery"]:checked) [data-layer]:not([data-layer="delivery"]),
+    .explorer:has(input[value="compute"]:checked) [data-layer]:not([data-layer="compute"]),
+    .explorer:has(input[value="services"]:checked) [data-layer]:not([data-layer="services"]) { display: none; }
+  }
+
+  @supports not selector(:has(*)) {
+    .layer-options { display: none; }
+  }
+
+  @media (max-width: 380px) {
+    .layer-options label { flex-direction: column; }
+  }
+
+  .explorer-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    gap: .5rem;
+    padding-inline: .25rem;
+    color: var(--mint);
+    font-size: .8rem;
+    font-weight: 800;
+    text-underline-offset: .25em;
+  }
+
+  .explorer:has(input[value="delivery"]:checked) { --delivery-edge: var(--mint); }
+  .explorer:has(input[value="compute"]:checked) { --compute-edge: var(--mint); }
+  .explorer:has(input[value="services"]:checked) { --services-edge: var(--mint); }
+</style>

@@ -2,8 +2,19 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import HomelabCaseStudy from '../../../components/HomelabCaseStudy.astro';
 import { portfolioContent } from '../../../data/portfolio';
+import { createEditorialStructuredData } from '../../../data/seo';
 const content = portfolioContent.en;
+const title = 'Kubernetes homelab';
+const description = 'A case study of Tom Mendy’s Kubernetes homelab, managed with Flux, Helm, Infisical and shared NFS storage.';
+const structuredData = createEditorialStructuredData({
+  site: Astro.site!,
+  path: Astro.url.pathname,
+  locale: 'en',
+  title,
+  description,
+  image: '/homelab-illustration.webp',
+});
 ---
-<BaseLayout title="Kubernetes homelab | Tom Mendy" description="A case study of Tom Mendy’s Kubernetes homelab, managed with Flux, Helm, Infisical and shared NFS storage." locale="en" alternatePath="/fr/projects/homelab/">
+<BaseLayout title={`${title} | Tom Mendy`} description={description} ogType="article" structuredData={structuredData} locale="en" alternatePath="/fr/projects/homelab/">
   <HomelabCaseStudy locale="en" nav={content.nav} />
 </BaseLayout>

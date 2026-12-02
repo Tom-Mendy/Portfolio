@@ -20,6 +20,7 @@ export interface Project {
   tags: string[];
   repository?: string;
   caseStudy?: string;
+  workflow?: { label: string; detail: string }[];
 }
 
 export interface PortfolioContent {
@@ -64,7 +65,7 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
     hero: {
       eyebrow: 'DevOps / Platform Engineer · Bordeaux',
       title: 'Je rends les déploiements plus courts et les systèmes plus prévisibles.',
-      intro: 'Étudiant en 5e année à Epitech et certifié CKAD. Je travaille sur les pipelines CI/CD, Kubernetes, l’infrastructure as code et l’observabilité, avec deux expériences en entreprise et un homelab que j’administre au quotidien.',
+      intro: 'En 5e année à Epitech et certifié CKAD. J’ai travaillé sur les pipelines CI/CD, Kubernetes et l’observabilité en entreprise et dans mon homelab.',
       availability: 'Stage de fin d’études · 6 mois · mars à août 2027',
       contact: 'Me contacter',
       cv: 'Télécharger mon CV',
@@ -73,7 +74,7 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
     metrics: [
       { value: '< 3 min', label: 'pour déployer, contre environ 10 minutes auparavant' },
       { value: '5 min', label: 'pour traiter une charge Java qui demandait environ 30 minutes' },
-      { value: '3 nœuds', label: 'dans mon homelab Kubernetes' },
+      { value: '3 nœuds', label: 'dans le homelab avant Talos' },
       { value: 'CKAD', label: 'certification valide jusqu’en août 2028' },
     ],
     projects: {
@@ -97,12 +98,23 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
           description: 'Une plateforme Jenkins qui détecte la technologie d’un dépôt, construit et publie son image Docker, puis le déploie sur Kubernetes selon un fichier whanos.yml.',
           tags: ['Jenkins', 'Docker', 'Kubernetes', 'Terraform', 'Ansible'],
           repository: 'https://github.com/Tom-Mendy/Whanos',
+          caseStudy: '/fr/projects/whanos/',
+          workflow: [
+            { label: 'Provisionner', detail: 'Terraform crée quatre instances Linode. Ansible configure Jenkins sur une machine dédiée et installe Kubernetes via Kubespray.' },
+            { label: 'Construire', detail: 'Jenkins détecte le langage à partir des fichiers du dépôt et publie l’image sur GitHub Container Registry.' },
+            { label: 'Déployer', detail: 'Si whanos.yml est présent, le pipeline génère un Deployment et un Service Kubernetes. Sinon, il s’arrête après la publication de l’image.' },
+          ],
         },
         {
           name: 'Sumfleet',
           eyebrow: 'Projet de fin d’études · depuis 2025',
           description: 'Environnements de développement standardisés avec Dev Containers, tests E2E Playwright conteneurisés et déploiements staging et production avec Docker Compose.',
           tags: ['Next.js', 'ElysiaJS', 'PostgreSQL', 'Playwright', 'Docker'],
+          workflow: [
+            { label: 'Développer', detail: 'Les Dev Containers définissent un environnement reproductible pour lancer le projet en local.' },
+            { label: 'Tester', detail: 'Playwright exécute les tests de bout en bout dans des conteneurs.' },
+            { label: 'Déployer', detail: 'Docker Compose définit les services de staging et de production.' },
+          ],
         },
       ],
     },
@@ -177,7 +189,7 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
     hero: {
       eyebrow: 'DevOps / Platform Engineer · Bordeaux, France',
       title: 'I make deployments shorter and systems more predictable.',
-      intro: 'I am a fifth-year Epitech student and a Certified Kubernetes Application Developer. I work on CI/CD pipelines, Kubernetes, infrastructure as code and observability, backed by two company placements and a homelab I operate every day.',
+      intro: 'I’m a fifth-year Epitech student and a Certified Kubernetes Application Developer. I work on CI/CD, Kubernetes and observability in industry and in my homelab.',
       availability: 'Final-year internship · 6 months · March to August 2027',
       contact: 'Contact me',
       cv: 'Download my CV',
@@ -186,7 +198,7 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
     metrics: [
       { value: '< 3 min', label: 'to deploy, down from roughly 10 minutes' },
       { value: '5 min', label: 'for a Java workload that previously took about 30 minutes' },
-      { value: '3 nodes', label: 'in my Kubernetes homelab' },
+      { value: '3 nodes', label: 'in the homelab before Talos' },
       { value: 'CKAD', label: 'certification valid through August 2028' },
     ],
     projects: {
@@ -210,12 +222,23 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
           description: 'A Jenkins platform that detects a repository’s technology, builds and publishes its Docker image, then deploys it to Kubernetes from a whanos.yml file.',
           tags: ['Jenkins', 'Docker', 'Kubernetes', 'Terraform', 'Ansible'],
           repository: 'https://github.com/Tom-Mendy/Whanos',
+          caseStudy: '/en/projects/whanos/',
+          workflow: [
+            { label: 'Provision', detail: 'Terraform provisions four Linode instances. Ansible sets up a dedicated Jenkins host and installs Kubernetes through Kubespray.' },
+            { label: 'Build', detail: 'Jenkins detects the language from repository files and publishes the image to GitHub Container Registry.' },
+            { label: 'Deploy', detail: 'When whanos.yml exists, the pipeline generates a Kubernetes Deployment and Service. Otherwise it stops after publishing the image.' },
+          ],
         },
         {
           name: 'Sumfleet',
           eyebrow: 'Final-year project · since 2025',
           description: 'Standardised development environments with Dev Containers, containerised Playwright E2E tests, and staging and production deployments with Docker Compose.',
           tags: ['Next.js', 'ElysiaJS', 'PostgreSQL', 'Playwright', 'Docker'],
+          workflow: [
+            { label: 'Develop', detail: 'Dev Containers define a reproducible environment for running the project locally.' },
+            { label: 'Test', detail: 'Playwright runs end-to-end tests in containers.' },
+            { label: 'Deploy', detail: 'Docker Compose defines the staging and production services.' },
+          ],
         },
       ],
     },
