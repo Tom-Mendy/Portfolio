@@ -13,153 +13,47 @@ const french = content.locale === 'fr';
 const alternatePath = french ? '/en/' : '/fr/';
 const cvLabel = french ? 'Télécharger mon CV, PDF en français' : 'Download my CV, French PDF';
 const [featured, ...projects] = content.projects.items;
-
-const kineticWords = french
-  ? 'Orchestrer.|Sécuriser.|Déployer.|Automatiser.'
-  : 'Orchestrate.|Secure.|Deploy.|Automate.';
-
-const signalStages = french
-  ? [
-      {
-        code: '01',
-        label: 'Veille CVE',
-        detail: 'Surveillance continue des vulnérabilités critiques et triage quotidien assisté par IA.',
-      },
-      {
-        code: '02',
-        label: 'Politiques Sécu',
-        detail: 'Traduction des menaces en règles de durcissement, garde-fous et contrôles automatisés.',
-      },
-      {
-        code: '03',
-        label: 'Adoption IA',
-        detail: 'Mise en application concrète de l’IA sur les workflows internes et l’outillage équipes.',
-      },
-      {
-        code: '04',
-        label: 'Appels d’offres',
-        detail: 'Rédaction d’architectures techniques et réponses aux appels d’offres clients.',
-      },
-    ]
-  : [
-      {
-        code: '01',
-        label: 'CVE Triage',
-        detail: 'Daily tracking of emerging vulnerabilities and AI-assisted security triage.',
-      },
-      {
-        code: '02',
-        label: 'Security Policy',
-        detail: 'Turning findings into concrete hardening policies, guardrails, and automated checks.',
-      },
-      {
-        code: '03',
-        label: 'AI Rollout',
-        detail: 'Driving hands-on enterprise AI adoption across daily engineering workflows.',
-      },
-      {
-        code: '04',
-        label: 'RFP Ops',
-        detail: 'Contributing technical architectures and deliverables to client RFP responses.',
-      },
-    ];
-
-const tickerItems = french
-  ? [
-      'TALOS LINUX v1.14',
-      'KUBERNETES v1.37 HA',
-      'QUORUM ETCD 3/3',
-      'CILIUM eBPF',
-      'FLUX GITOPS',
-      '13× CLOUDNATIVEPG',
-      'POLITIQUES SÉCURITÉ & IA',
-      'ADOPTION IA ENTREPRISE',
-      'CKAD 2028',
-    ]
-  : [
-      'TALOS LINUX v1.14',
-      'KUBERNETES v1.37 HA',
-      '3/3 ETCD QUORUM',
-      'CILIUM eBPF',
-      'FLUX GITOPS',
-      '13× CLOUDNATIVEPG',
-      'AI SECURITY POLICIES',
-      'ENTERPRISE AI ADOPTION',
-      'CKAD 2028',
-    ];
 ---
 
 <SiteHeader locale={content.locale} nav={content.nav} alternatePath={alternatePath} home />
 
 <main id="content">
-  <section class="hero-stage" aria-labelledby="hero-title" id="cluster-universe">
-    <div class="hero-bg-layer" aria-hidden="true"></div>
-
-    <div class="shell hero-telemetry" aria-hidden="true">
-      <span class="telemetry-item">
-        <span class="telemetry-index">00</span>
-        <span>BORDEAUX · 44.84°N 0.58°W · <time data-local-clock>CET</time></span>
-      </span>
-      <span class="telemetry-item telemetry-cluster">
-        <span class="telemetry-pulse"></span>
-        <span>TALOS v1.14 · K8s v1.37 · 3/3 ETCD · 3D LIVE</span>
-      </span>
-    </div>
-
-    <div class="hero-overlay shell">
-      <div class="hero-editorial">
-        <p class="hero-role">{content.hero.eyebrow}</p>
-        <h1 id="hero-title">Tom Mendy<span aria-hidden="true">.</span></h1>
-        <p class="hero-kinetic" aria-hidden="true">
-          <span class="kinetic-prefix">&gt;_</span>
-          <span class="kinetic-verb" data-kinetic-verb data-words={kineticWords}>
-            {french ? 'Orchestrer.' : 'Orchestrate.'}
-          </span>
-        </p>
-        <p class="availability"><span aria-hidden="true"></span>{content.hero.availability}</p>
-        <p class="hero-statement">{content.hero.title}</p>
-        <p class="hero-intro">{content.hero.intro}</p>
-        <div class="button-row">
-          <a class="button primary" href="#projects" data-magnetic data-cursor="SCROLL ↓">
-            {french ? 'Voir les projets' : 'View projects'}
-            <span class="btn-arrow is-down" aria-hidden="true">↓</span>
-          </a>
-          <a class="button secondary" href="/downloads/Tom-Mendy-CV-2027.pdf" download aria-label={cvLabel} data-magnetic data-cursor="PDF ↓">
-            {content.hero.cv}
-            <span class="btn-arrow is-down" aria-hidden="true">↓</span>
-          </a>
-          <button type="button" class="button subtle cmd-inline-btn" data-open-cmd data-magnetic data-cursor="⌘K">
-            <span>⌘K</span>
-            <span>{french ? 'Console' : 'Console'}</span>
-          </button>
-        </div>
-        <div class="social-row">
-          <a href="mailto:contact@tom-mendy.com" data-cursor="MAIL">{content.hero.contact}</a>
-          <a href="https://github.com/Tom-Mendy" rel="me" data-cursor="GITHUB ↗">GitHub</a>
-          <a href="https://linkedin.com/in/tom-mendy" rel="me" data-cursor="LINKEDIN ↗">LinkedIn</a>
-        </div>
+  <section class="hero-stage shell" aria-labelledby="hero-title" id="cluster-universe">
+    <div class="hero-editorial">
+      <h1 id="hero-title">Tom Mendy</h1>
+      <p class="hero-statement">{content.hero.title}</p>
+      <p class="hero-intro">{content.hero.intro}</p>
+      <p class="availability">{content.hero.availability}</p>
+      <div class="button-row">
+        <a class="button primary" href="#projects">
+          {french ? 'Voir les projets' : 'View projects'}
+        </a>
+        <a class="button secondary" href="/downloads/Tom-Mendy-CV-2027.pdf" download aria-label={cvLabel}>
+          {content.hero.cv}
+        </a>
+      </div>
+      <div class="social-row">
+        <a href="mailto:contact@tom-mendy.com">{content.hero.contact}</a>
+        <a href="https://github.com/Tom-Mendy" rel="me">GitHub</a>
+        <a href="https://linkedin.com/in/tom-mendy" rel="me">LinkedIn</a>
       </div>
     </div>
 
-    <Cluster3DExplorer locale={content.locale} variant="hero" />
+    <div class="hero-figure">
+      <Cluster3DExplorer locale={content.locale} variant="hero" />
+    </div>
   </section>
 
-  <div class="ticker-band" aria-hidden="true">
-    <div class="ticker-track">
-      {[...tickerItems, ...tickerItems].map(item => (
-        <span class="ticker-item">
-          <span class="ticker-dot"></span>
-          {item}
-        </span>
-      ))}
-    </div>
+  <div class="shell elastic-rule-wrap" aria-hidden="true">
+    <svg class="elastic-rule" data-elastic-rule viewBox="0 0 1000 32" preserveAspectRatio="none" focusable="false">
+      <path d="M 0 16 Q 500 16 1000 16" />
+    </svg>
   </div>
 
-  <section class="metrics-band shell" aria-label={french ? 'Chiffres clés' : 'Key figures'}>
+  <section class="metrics-band shell" aria-label={french ? 'Chiffres clés' : 'Key figures'} data-reveal>
     <dl class="metrics-grid">
-      {content.metrics.map((metric, idx) => (
-        <div class="metric" data-spotlight>
-          <span class="metric-index" aria-hidden="true">0{idx + 1}</span>
+      {content.metrics.map(metric => (
+        <div class="metric">
           <dt>{metric.value}</dt>
           <dd>{metric.label}</dd>
         </div>
@@ -168,16 +62,20 @@ const tickerItems = french
   </section>
 
   <section class="section shell" id="projects" aria-labelledby="projects-title">
-    <header class="section-heading reveal">
-      <div>
-        <p class="eyebrow"><span class="section-index" aria-hidden="true">01 /</span> {content.projects.eyebrow}</p>
-        <h2 id="projects-title">{content.projects.title}</h2>
-      </div>
+    <header class="section-heading" data-reveal>
+      <h2 id="projects-title">{content.projects.title}</h2>
       <p>{content.projects.intro}</p>
     </header>
-    <article class="featured-project reveal" data-spotlight data-tilt>
+
+    <div class="elastic-rule-wrap" aria-hidden="true">
+      <svg class="elastic-rule" data-elastic-rule viewBox="0 0 1000 32" preserveAspectRatio="none" focusable="false">
+        <path d="M 0 16 Q 500 16 1000 16" />
+      </svg>
+    </div>
+
+    <article class="featured-project" data-reveal>
       <div class="featured-copy">
-        <p class="eyebrow">{featured.eyebrow}</p>
+        <p class="meta-line">{featured.eyebrow}</p>
         <h3>{featured.name}</h3>
         <p>{featured.description}</p>
         <ul class="tag-list" aria-label={french ? 'Technologies' : 'Technologies used'}>
@@ -185,19 +83,19 @@ const tickerItems = french
         </ul>
         <div class="button-row">
           {featured.caseStudy && (
-            <a class="button primary" href={featured.caseStudy} data-magnetic data-cursor="CASE STUDY ↗">
-              {content.projects.read}<span class="btn-arrow" aria-hidden="true">↗</span>
+            <a class="button primary" href={featured.caseStudy}>
+              {content.projects.read}
             </a>
           )}
           {featured.repository && (
-            <a class="text-link" href={featured.repository} data-cursor="GITHUB ↗">
-              {content.projects.source}<span aria-hidden="true">↗</span>
+            <a class="text-link" href={featured.repository}>
+              {content.projects.source}
             </a>
           )}
         </div>
       </div>
       <div class="featured-visual">
-        <figure>
+        <figure data-parallax-frame>
           <Image
             src={homelabIllustration}
             widths={[480, 760, 1100]}
@@ -207,23 +105,25 @@ const tickerItems = french
             loading="lazy"
             decoding="async"
           />
-          <figcaption>{french ? 'Le rack du homelab · 3 nœuds Talos Linux control-plane' : 'The homelab rack · 3 Talos Linux control-plane nodes'}</figcaption>
+          <figcaption>{french ? 'Le rack du homelab : 3 nœuds Talos Linux control-plane.' : 'The homelab rack: 3 Talos Linux control-plane nodes.'}</figcaption>
         </figure>
       </div>
     </article>
-    <a class="field-note reveal" data-spotlight data-cursor="READ ↗" href={`/${content.locale}/articles/talos-linux/`}>
-      <span class="field-note-label">{french ? 'Retour d’expérience · déc. 2026' : 'Field notes · Dec 2026'}</span>
-      <span>
+
+    <a class="field-note" href={`/${content.locale}/articles/talos-linux/`} data-reveal>
+      <span class="field-note-label">{french ? 'Note · déc. 2026' : 'Note · Dec 2026'}</span>
+      <span class="field-note-body">
         <strong>{french ? 'Migrer le homelab vers Talos Linux' : 'Moving the homelab to Talos Linux'}</strong>
         <span class="field-note-detail">{french ? '3 nœuds Talos control-plane, quorum etcd HA, 13 bases CNPG et maintenance automatisée.' : '3 Talos control-plane nodes, HA etcd quorum, 13 CNPG databases and automated upgrades.'}</span>
       </span>
       <span class="field-note-arrow" aria-hidden="true">↗</span>
     </a>
+
     <div class="project-list">
-      {projects.map((project, index) => (
-        <article class="project-entry reveal" data-spotlight>
+      {projects.map(project => (
+        <article class="project-entry" data-reveal>
           <div>
-            <p class="eyebrow"><span class="entry-index" aria-hidden="true">0{index + 2}</span> {project.eyebrow}</p>
+            <p class="meta-line">{project.eyebrow}</p>
             <h3>{project.name}</h3>
           </div>
           <div class="project-description">
@@ -235,14 +135,14 @@ const tickerItems = french
               <details class="project-workflow">
                 <summary>{french ? 'Chaîne de livraison' : 'Delivery workflow'}</summary>
                 <ol>
-                  {project.workflow.map(step => <li><strong>{step.label}</strong> {step.detail}</li>)}
+                  {project.workflow.map(step => <li><strong>{step.label}</strong> — {step.detail}</li>)}
                 </ol>
               </details>
             )}
           </div>
           <div class="project-links">
-            {project.caseStudy && <a class="text-link" href={project.caseStudy} data-cursor="READ ↗">{content.projects.read}<span aria-hidden="true">↗</span></a>}
-            {project.repository && <a class="text-link" href={project.repository} data-cursor="CODE ↗">{content.projects.source}<span aria-hidden="true">↗</span></a>}
+            {project.caseStudy && <a class="text-link" href={project.caseStudy}>{content.projects.read}</a>}
+            {project.repository && <a class="text-link" href={project.repository}>{content.projects.source}</a>}
             {project.visibilityNote && <span class="project-status">{project.visibilityNote}</span>}
           </div>
         </article>
@@ -250,49 +150,27 @@ const tickerItems = french
     </div>
   </section>
 
-  <section class="section experience-section" id="experience" aria-labelledby="experience-title">
-    <div class="shell experience-layout">
-      <div class="experience-sidebar">
-        <header class="section-heading reveal">
-          <div>
-            <p class="eyebrow"><span class="section-index" aria-hidden="true">02 /</span> {content.experience.eyebrow}</p>
-            <h2 id="experience-title">{content.experience.title}</h2>
-          </div>
-        </header>
-
-        <div class="signal-lab reveal" data-signal-lab>
-          <div class="signal-lab-head">
-            <span class="signal-dot" aria-hidden="true"></span>
-            <span>{french ? 'AXIANS · PIPELINE SÉCURITÉ & IA' : 'AXIANS · AI & SECURITY PIPELINE'}</span>
-          </div>
-          <div class="signal-canvas-wrap" data-cursor="SCAN">
-            <canvas class="signal-canvas" data-signal-canvas aria-hidden="true"></canvas>
-          </div>
-          <div class="signal-stages" role="group" aria-label={french ? 'Étapes sécurité et IA chez Axians' : 'Axians AI and security stages'}>
-            {signalStages.map((stage, i) => (
-              <button
-                type="button"
-                class="signal-stage-btn"
-                data-signal-stage={stage.code}
-                data-stage-detail={stage.detail}
-                aria-pressed={i === 0 ? 'true' : 'false'}
-              >
-                <span class="stage-code" aria-hidden="true">{stage.code}</span>
-                <span>{stage.label}</span>
-              </button>
-            ))}
-          </div>
-          <p class="signal-readout" data-signal-readout>{signalStages[0].detail}</p>
-        </div>
-      </div>
-
+  <section class="section shell" id="experience" aria-labelledby="experience-title">
+    <div class="elastic-rule-wrap" aria-hidden="true">
+      <svg class="elastic-rule" data-elastic-rule viewBox="0 0 1000 32" preserveAspectRatio="none" focusable="false">
+        <path d="M 0 16 Q 500 16 1000 16" />
+      </svg>
+    </div>
+    <div class="experience-layout">
+      <header class="section-heading" data-reveal>
+        <h2 id="experience-title">{content.experience.title}</h2>
+      </header>
       <div class="timeline">
         {content.experience.items.map(job => (
-          <article class="timeline-item reveal">
-            <p class="timeline-meta">{job.period}{job.status && <span>{job.status}</span>}</p>
-            <h3>{job.company}</h3>
-            <p class="timeline-role">{job.role}</p>
-            <ul>{job.bullets.map(bullet => <li>{bullet}</li>)}</ul>
+          <article class="timeline-item" data-reveal>
+            <p class="timeline-meta">
+              {job.period}{job.status && ` · ${job.status}`}
+            </p>
+            <div>
+              <h3>{job.company}</h3>
+              <p class="timeline-role">{job.role}</p>
+              <ul>{job.bullets.map(bullet => <li>{bullet}</li>)}</ul>
+            </div>
           </article>
         ))}
       </div>
@@ -300,64 +178,66 @@ const tickerItems = french
   </section>
 
   <section class="section shell" id="skills" aria-labelledby="skills-title">
-    <header class="section-heading reveal">
-      <div>
-        <p class="eyebrow"><span class="section-index" aria-hidden="true">03 /</span> {content.skills.eyebrow}</p>
-        <h2 id="skills-title">{content.skills.title}</h2>
-      </div>
+    <header class="section-heading" data-reveal>
+      <h2 id="skills-title">{content.skills.title}</h2>
     </header>
+    <div class="elastic-rule-wrap" aria-hidden="true">
+      <svg class="elastic-rule" data-elastic-rule viewBox="0 0 1000 32" preserveAspectRatio="none" focusable="false">
+        <path d="M 0 16 Q 500 16 1000 16" />
+      </svg>
+    </div>
     <div class="skills-layout">
       <div class="skills-index">
-        {content.skills.groups.map((group, idx) => (
-          <article class="skill-group reveal">
-            <h3><span class="group-index" aria-hidden="true">0{idx + 1}</span> {group.name}</h3>
+        {content.skills.groups.map(group => (
+          <article class="skill-group" data-reveal>
+            <h3>{group.name}</h3>
             <ul class="tag-list">
               {group.items.map(item => <li>{item}</li>)}
             </ul>
           </article>
         ))}
       </div>
-      <div class="credentials reveal">
-        <article class="credential certification" data-spotlight data-tilt>
-          <p class="eyebrow">{content.profile.certificationLabel}</p>
-          <p class="certification-mark" aria-hidden="true">CKAD</p>
+      <div class="credentials" data-reveal>
+        <article class="credential">
+          <p class="meta-line">{content.profile.certificationLabel}</p>
           <h3>{content.profile.certificationTitle}</h3>
           <p>{content.profile.certificationDetail}</p>
         </article>
         <article class="credential">
-          <p class="eyebrow">{content.profile.educationLabel}</p>
+          <p class="meta-line">{content.profile.educationLabel}</p>
           <h3>{content.profile.educationTitle}</h3>
           <p>{content.profile.educationDetail}</p>
         </article>
         <article class="credential">
-          <p class="eyebrow">{content.profile.languageLabel}</p>
+          <p class="meta-line">{content.profile.languageLabel}</p>
           <h3>{content.profile.languageDetail}</h3>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="contact-section" id="contact" aria-labelledby="contact-title">
-    <div class="shell contact-inner">
-      <p class="eyebrow"><span class="section-index" aria-hidden="true">04 /</span> {content.contact.eyebrow}</p>
+  <section class="section shell contact-section" id="contact" aria-labelledby="contact-title">
+    <div class="elastic-rule-wrap" aria-hidden="true">
+      <svg class="elastic-rule" data-elastic-rule viewBox="0 0 1000 32" preserveAspectRatio="none" focusable="false">
+        <path d="M 0 16 Q 500 16 1000 16" />
+      </svg>
+    </div>
+    <div class="contact-inner" data-reveal>
       <h2 id="contact-title">{content.contact.title}</h2>
       <p>{content.contact.body}</p>
       <div class="button-row">
-        <a class="button light" href="mailto:contact@tom-mendy.com" data-magnetic data-cursor="SEND ↗">{content.contact.email}<span class="btn-arrow" aria-hidden="true">↗</span></a>
+        <a class="button primary" href="mailto:contact@tom-mendy.com">{content.contact.email}</a>
         <button
           type="button"
-          class="button ghost copy-email-btn"
+          class="button secondary copy-email-btn"
           data-copy-email="contact@tom-mendy.com"
           data-label-default={content.contact.copyEmail}
           data-label-copied={content.contact.copied}
-          data-magnetic
-          data-cursor="COPY"
         >
           <span data-copy-label>{content.contact.copyEmail}</span>
-          <span aria-hidden="true">⧉</span>
         </button>
-        <a class="button ghost" href="https://mail.google.com/mail/?view=cm&fs=1&to=contact@tom-mendy.com" data-magnetic data-cursor="GMAIL ↗">Gmail<span class="btn-arrow" aria-hidden="true">↗</span></a>
-        <a class="button ghost" href="https://linkedin.com/in/tom-mendy" data-magnetic data-cursor="LINKEDIN ↗">{content.contact.linkedin}<span class="btn-arrow" aria-hidden="true">↗</span></a>
+        <a class="text-link" href="https://mail.google.com/mail/?view=cm&fs=1&to=contact@tom-mendy.com">Gmail</a>
+        <a class="text-link" href="https://linkedin.com/in/tom-mendy">{content.contact.linkedin}</a>
         <span class="sr-only" role="status" aria-live="polite" data-copy-status></span>
       </div>
     </div>

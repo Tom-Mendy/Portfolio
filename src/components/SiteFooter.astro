@@ -12,18 +12,10 @@ const homePath = french ? '/fr/' : '/en/';
 ---
 
 <footer class="site-footer">
-  <div class="footer-signature" aria-hidden="true">
-    <canvas class="signature-canvas" data-signature-canvas></canvas>
-    <p class="signature-fallback">TOM MENDY</p>
-  </div>
   <div class="shell footer-inner">
     <div class="footer-meta">
       <p>{french ? 'Conçu et développé par Tom Mendy avec Astro.' : 'Designed and built by Tom Mendy with Astro.'}</p>
-      <span class="footer-clock">
-        <span class="footer-clock-dot" aria-hidden="true"></span>
-        <span>Bordeaux</span>
-        <time data-local-clock>CET</time>
-      </span>
+      <p class="footer-clock">Bordeaux · <time data-local-clock>CET</time></p>
     </div>
     <div class="footer-links">
       <a href="mailto:contact@tom-mendy.com">contact@tom-mendy.com</a>
@@ -31,9 +23,9 @@ const homePath = french ? '/fr/' : '/en/';
       <a href="https://linkedin.com/in/tom-mendy" rel="me">LinkedIn</a>
       <a href="/downloads/Tom-Mendy-CV-2027.pdf" download>{french ? 'CV (PDF)' : 'CV (FR PDF)'}</a>
       {home ? (
-        <a href="#content">{french ? 'Haut de page ↑' : 'Back to top ↑'}</a>
+        <a href="#content">{french ? 'Haut de page' : 'Back to top'}</a>
       ) : (
-        <a href={homePath}>{french ? 'Accueil ↑' : 'Home ↑'}</a>
+        <a href={homePath}>{french ? 'Accueil' : 'Home'}</a>
       )}
     </div>
   </div>

@@ -70,14 +70,14 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       title: 'Tom Mendy | DevOps, Platform & AI Engineer',
       description: 'Portfolio de Tom Mendy, étudiant en 5e année à Epitech Bordeaux et certifié CKAD, en poste chez Axians France sur la sécurité, l’adoption de l’IA et les plateformes Kubernetes.',
     },
-    nav: { work: 'Projets', experience: 'Expérience', skills: 'Compétences', contact: 'Contact', language: 'English' },
+    nav: { work: 'Projets', experience: 'Expérience', skills: 'Outils', contact: 'Contact', language: 'English' },
     hero: {
-      eyebrow: 'DevOps · Platform · Sécurité & IA · Bordeaux',
-      title: 'Je construis des plateformes résilientes et je déploie l’IA en production.',
-      intro: 'En 5e année à Epitech et certifié CKAD. Chez Axians France, je définis les usages de l’IA à l’échelle de l’entreprise, je renforce la sécurité face aux vulnérabilités quotidiennes et j’exploite mon cluster Talos Linux en GitOps.',
-      availability: 'En poste · DevOps, Sécurité & IA chez Axians France · Bordeaux',
-      contact: 'Me contacter',
-      cv: 'Télécharger mon CV',
+      eyebrow: 'Ingénieur plateforme · Bordeaux',
+      title: 'J’exploite du Kubernetes, j’écris des politiques de sécurité et j’aide une entreprise à adopter l’IA.',
+      intro: 'Étudiant en 5e année à Epitech Bordeaux et certifié CKAD. En poste chez Axians France et administrateur d’un cluster Talos Linux personnel géré en GitOps.',
+      availability: 'En poste chez Axians France · DevOps, sécurité et IA · Bordeaux',
+      contact: 'contact@tom-mendy.com',
+      cv: 'CV (PDF)',
       diagramLabel: 'Explorateur 3D interactif du cluster Talos Linux à trois nœuds control-plane avec Cilium, Flux, CloudNativePG, Infisical et les pods en cours d’exécution.',
     },
     metrics: [
@@ -87,15 +87,15 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       { value: 'CKAD', label: 'certification valide jusqu’en août 2028' },
     ],
     projects: {
-      eyebrow: 'Projets sélectionnés',
-      title: 'Des systèmes qui tournent vraiment.',
-      intro: 'Le homelab Talos Linux est mon terrain d’exploitation quotidien. Whanos m’a appris à concevoir une chaîne de livraison multi-langages. Sumfleet me place à l’interface entre plateforme et produit.',
+      eyebrow: 'Projets',
+      title: 'Projets',
+      intro: 'Trois systèmes que j’ai conçus ou que j’exploite : un cluster personnel Talos Linux, une chaîne CI/CD multi-langages et l’outillage d’un projet d’équipe.',
       source: 'Voir le dépôt',
       read: 'Lire l’étude de cas',
       items: [
         {
           name: 'Homelab Kubernetes',
-          eyebrow: 'Projet phare · personnel et public',
+          eyebrow: 'Projet personnel · dépôt public',
           description: 'Un cluster Talos Linux à trois nœuds control-plane (quorum etcd HA) réconcilié par Flux depuis Forgejo. J’y exploite Cilium, MetalLB, Traefik, cert-manager, Harbor, Authentik SSO, Infisical, 13 clusters PostgreSQL CloudNativePG répliqués sur 2 instances, le stockage NFS Synology, Prometheus/Grafana et la maintenance hebdomadaire automatisée.',
           tags: ['Talos Linux', 'Kubernetes', 'Cilium', 'Flux', 'CloudNativePG', 'Infisical'],
           repository: 'https://github.com/Tom-Mendy/homelab',
@@ -130,7 +130,7 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
     },
     experience: {
       eyebrow: 'Expérience',
-      title: 'Sécuriser, automatiser, déployer l’IA.',
+      title: 'Expérience',
       items: [
         {
           company: 'Axians France',
@@ -165,8 +165,8 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       ],
     },
     skills: {
-      eyebrow: 'Boîte à outils',
-      title: 'Les outils que j’utilise pour livrer et exploiter.',
+      eyebrow: 'Outils',
+      title: 'Outils',
       groups: [
         { name: 'Conteneurs et orchestration', items: ['Kubernetes', 'Talos Linux', 'Flux', 'Helm', 'Cilium', 'Docker', 'Traefik'] },
         { name: 'CI/CD et infrastructure', items: ['GitLab CI/CD', 'Forgejo Actions', 'GitHub Actions', 'Jenkins', 'Terraform', 'Ansible'] },
@@ -176,7 +176,7 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
     },
     profile: {
       certificationLabel: 'Certification',
-      certificationTitle: 'Certified Kubernetes Application Developer',
+      certificationTitle: 'Certified Kubernetes Application Developer (CKAD)',
       certificationDetail: 'Linux Foundation · obtenue en août 2026 · valide jusqu’en août 2028',
       educationLabel: 'Formation',
       educationTitle: 'Epitech Bordeaux',
@@ -185,13 +185,13 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       languageDetail: 'Français natif · anglais professionnel B2',
     },
     contact: {
-      eyebrow: 'Échanger',
-      title: 'Parlons plateforme, sécurité ou IA.',
-      body: 'Actuellement en poste chez Axians France à Bordeaux sur les sujets DevOps, sécurité et adoption de l’IA. Toujours partant pour échanger sur Kubernetes, GitOps ou vos enjeux techniques.',
+      eyebrow: 'Contact',
+      title: 'Contact',
+      body: 'Basé à Bordeaux, en poste chez Axians France. Joignable par e-mail ou LinkedIn pour parler infrastructure, Kubernetes ou sécurité.',
       email: 'Écrire un e-mail',
       copyEmail: 'Copier l’adresse',
       copied: 'Adresse copiée',
-      linkedin: 'Voir mon LinkedIn',
+      linkedin: 'LinkedIn',
     },
     footer: 'Conçu et développé par Tom Mendy avec Astro.',
   },
@@ -201,14 +201,14 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       title: 'Tom Mendy | DevOps, Platform & AI Engineer',
       description: 'Tom Mendy’s portfolio. Fifth-year Epitech student and CKAD-certified engineer at Axians France working on security policies, enterprise AI adoption, and Kubernetes platforms.',
     },
-    nav: { work: 'Projects', experience: 'Experience', skills: 'Skills', contact: 'Contact', language: 'Français' },
+    nav: { work: 'Projects', experience: 'Experience', skills: 'Tools', contact: 'Contact', language: 'Français' },
     hero: {
-      eyebrow: 'DevOps · Platform · Security & AI · Bordeaux',
-      title: 'I build resilient platforms and bring AI into everyday engineering.',
-      intro: 'Fifth-year Epitech student and Certified Kubernetes Application Developer. At Axians France, I define company-wide AI usage, build security policies against daily vulnerabilities, and operate my GitOps Talos Linux cluster.',
-      availability: 'Currently · DevOps, Security & AI at Axians France · Bordeaux',
-      contact: 'Contact me',
-      cv: 'Download my CV',
+      eyebrow: 'Platform engineer · Bordeaux',
+      title: 'I run Kubernetes, write security policies and help a company adopt AI.',
+      intro: 'Fifth-year student at Epitech Bordeaux and Certified Kubernetes Application Developer. Currently at Axians France, and running a personal GitOps Talos Linux cluster at home.',
+      availability: 'Currently at Axians France · DevOps, Security & AI · Bordeaux',
+      contact: 'contact@tom-mendy.com',
+      cv: 'CV (FR PDF)',
       diagramLabel: 'Interactive 3D explorer of the three-node Talos Linux control-plane cluster showing Cilium, Flux, CloudNativePG, Infisical, and live running pods.',
     },
     metrics: [
@@ -218,15 +218,15 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       { value: 'CKAD', label: 'certification valid through August 2028' },
     ],
     projects: {
-      eyebrow: 'Selected work',
-      title: 'Systems that actually run.',
-      intro: 'The Talos Linux homelab is where I practise daily operations. Whanos taught me how to build a multi-language delivery system. Sumfleet puts me at the boundary between platform and product work.',
+      eyebrow: 'Projects',
+      title: 'Projects',
+      intro: 'Three systems I built or operate: a personal Talos Linux cluster, a multi-language CI/CD pipeline, and the platform setup for a team project.',
       source: 'View repository',
       read: 'Read the case study',
       items: [
         {
           name: 'Kubernetes homelab',
-          eyebrow: 'Featured project · personal and public',
+          eyebrow: 'Personal project · public repository',
           description: 'A three-node Talos Linux control-plane cluster (HA etcd quorum) reconciled by Flux from Forgejo. It runs Cilium, MetalLB, Traefik, cert-manager, Harbor, Authentik SSO, Infisical, 13 CloudNativePG PostgreSQL clusters replicated across 2 instances, Synology NFS storage, Prometheus/Grafana and automated weekly upgrades.',
           tags: ['Talos Linux', 'Kubernetes', 'Cilium', 'Flux', 'CloudNativePG', 'Infisical'],
           repository: 'https://github.com/Tom-Mendy/homelab',
@@ -261,7 +261,7 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
     },
     experience: {
       eyebrow: 'Experience',
-      title: 'Secure, automate, operationalise AI.',
+      title: 'Experience',
       items: [
         {
           company: 'Axians France',
@@ -296,8 +296,8 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       ],
     },
     skills: {
-      eyebrow: 'Toolbox',
-      title: 'Tools I use to ship and operate software.',
+      eyebrow: 'Tools',
+      title: 'Tools',
       groups: [
         { name: 'Containers and orchestration', items: ['Kubernetes', 'Talos Linux', 'Flux', 'Helm', 'Cilium', 'Docker', 'Traefik'] },
         { name: 'CI/CD and infrastructure', items: ['GitLab CI/CD', 'Forgejo Actions', 'GitHub Actions', 'Jenkins', 'Terraform', 'Ansible'] },
@@ -307,7 +307,7 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
     },
     profile: {
       certificationLabel: 'Certification',
-      certificationTitle: 'Certified Kubernetes Application Developer',
+      certificationTitle: 'Certified Kubernetes Application Developer (CKAD)',
       certificationDetail: 'Linux Foundation · earned August 2026 · valid through August 2028',
       educationLabel: 'Education',
       educationTitle: 'Epitech Bordeaux',
@@ -316,13 +316,13 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       languageDetail: 'Native French · professional English B2',
     },
     contact: {
-      eyebrow: 'Get in touch',
-      title: 'Let’s talk platforms, security, or AI.',
-      body: 'Currently working at Axians France in Bordeaux across DevOps, security policies, and enterprise AI adoption. Always glad to discuss Kubernetes, GitOps, or engineering challenges.',
+      eyebrow: 'Contact',
+      title: 'Contact',
+      body: 'Based in Bordeaux, currently at Axians France. Reachable by email or LinkedIn for infrastructure, Kubernetes or security topics.',
       email: 'Send an email',
       copyEmail: 'Copy email',
       copied: 'Email copied',
-      linkedin: 'View LinkedIn',
+      linkedin: 'LinkedIn',
     },
     footer: 'Designed and built by Tom Mendy with Astro.',
   },

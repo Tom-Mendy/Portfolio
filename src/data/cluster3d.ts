@@ -10,6 +10,15 @@ export interface ClusterPod {
   tag: string;
 }
 
+export interface NodeChassisSpec {
+  form: 'compact-oem' | 'mid-louver' | 'wide-gpu';
+  /** Width (X), Height (Y), Depth (Z) in normalized 3D scene units */
+  size: [number, number, number];
+  /** Ground-level [x, z] footprint center (towers rest side-by-side on the floor) */
+  floorPos: [number, number];
+  label: Record<Locale, string>;
+}
+
 export interface ClusterNode {
   id: 'node1' | 'node2' | 'node3';
   name: string;
@@ -19,11 +28,14 @@ export interface ClusterNode {
   gpu?: string;
   migrated: Record<Locale, string>;
   summary: Record<Locale, string>;
-  /** Initial 3D anchor coordinates in normalized cluster space */
+  /** 3D center coordinates in normalized cluster space */
   pos: [number, number, number];
+  chassis: NodeChassisSpec;
   accent: string;
   pods: ClusterPod[];
 }
+
+export const CLUSTER_FLOOR_Y = -0.82;
 
 export const CLUSTER_NODES: ClusterNode[] = [
   {
@@ -37,7 +49,13 @@ export const CLUSTER_NODES: ClusterNode[] = [
       fr: 'Troisième nœud control-plane ayant scellé le quorum etcd HA. Héberge Forgejo, cert-manager, ce portfolio et plusieurs primaires PostgreSQL CloudNativePG.',
       en: 'Third control-plane host completing HA etcd quorum. Runs Forgejo, cert-manager, this portfolio, and several CloudNativePG primaries.',
     },
-    pos: [-1.45, -0.18, 0.78],
+    pos: [-0.98, CLUSTER_FLOOR_Y + 1.02 * 0.5, 0.12],
+    chassis: {
+      form: 'compact-oem',
+      size: [0.56, 1.02, 1.16],
+      floorPos: [-0.98, 0.12],
+      label: { fr: 'Tour micro-ATX compacte (gauche)', en: 'Compact micro-ATX tower (left)' },
+    },
     accent: '#8ff5c6',
     pods: [
       {
@@ -125,7 +143,13 @@ export const CLUSTER_NODES: ClusterNode[] = [
       fr: 'Premier nœud initialisé sur Talos Linux. Porte Grafana, les runners GitHub Actions ARC, le cache npm Verdaccio et des réplicas PostgreSQL.',
       en: 'First host bootstrapped on Talos Linux. Runs Grafana, GitHub Actions ARC runners, Verdaccio npm cache, and standby PostgreSQL replicas.',
     },
-    pos: [1.42, -0.25, 0.72],
+    pos: [-0.12, CLUSTER_FLOOR_Y + 1.58 * 0.5, 0.0],
+    chassis: {
+      form: 'mid-louver',
+      size: [0.66, 1.58, 1.44],
+      floorPos: [-0.12, 0.0],
+      label: { fr: 'Tour ATX haute (milieu)', en: 'Tall ATX mid-tower (center)' },
+    },
     accent: '#9fa8ff',
     pods: [
       {
@@ -214,7 +238,13 @@ export const CLUSTER_NODES: ClusterNode[] = [
       fr: 'Nœud le plus puissant (24 vCPU, 32 Go, GTX 1080). Porte Flux, Traefik, Harbor, Authentik, Infisical, Prometheus et l’inférence IA locale.',
       en: 'Highest-capacity host (24 vCPU, 32 GB, GTX 1080). Runs Flux, Traefik, Harbor, Authentik, Infisical, Prometheus, and local AI inference.',
     },
-    pos: [0.02, 0.72, -1.18],
+    pos: [0.86, CLUSTER_FLOOR_Y + 1.46 * 0.5, -0.02],
+    chassis: {
+      form: 'wide-gpu',
+      size: [0.84, 1.46, 1.4],
+      floorPos: [0.86, -0.02],
+      label: { fr: 'Tour ATX large · GTX 1080 (droite)', en: 'Wide ATX tower · GTX 1080 (right)' },
+    },
     accent: '#6be6ff',
     pods: [
       {

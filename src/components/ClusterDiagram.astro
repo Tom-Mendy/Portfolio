@@ -106,25 +106,21 @@ const summary = french
 
 <style>
   .cluster-topology {
-    --canvas: #0a0c19;
-    --panel: #12152a;
-    --tile: #181c36;
-    --edge: #2c3257;
-    --trace: #6c73a8;
-    --ink: #f4f6ff;
-    --muted: #cfd4ef;
-    --subtle: #aeb5da;
-    --diagram-accent: #8ff5c6;
+    --canvas: #141311;
+    --panel: #1a1815;
+    --tile: #22201c;
+    --edge: #322f2a;
+    --trace: #857e73;
+    --ink: #efebe3;
+    --muted: #c5bfb4;
+    --subtle: #aba499;
+    --diagram-accent: #e4d5b0;
     color-scheme: only dark;
     container-type: inline-size;
     min-width: 0;
-    border: 1px solid #262c4d;
-    border-radius: 14px;
-    background:
-      radial-gradient(circle at 86% 0%, #2d32db33, transparent 54%),
-      radial-gradient(circle at 12% 100%, #8ff5c614, transparent 48%),
-      radial-gradient(circle, #ffffff11 1px, transparent 1px) 0 0 / 16px 16px,
-      var(--canvas);
+    border: 1px solid #322f2a;
+    border-radius: 3px;
+    background: var(--canvas);
     color: var(--ink);
   }
 
@@ -147,13 +143,9 @@ const summary = french
     margin-bottom: 7px;
     color: var(--subtle);
     font: 600 clamp(.66rem, .62rem + .16cqi, .72rem)/1.3 var(--mono);
-    letter-spacing: .03em;
-    text-transform: uppercase;
   }
 
   .tier-head span:last-child {
-    text-transform: none;
-    letter-spacing: 0;
     color: var(--subtle);
   }
 
@@ -192,10 +184,9 @@ const summary = french
     min-width: 0;
     padding: clamp(7px, 1.9cqi, 11px) clamp(7px, 2cqi, 12px);
     border: 1px solid var(--edge);
-    border-radius: 9px;
+    border-radius: 3px;
     background: var(--tile);
-    box-shadow: inset 0 1px 0 #ffffff0c;
-    transition: border-color .22s ease, background-color .22s ease, box-shadow .22s ease;
+    transition: border-color .22s ease, background-color .22s ease;
   }
 
   .node-top {
@@ -215,7 +206,7 @@ const summary = french
   .node-card strong {
     font-family: var(--mono);
     font-size: clamp(.73rem, .67rem + .3cqi, .88rem);
-    font-weight: 650;
+    font-weight: 600;
     letter-spacing: -.015em;
     color: var(--ink);
   }
@@ -228,12 +219,11 @@ const summary = french
 
   .node-badge {
     padding: 1px 5px;
-    border: 1px solid #3f7c62;
-    border-radius: 4px;
-    background: #122922;
+    border: 1px solid #6e5c45;
+    border-radius: 2px;
+    background: #2b241c;
     color: var(--diagram-accent);
-    font: 700 .62rem/1.35 var(--mono);
-    letter-spacing: .04em;
+    font: 600 .62rem/1.35 var(--mono);
   }
 
   .bridge-vertical {
@@ -251,11 +241,11 @@ const summary = french
 
   .bridge-tag {
     padding: 1px 8px;
-    border: 1px solid color-mix(in srgb, currentColor 55%, transparent);
-    border-radius: 999px;
+    border: 1px solid var(--edge);
+    border-radius: 3px;
     background: var(--canvas);
     color: var(--muted);
-    font: 600 .66rem/1.35 var(--mono);
+    font: 500 .66rem/1.35 var(--mono);
   }
 
   .bridge-tip {
@@ -265,11 +255,10 @@ const summary = french
 
   .cluster-frame {
     padding: clamp(9px, 2.2cqi, 14px);
-    border: 1px solid var(--compute-edge, #343b66);
-    border-radius: 12px;
-    background: linear-gradient(180deg, #161a33, var(--panel));
-    box-shadow: var(--compute-glow, inset 0 1px 0 #ffffff0e);
-    transition: border-color .22s ease, box-shadow .22s ease, opacity .22s ease;
+    border: 1px solid var(--compute-edge, #3a3630);
+    border-radius: 3px;
+    background: var(--panel);
+    transition: border-color .22s ease, opacity .22s ease;
   }
 
   .cluster-head {
@@ -280,7 +269,7 @@ const summary = french
     gap: 4px 10px;
     margin-bottom: 9px;
     padding-bottom: 7px;
-    border-bottom: 1px solid #262c4d;
+    border-bottom: 1px solid #2e2b26;
   }
 
   .cluster-title {
@@ -292,20 +281,19 @@ const summary = french
   .cluster-title strong {
     font-family: var(--mono);
     font-size: clamp(.74rem, .69rem + .26cqi, .88rem);
-    font-weight: 700;
+    font-weight: 600;
   }
 
   .status-dot {
-    width: 7px;
-    height: 7px;
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
     background: var(--diagram-accent);
-    box-shadow: 0 0 0 3px #8ff5c626;
   }
 
   .cluster-meta {
     color: var(--subtle);
-    font: 600 clamp(.66rem, .62rem + .16cqi, .73rem)/1.3 var(--mono);
+    font: 500 clamp(.66rem, .62rem + .16cqi, .73rem)/1.3 var(--mono);
   }
 
   .bridge-manifold {
@@ -329,7 +317,6 @@ const summary = french
   [data-topology="delivery"] .node-card {
     border-color: var(--delivery-edge, var(--edge));
     background: var(--delivery-bg, var(--tile));
-    box-shadow: var(--delivery-glow, inset 0 1px 0 #ffffff0c);
   }
 
   [data-topology="compute"] .node-card {
@@ -340,18 +327,6 @@ const summary = french
   [data-topology="services"] .node-card {
     border-color: var(--services-edge, var(--edge));
     background: var(--services-bg, var(--tile));
-    box-shadow: var(--services-glow, inset 0 1px 0 #ffffff0c);
-  }
-
-  @keyframes pulse-dot {
-    0%, 100% { box-shadow: 0 0 0 3px #8ff5c626; }
-    50% { box-shadow: 0 0 0 6px #8ff5c612; }
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .status-dot {
-      animation: pulse-dot 3.2s ease-in-out infinite;
-    }
   }
 
   @container (max-width: 360px) {

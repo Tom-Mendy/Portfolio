@@ -10,7 +10,7 @@
   function applyTheme(theme) {
     root.dataset.theme = theme;
     const dark = theme === 'dark' || (theme === 'auto' && systemTheme.matches);
-    if (themeColor) themeColor.content = dark ? '#0b0d1b' : '#f7f7fc';
+    if (themeColor) themeColor.content = dark ? '#141311' : '#f3f0ea';
     if (colorScheme) colorScheme.content = theme === 'auto' ? 'light dark' : theme;
   }
 

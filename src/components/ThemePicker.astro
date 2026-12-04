@@ -23,17 +23,16 @@ const french = Astro.props.locale === 'fr';
     min-height: 44px;
     padding: .3rem .55rem;
     border: 1px solid var(--line);
-    border-radius: 9px;
-    background: var(--paper-elevated);
+    border-radius: 3px;
+    background: var(--paper);
     color: var(--ink);
-    font: 750 .8rem/1.2 var(--sans);
+    font: 500 .875rem/1.2 var(--sans);
     cursor: pointer;
-    transition: border-color .18s ease, background-color .18s ease, box-shadow .18s ease;
+    transition: border-color .15s ease;
   }
 
   select:hover {
-    border-color: var(--accent);
-    box-shadow: 0 4px 12px -8px color-mix(in srgb, var(--accent) 45%, transparent);
+    border-color: var(--line-strong);
   }
 
   @supports (appearance: base-select) {
@@ -46,39 +45,33 @@ const french = Astro.props.locale === 'fr';
       display: inline-flex;
       align-items: center;
       gap: .4rem;
-      min-width: 5.5rem;
-      padding: .38rem .65rem;
+      min-width: 5.25rem;
+      padding: .35rem .6rem;
     }
 
     select::picker-icon {
       color: var(--ink-soft);
-      transition: rotate .18s ease;
-    }
-
-    select:open::picker-icon {
-      rotate: 180deg;
     }
 
     select::picker(select) {
-      margin-block-start: 6px;
+      margin-block-start: 4px;
       padding: 4px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: 3px;
       background: var(--paper-elevated);
       color: var(--ink);
-      box-shadow: 0 18px 36px -14px #0b0d1b38;
     }
 
     select option {
-      padding: .42rem .6rem;
-      border-radius: 6px;
-      font: 700 .8rem/1.3 var(--sans);
+      padding: .4rem .55rem;
+      border-radius: 2px;
+      font: 500 .875rem/1.3 var(--sans);
       cursor: pointer;
     }
 
     select option:hover,
     select option:focus-visible {
-      background: var(--accent-light);
+      background: var(--paper-strong);
     }
 
     select option::checkmark {
@@ -87,8 +80,7 @@ const french = Astro.props.locale === 'fr';
   }
 
   @media (prefers-reduced-motion: reduce) {
-    select,
-    select::picker-icon {
+    select {
       transition: none;
     }
   }

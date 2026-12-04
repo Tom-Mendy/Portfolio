@@ -107,18 +107,14 @@ const layers = french ? [
 
 <style>
   .explorer {
-    --edge: #2c3257;
+    --edge: #322f2a;
     color-scheme: only dark;
     margin: 0;
     padding: clamp(12px, 2vw, 20px);
     border: 1px solid var(--edge);
-    border-radius: 18px;
-    background: linear-gradient(180deg, #13162b, #0c0e1d);
-    color: #f4f6ff;
-    box-shadow:
-      0 32px 72px -30px #0a0c19cc,
-      0 0 0 1px #ffffff08,
-      inset 0 1px 0 #ffffff14;
+    border-radius: 3px;
+    background: #1a1815;
+    color: #efebe3;
   }
 
   .explorer-caption {
@@ -138,19 +134,18 @@ const layers = french ? [
   }
 
   .caption-dot {
-    width: 8px;
-    height: 8px;
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
     background: var(--mint);
-    box-shadow: 0 0 0 3px #8ff5c624;
   }
 
   .caption-badge {
-    padding: .16rem .55rem;
-    border: 1px solid #323961;
-    border-radius: 999px;
-    background: #161a33;
-    color: #cfd4ef;
+    padding: .14rem .45rem;
+    border: 1px solid #3a3630;
+    border-radius: 3px;
+    background: #22201c;
+    color: #c5bfb4;
     font-size: .7rem;
   }
 
@@ -179,9 +174,9 @@ const layers = french ? [
     gap: 5px;
     padding: 4px;
     margin-bottom: .75rem;
-    border: 1px solid #262c4d;
-    border-radius: 11px;
-    background: #090b17;
+    border: 1px solid #322f2a;
+    border-radius: 3px;
+    background: #141311;
   }
 
   .layer-options label {
@@ -193,34 +188,33 @@ const layers = french ? [
     min-height: 44px;
     padding: .4rem .35rem;
     border: 1px solid transparent;
-    border-radius: 8px;
-    color: #c5cae6;
+    border-radius: 2px;
+    color: #c5bfb4;
     cursor: pointer;
-    transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
   }
 
   .option-step {
-    color: #939bc4;
-    font: 700 .7rem/1 var(--mono);
+    color: #9f988d;
+    font: 600 .7rem/1 var(--mono);
   }
 
   .option-name {
     font-size: clamp(.74rem, 1.4vw, .85rem);
-    font-weight: 800;
+    font-weight: 600;
     line-height: 1.15;
     text-align: center;
   }
 
   .layer-options label:hover {
-    color: #f4f6ff;
-    background: #161a33;
+    color: #efebe3;
+    background: #22201c;
   }
 
   .layer-options label:has(input:checked) {
-    border-color: #499473;
-    background: #132922;
+    border-color: #6e5c45;
+    background: #2b241c;
     color: var(--mint);
-    box-shadow: inset 0 1px 0 #8ff5c626;
   }
 
   .layer-options label:has(input:checked) .option-step {
@@ -229,7 +223,7 @@ const layers = french ? [
 
   .layer-options label:has(input:focus-visible),
   .explorer a:focus-visible {
-    outline: 3px solid var(--mint);
+    outline: 2px solid var(--mint);
     outline-offset: 2px;
   }
 
@@ -240,7 +234,7 @@ const layers = french ? [
 
   .layer-panel p {
     margin: 0;
-    color: #dbe0f7;
+    color: #d6d0c6;
     font-size: .85rem;
     line-height: 1.48;
   }
@@ -253,10 +247,10 @@ const layers = french ? [
     display: block;
     margin-top: .55rem;
     padding: .45rem .65rem;
-    border: 1px solid #262c4d;
-    border-radius: 7px;
-    background: #090b17;
-    color: #cfd4ef;
+    border: 1px solid #322f2a;
+    border-radius: 3px;
+    background: #141311;
+    color: #c5bfb4;
     font: 500 .72rem/1.45 var(--mono);
     overflow-wrap: anywhere;
   }
@@ -269,7 +263,7 @@ const layers = french ? [
     gap: .25rem 1rem;
     margin-top: .4rem;
     padding-top: .35rem;
-    border-top: 1px solid #232847;
+    border-top: 1px solid #2e2b26;
   }
 
   .explorer-link,
@@ -280,12 +274,12 @@ const layers = french ? [
     gap: .45rem;
     padding-inline: .15rem;
     font-size: .82rem;
-    font-weight: 800;
+    font-weight: 600;
     text-underline-offset: .25em;
   }
 
   .explorer-link { color: var(--mint); }
-  .explorer-repo { color: #cfd4ef; }
+  .explorer-repo { color: #c5bfb4; }
   .explorer-repo:hover { color: var(--mint); }
 
   @supports selector(:has(*)) {
@@ -297,8 +291,8 @@ const layers = french ? [
 
     .explorer:has(input[value="delivery"]:checked) {
       --delivery-edge: var(--mint);
-      --delivery-bg: #132922;
-      --delivery-glow: 0 0 0 1px #8ff5c635, 0 10px 22px -14px #8ff5c666;
+      --delivery-bg: #2b241c;
+      --delivery-glow: none;
       --delivery-trace: var(--mint);
       --compute-opacity: .74;
       --services-opacity: .74;
@@ -307,9 +301,9 @@ const layers = french ? [
 
     .explorer:has(input[value="compute"]:checked) {
       --compute-edge: var(--mint);
-      --compute-tile-edge: #499473;
-      --compute-bg: #132922;
-      --compute-glow: 0 0 0 1px #8ff5c635, 0 12px 26px -16px #8ff5c666;
+      --compute-tile-edge: #6e5c45;
+      --compute-bg: #2b241c;
+      --compute-glow: none;
       --delivery-opacity: .74;
       --services-opacity: .74;
       --delivery-connector-opacity: .6;
@@ -318,8 +312,8 @@ const layers = french ? [
 
     .explorer:has(input[value="services"]:checked) {
       --services-edge: var(--mint);
-      --services-bg: #132922;
-      --services-glow: 0 0 0 1px #8ff5c635, 0 10px 22px -14px #8ff5c666;
+      --services-bg: #2b241c;
+      --services-glow: none;
       --services-trace: var(--mint);
       --delivery-opacity: .74;
       --compute-opacity: .74;

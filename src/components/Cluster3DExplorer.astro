@@ -20,63 +20,56 @@ const fr = locale === 'fr';
 >
   <div class="cluster-3d-top">
     <div class="cluster-3d-crumb">
-      <span class="live-dot" aria-hidden="true"></span>
-      <strong>talos-homelab</strong>
+      <strong class="crumb-root">talos-homelab</strong>
       <span class="crumb-sep" data-crumb-node hidden></span>
       <span class="crumb-sep is-pod" data-crumb-pod hidden></span>
     </div>
 
     <div class="cluster-3d-tools">
       <button type="button" class="hud-btn is-back" data-cluster-back hidden>
-        {fr ? '← Cluster 3D' : '← 3D Cluster'}
-      </button>
-      <button type="button" class="hud-btn" data-toggle-gitops aria-pressed="false" data-cursor="PULSE">
-        {fr ? 'Flux GitOps' : 'GitOps Pulse'}
+        {fr ? '← Cluster' : '← Cluster'}
       </button>
       <div class="hud-zoom-group" role="group" aria-label={fr ? 'Contrôles caméra 3D' : '3D camera controls'}>
         <button type="button" class="hud-icon-btn" data-zoom-in aria-label={fr ? 'Zoomer' : 'Zoom in'}>+</button>
         <button type="button" class="hud-icon-btn" data-zoom-out aria-label={fr ? 'Dézoomer' : 'Zoom out'}>−</button>
         <button type="button" class="hud-icon-btn" data-reset-cam aria-label={fr ? 'Réinitialiser la caméra 3D' : 'Reset 3D camera'}>↺</button>
       </div>
-      <button type="button" class="hud-btn is-fs" data-toggle-fullscreen aria-pressed="false" data-cursor="FULL">
-        <span class="fs-icon" aria-hidden="true">⛶</span>
+      <button type="button" class="hud-btn is-fs" data-toggle-fullscreen aria-pressed="false">
         <span data-fs-label>{fr ? 'Plein écran' : 'Fullscreen'}</span>
       </button>
     </div>
   </div>
 
   <div class="cluster-3d-stage">
-    <div class="cluster-canvas-wrap" data-cursor="DRAG 360°">
+    <div class="cluster-canvas-wrap">
       <canvas
         class="cluster-canvas"
         data-cluster-canvas
         aria-label={fr
-          ? 'Nuage 3D interactif du cluster Talos Linux avec trois nœuds control-plane cliquables (node1, node2, node3) permettant de plonger dans les pods.'
-          : 'Interactive 3D Talos Linux cluster cloud with three clickable control-plane nodes (node1, node2, node3) letting you fly inside running pods.'}
+          ? 'Schéma 3D interactif du cluster Talos Linux avec trois nœuds control-plane cliquables (node1, node2, node3) permettant d’inspecter les pods.'
+          : 'Interactive 3D Talos Linux cluster view with three clickable control-plane nodes (node1, node2, node3) to inspect running pods.'}
       ></canvas>
       <p class="canvas-hint" aria-hidden="true">
-        {fr ? 'Glisser 360° · Cliquer un nœud · Touches 1 2 3 · ⌘K' : 'Drag 360° · Click any node · Keys 1 2 3 · ⌘K'}
+        {fr ? 'Glisser pour tourner à 360° · Cliquer un boîtier' : 'Drag to orbit 360° · Click a PC tower'}
       </p>
     </div>
 
-    <aside class="cluster-inspector" data-cluster-inspector data-state="cluster" aria-label={fr ? 'Inspecteur de télémétrie' : 'Telemetry inspector'}>
+    <aside class="cluster-inspector" data-cluster-inspector data-state="cluster" aria-label={fr ? 'Détails du cluster' : 'Cluster details'}>
       <div class="inspector-head">
-        <span class="inspector-kicker">{fr ? 'Télémétrie live · 2 déc. 2026' : 'Live telemetry · Dec 2, 2026'}</span>
-        <h3 data-inspector-title>{fr ? 'Cluster Talos v1.14 · K8s v1.37' : 'Talos v1.14 · K8s v1.37 Cluster'}</h3>
+        <h3 data-inspector-title>{fr ? 'Homelab Talos v1.14 · 3 tours PC' : 'Talos v1.14 homelab · 3 PC towers'}</h3>
         <p class="inspector-meta" data-inspector-meta>
-          {fr ? '3× control-plane · Quorum etcd 3/3 · 13× CNPG HA' : '3× control-plane · 3/3 etcd quorum · 13× CNPG HA'}
+          {fr ? '3× control-plane · Netgear GS308 · Quorum etcd 3/3' : '3× control-plane · Netgear GS308 · 3/3 etcd quorum'}
         </p>
       </div>
       <p class="inspector-desc" data-inspector-desc>
         {fr
-          ? 'Faites glisser pour orbiter en 3D, puis cliquez sur node1, node2 ou node3 pour entrer dans les pods.'
-          : 'Drag to orbit in 3D, then click node1, node2, or node3 to fly inside live pods.'}
+          ? 'Les trois tours réelles reliées au switch Gigabit. Cliquez un boîtier pour ouvrir le châssis et inspecter ses pods.'
+          : 'The three real PC towers wired to the Gigabit switch. Click a chassis to open it and inspect its running pods.'}
       </p>
       <div class="inspector-pods" data-inspector-pods>
         {CLUSTER_NODES.map(node => (
           <button type="button" class="pod-chip is-node-chip" data-focus-node={node.id}>
-            <span class="chip-dot" aria-hidden="true"></span>
-            <span>{node.name}</span>
+            <span class="pod-name">{node.name}</span>
             <small>{node.gpu ? node.gpu : node.cpu}</small>
           </button>
         ))}
@@ -84,29 +77,22 @@ const fr = locale === 'fr';
     </aside>
   </div>
 
-  <div class="cluster-3d-dock" role="toolbar" aria-label={fr ? 'Navigation rapide du cluster 3D' : '3D cluster quick navigation'}>
+  <div class="cluster-3d-dock" role="toolbar" aria-label={fr ? 'Navigation du cluster 3D' : '3D cluster navigation'}>
     <button type="button" class="dock-btn" data-focus-node="cluster" aria-pressed="true">
-      <span class="dock-step" aria-hidden="true">00</span>
-      <span>{fr ? 'Cluster' : 'Cluster'}</span>
+      {fr ? 'Vue cluster' : 'Cluster'}
     </button>
-    {CLUSTER_NODES.map((node, idx) => (
-      <button type="button" class="dock-btn" data-focus-node={node.id} aria-pressed="false" data-cursor={`NODE 0${idx + 1}`}>
-        <span class="dock-step" aria-hidden="true">0{idx + 1}</span>
+    {CLUSTER_NODES.map(node => (
+      <button type="button" class="dock-btn" data-focus-node={node.id} aria-pressed="false">
         <span>{node.name}</span>
-        <small>{node.gpu ? node.gpu : node.cpu}</small>
       </button>
     ))}
-    <button type="button" class="dock-btn dock-cmd-btn" data-open-cmd data-cursor="⌘K">
-      <span class="dock-step" aria-hidden="true">⌘K</span>
-      <span>kubectl</span>
-    </button>
     <a class="dock-study-link" href={`/${locale}/projects/homelab/`}>
       {fr ? 'Architecture ↗' : 'Architecture ↗'}
     </a>
   </div>
 
   <div class="cluster-3d-fallback">
-    <p class="fallback-title">{fr ? 'Topologie Talos Linux v1.14.6 / Kubernetes v1.37.1 (3× control-plane HA)' : 'Talos Linux v1.14.6 / Kubernetes v1.37.1 Topology (3× HA control-plane)'}</p>
+    <p class="fallback-title">{fr ? 'Topologie Talos Linux v1.14.6 / Kubernetes v1.37.1 (3× control-plane HA)' : 'Talos Linux v1.14.6 / Kubernetes v1.37.1 topology (3× HA control-plane)'}</p>
     <div class="fallback-grid">
       {CLUSTER_NODES.map(node => (
         <article>
@@ -131,106 +117,21 @@ const fr = locale === 'fr';
     color: var(--ink);
   }
 
-  /* Hero variant: FRAMELESS full-bleed spatial world (inspired by axion.com.sa & vshslv.com) */
+  /* Hero variant: open architectural figure on paper, separated by hairlines */
   .cluster-3d.is-hero {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    display: block;
-    border: 0;
-    border-radius: 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
     background: transparent;
-    overflow: hidden;
   }
 
-  .cluster-3d.is-hero .cluster-3d-stage {
-    position: absolute;
-    inset: 0;
-    display: block;
-  }
-
-  .cluster-3d.is-hero .cluster-canvas-wrap {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
-
-  /* Floating glass top HUD in hero mode */
-  .cluster-3d.is-hero .cluster-3d-top {
-    position: absolute;
-    z-index: 6;
-    top: 56px;
-    right: clamp(16px, 3.6vw, 56px);
-    left: auto;
-    width: fit-content;
-    max-width: calc(100% - 32px);
-    padding: .35rem .5rem .35rem .8rem;
-    border: 1px solid color-mix(in srgb, var(--line-strong) 72%, transparent);
-    border-radius: 14px;
-    background: color-mix(in srgb, var(--paper-elevated) 82%, transparent);
-    backdrop-filter: blur(14px);
-    box-shadow: 0 18px 40px -28px color-mix(in srgb, var(--ink) 45%, transparent);
-  }
-
-  /* Floating glass inspector in hero mode: glides in cleanly when drilling into a node or pod */
-  .cluster-3d.is-hero:not(:fullscreen):not(.is-fullscreen) .cluster-inspector {
-    position: absolute;
-    z-index: 6;
-    right: clamp(16px, 3.6vw, 56px);
-    bottom: 84px;
-    width: min(350px, calc(100vw - 32px));
-    max-height: calc(100% - 210px);
-    border: 1px solid color-mix(in srgb, var(--line-strong) 76%, transparent);
-    border-radius: 16px;
-    background: color-mix(in srgb, var(--paper-elevated) 90%, transparent);
-    backdrop-filter: blur(16px);
-    box-shadow: 0 24px 60px -28px color-mix(in srgb, var(--ink) 48%, transparent);
-    transition: opacity .24s ease, transform .24s ease;
-  }
-
-  .cluster-3d.is-hero:not(:fullscreen):not(.is-fullscreen)[data-depth="cluster"] .cluster-inspector {
-    opacity: 0;
-    transform: translateY(12px);
-    pointer-events: none;
-    visibility: hidden;
-  }
-
-  /* Floating glass bottom dock in hero mode */
-  .cluster-3d.is-hero .cluster-3d-dock {
-    position: absolute;
-    z-index: 6;
-    bottom: 18px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: min(980px, calc(100% - clamp(24px, 6vw, 96px)));
-    padding: .42rem .62rem;
-    border: 1px solid color-mix(in srgb, var(--line-strong) 72%, transparent);
-    border-radius: 16px;
-    background: color-mix(in srgb, var(--paper-elevated) 84%, transparent);
-    backdrop-filter: blur(16px);
-    box-shadow: 0 22px 46px -30px color-mix(in srgb, var(--ink) 46%, transparent);
-  }
-
-  .cluster-3d.is-hero .canvas-hint {
-    inset: auto clamp(16px, 3.6vw, 56px) 84px auto;
-  }
-
-  .cluster-3d.is-hero[data-depth="node"] .canvas-hint,
-  .cluster-3d.is-hero[data-depth="pod"] .canvas-hint {
-    opacity: 0;
-  }
-
-  /* Embedded variant (homelab study): crisp architectural panel */
+  /* Embedded variant (homelab case study) */
   .cluster-3d.is-embedded {
-    overflow: hidden;
     border: 1px solid var(--line);
-    border-radius: 18px;
+    border-radius: 3px;
     background: var(--paper-elevated);
-    box-shadow: 0 24px 56px -42px color-mix(in srgb, var(--ink) 40%, transparent);
   }
 
-  /* Fullscreen mode: native Fullscreen API + rock-solid viewport-overlay fallback */
+  /* Fullscreen mode: native Fullscreen API + fixed viewport-overlay fallback */
   .cluster-3d:fullscreen,
   .cluster-3d.is-fullscreen {
     position: fixed !important;
@@ -246,12 +147,7 @@ const fr = locale === 'fr';
     overflow: hidden;
     border: 0;
     border-radius: 0;
-    background:
-      radial-gradient(ellipse 68% 54% at 24% 8%, var(--hero-glow-a), transparent 64%),
-      radial-gradient(ellipse 56% 48% at 82% 88%, var(--hero-glow-b), transparent 62%),
-      var(--paper);
-    backdrop-filter: none;
-    box-shadow: none;
+    background: var(--paper);
   }
 
   .cluster-3d::backdrop {
@@ -268,7 +164,7 @@ const fr = locale === 'fr';
   }
 
   .cluster-3d :focus-visible {
-    outline: 3px solid var(--accent);
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
 
@@ -282,57 +178,47 @@ const fr = locale === 'fr';
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: .45rem .8rem;
-    padding: .65rem .9rem;
-    border-bottom: 1px solid color-mix(in srgb, var(--line) 82%, transparent);
-    background: color-mix(in srgb, var(--paper-elevated) 84%, transparent);
+    gap: .4rem .75rem;
+    padding: .35rem 0;
+    border-bottom: 1px solid var(--line);
   }
 
+  .cluster-3d.is-embedded .cluster-3d-top,
   .cluster-3d:fullscreen .cluster-3d-top,
   .cluster-3d.is-fullscreen .cluster-3d-top {
-    position: static;
-    width: auto;
-    max-width: none;
-    padding: .75rem 1.25rem;
-    border: 0;
-    border-bottom: 1px solid var(--line);
-    border-radius: 0;
-    background: color-mix(in srgb, var(--paper-elevated) 94%, transparent);
-    box-shadow: none;
+    padding: .45rem 1rem;
+    background: var(--paper);
   }
 
   .cluster-3d-crumb {
     display: inline-flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: .4rem;
+    gap: .35rem;
     color: var(--ink);
-    font: 750 .76rem/1.3 var(--mono);
+    font: 600 .875rem/1.3 var(--sans);
   }
 
-  .live-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--status-dot);
-    box-shadow: 0 0 0 4px var(--status-ring);
+  .crumb-root {
+    font-weight: 600;
   }
 
   .crumb-sep {
     color: var(--ink-soft);
-    font-weight: 600;
+    font-weight: 500;
   }
 
   .crumb-sep.is-pod {
     color: var(--accent);
-    font-weight: 750;
+    font-family: var(--mono);
+    font-size: .8125rem;
   }
 
   .cluster-3d-tools {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: .36rem;
+    gap: .25rem;
   }
 
   .hud-btn,
@@ -340,46 +226,38 @@ const fr = locale === 'fr';
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: .36rem;
     min-height: 44px;
-    padding: .28rem .64rem;
+    padding: .25rem .6rem;
     border: 1px solid var(--line);
-    border-radius: 9px;
-    background: color-mix(in srgb, var(--paper-elevated) 92%, transparent);
+    border-radius: 3px;
+    background: transparent;
     color: var(--ink);
-    font: 700 .72rem/1.2 var(--mono);
+    font: 500 .875rem/1.2 var(--sans);
     cursor: pointer;
-    transition: border-color .16s ease, background-color .16s ease, color .16s ease;
+    transition: border-color .15s ease, color .15s ease, background-color .15s ease;
   }
 
   .hud-icon-btn {
     min-width: 44px;
-    padding-inline: .45rem;
-    font-size: .95rem;
+    padding-inline: .4rem;
   }
 
   .hud-btn:hover,
   .hud-icon-btn:hover {
-    border-color: var(--accent);
-    background: var(--accent-light);
+    border-color: var(--line-strong);
     color: var(--accent);
   }
 
   .hud-btn[aria-pressed="true"],
   .hud-btn.is-back {
-    border-color: var(--accent);
+    border-color: var(--accent-fill);
     background: var(--accent-fill);
     color: var(--white);
   }
 
-  .fs-icon {
-    font-size: .88rem;
-    line-height: 1;
-  }
-
   .hud-zoom-group {
     display: inline-flex;
-    gap: .25rem;
+    gap: .2rem;
   }
 
   /* Stage layouts */
@@ -389,17 +267,19 @@ const fr = locale === 'fr';
     min-height: 0;
   }
 
+  .cluster-3d.is-hero:not(:fullscreen):not(.is-fullscreen) .cluster-3d-stage {
+    grid-template-rows: clamp(380px, 48svh, 500px) auto;
+  }
+
   .cluster-3d.is-embedded .cluster-3d-stage {
-    grid-template-columns: minmax(0, 1.5fr) minmax(270px, .82fr);
-    min-height: clamp(460px, 54svh, 580px);
+    grid-template-columns: minmax(0, 1.55fr) minmax(270px, .85fr);
+    min-height: clamp(440px, 52svh, 540px);
   }
 
   .cluster-3d:fullscreen .cluster-3d-stage,
   .cluster-3d.is-fullscreen .cluster-3d-stage {
-    position: relative;
-    inset: auto;
     display: grid !important;
-    grid-template-columns: minmax(0, 1.65fr) minmax(300px, 370px);
+    grid-template-columns: minmax(0, 1.65fr) minmax(300px, 360px);
     grid-template-rows: minmax(0, 1fr);
     min-height: 0;
     height: 100%;
@@ -414,12 +294,6 @@ const fr = locale === 'fr';
     height: 100%;
   }
 
-  .cluster-3d:fullscreen .cluster-canvas-wrap,
-  .cluster-3d.is-fullscreen .cluster-canvas-wrap {
-    position: relative;
-    inset: auto;
-  }
-
   .cluster-canvas {
     display: block;
     width: 100%;
@@ -430,27 +304,26 @@ const fr = locale === 'fr';
 
   .canvas-hint {
     position: absolute;
-    inset: auto auto 14px 14px;
+    inset: auto auto 8px 0;
     margin: 0;
-    padding: .3rem .65rem;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--paper-elevated) 88%, transparent);
-    backdrop-filter: blur(8px);
     color: var(--ink-soft);
-    font: 600 .68rem/1.3 var(--mono);
+    font: 400 .8125rem/1.3 var(--sans);
     pointer-events: none;
-    transition: opacity .2s ease;
   }
 
-  /* Telemetry inspector */
+  .cluster-3d.is-embedded .canvas-hint,
+  .cluster-3d:fullscreen .canvas-hint,
+  .cluster-3d.is-fullscreen .canvas-hint {
+    inset: auto auto 12px 16px;
+  }
+
+  /* Inspector */
   .cluster-inspector {
     display: flex;
     flex-direction: column;
-    gap: .65rem;
-    padding: .95rem 1.05rem;
-    border-top: 1px solid color-mix(in srgb, var(--line) 82%, transparent);
-    background: color-mix(in srgb, var(--paper-strong) 78%, transparent);
+    gap: .55rem;
+    padding: .9rem 0;
+    border-top: 1px solid var(--line);
     min-height: 0;
     overflow-y: auto;
   }
@@ -458,110 +331,86 @@ const fr = locale === 'fr';
   .cluster-3d.is-embedded .cluster-inspector,
   .cluster-3d:fullscreen .cluster-inspector,
   .cluster-3d.is-fullscreen .cluster-inspector {
-    position: static;
-    width: auto;
-    max-height: none;
-    padding: clamp(16px, 2vw, 24px);
-    border: 0;
+    padding: 1.15rem;
+    border-top: 0;
     border-inline-start: 1px solid var(--line);
-    border-radius: 0;
-    background: color-mix(in srgb, var(--paper-elevated) 90%, transparent);
-    box-shadow: none;
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transform: none;
-  }
-
-  .inspector-kicker {
-    display: block;
-    margin-bottom: .25rem;
-    color: var(--accent);
-    font: 700 .68rem/1.3 var(--mono);
-    letter-spacing: .05em;
-    text-transform: uppercase;
+    background: var(--paper-elevated);
   }
 
   .inspector-head h3 {
     margin: 0;
     color: var(--ink);
-    font: 800 clamp(1.02rem, 1.4vw, 1.24rem)/1.2 var(--sans);
-    letter-spacing: -.03em;
+    font: 600 1rem/1.3 var(--sans);
   }
 
   .inspector-meta {
-    margin: .25rem 0 0;
+    margin: .2rem 0 0;
     color: var(--ink-soft);
-    font: 600 .71rem/1.4 var(--mono);
+    font: 400 .8125rem/1.4 var(--sans);
   }
 
   .inspector-desc {
     margin: 0;
     color: var(--ink-soft);
-    font-size: .83rem;
+    font-size: .875rem;
     line-height: 1.5;
   }
 
   .inspector-pods {
-    display: grid;
-    gap: .38rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+    margin-top: .15rem;
   }
 
   .cluster-3d.is-embedded .inspector-pods,
   .cluster-3d:fullscreen .inspector-pods,
   .cluster-3d.is-fullscreen .inspector-pods {
+    display: grid;
     margin-top: auto;
   }
 
   .cluster-inspector :global(.pod-chip) {
     display: inline-flex;
     align-items: center;
-    gap: .45rem;
-    width: 100%;
+    justify-content: space-between;
+    gap: .6rem;
     min-height: 44px;
-    padding: .35rem .68rem;
+    padding: .3rem .65rem;
     border: 1px solid var(--line);
-    border-radius: 10px;
-    background: var(--paper-elevated);
+    border-radius: 3px;
+    background: transparent;
     color: var(--ink);
-    font: 700 .73rem/1.2 var(--mono);
+    font: 500 .875rem/1.2 var(--sans);
     text-align: left;
     cursor: pointer;
-    transition: border-color .16s ease, background-color .16s ease, color .16s ease, transform .16s ease;
+    transition: border-color .15s ease, color .15s ease, background-color .15s ease;
+  }
+
+  .cluster-inspector :global(.pod-chip.is-pod-item .pod-name) {
+    font-family: var(--mono);
+    font-size: .8125rem;
   }
 
   .cluster-inspector :global(.pod-chip:hover) {
-    border-color: var(--accent);
-    background: var(--accent-light);
+    border-color: var(--line-strong);
     color: var(--accent);
-    transform: translateY(-1px);
   }
 
   .cluster-inspector :global(.pod-chip[aria-pressed="true"]) {
-    border-color: var(--accent);
+    border-color: var(--accent-fill);
     background: var(--accent-fill);
     color: var(--white);
   }
 
   .cluster-inspector :global(.pod-chip small) {
-    margin-inline-start: auto;
-    padding-inline-start: .3rem;
     color: var(--ink-soft);
-    font-size: .66rem;
-    font-weight: 600;
+    font-size: .8125rem;
+    font-weight: 400;
   }
 
   .cluster-inspector :global(.pod-chip[aria-pressed="true"] small) {
     color: var(--white);
-    opacity: .92;
-  }
-
-  .cluster-inspector :global(.chip-dot) {
-    flex: 0 0 8px;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--accent);
   }
 
   /* Bottom quick-jump dock */
@@ -569,73 +418,40 @@ const fr = locale === 'fr';
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: .36rem;
-    padding: .55rem .9rem;
-    border-top: 1px solid color-mix(in srgb, var(--line) 82%, transparent);
-    background: color-mix(in srgb, var(--paper-elevated) 84%, transparent);
+    gap: .15rem .9rem;
+    padding: .25rem 0;
+    border-top: 1px solid var(--line);
   }
 
+  .cluster-3d.is-embedded .cluster-3d-dock,
   .cluster-3d:fullscreen .cluster-3d-dock,
   .cluster-3d.is-fullscreen .cluster-3d-dock {
-    position: static;
-    left: auto;
-    bottom: auto;
-    transform: none;
-    width: auto;
-    padding: .65rem 1.25rem;
-    border: 0;
-    border-top: 1px solid var(--line);
-    border-radius: 0;
-    background: color-mix(in srgb, var(--paper-elevated) 94%, transparent);
-    box-shadow: none;
+    padding: .35rem 1rem;
+    background: var(--paper);
   }
 
   .dock-btn {
     display: inline-flex;
     align-items: center;
-    gap: .36rem;
     min-height: 44px;
-    padding: .28rem .68rem;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: var(--paper-elevated);
-    color: var(--ink);
-    font: 700 .73rem/1.2 var(--mono);
+    padding: 0 .15rem;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--ink-soft);
+    font: 500 .875rem/1.2 var(--sans);
     cursor: pointer;
-    transition: border-color .16s ease, background-color .16s ease, color .16s ease;
+    transition: color .15s ease, border-color .15s ease;
   }
 
   .dock-btn:hover {
-    border-color: var(--accent);
-    color: var(--accent);
+    color: var(--ink);
   }
 
   .dock-btn[aria-pressed="true"] {
-    border-color: var(--accent);
-    background: var(--accent-fill);
-    color: var(--white);
-  }
-
-  .dock-step {
-    color: var(--ink-soft);
-    font-size: .66rem;
-  }
-
-  .dock-btn[aria-pressed="true"] .dock-step,
-  .dock-btn[aria-pressed="true"] small {
-    color: var(--white);
-    opacity: .9;
-  }
-
-  .dock-btn small {
-    color: var(--ink-soft);
-    font-size: .65rem;
+    color: var(--ink);
+    border-bottom-color: var(--accent);
     font-weight: 600;
-  }
-
-  .dock-cmd-btn {
-    border-style: dashed;
-    border-color: var(--line-strong);
   }
 
   .dock-study-link {
@@ -643,30 +459,22 @@ const fr = locale === 'fr';
     align-items: center;
     min-height: 44px;
     margin-inline-start: auto;
-    padding-inline: .35rem;
-    color: var(--accent);
-    font: 750 .75rem/1.2 var(--mono);
-    text-underline-offset: .25em;
+    color: var(--ink);
+    font: 500 .875rem/1.2 var(--sans);
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: 4px;
   }
 
   .dock-study-link:hover {
-    color: var(--accent-hover);
+    color: var(--accent);
+    text-decoration-color: var(--accent);
   }
 
-  /* Graceful No-JS Fallback */
+  /* No-JS fallback */
   .cluster-3d-fallback {
     display: none;
-    padding: 1.2rem;
-  }
-
-  :global(:root:not(.js)) .cluster-3d.is-hero {
-    position: relative;
-    inset: auto;
-    margin: 1.25rem auto 0;
-    width: var(--shell);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    background: var(--paper-elevated);
+    padding: 1rem 0;
   }
 
   :global(:root:not(.js)) .cluster-3d-top,
@@ -680,118 +488,42 @@ const fr = locale === 'fr';
   }
 
   .fallback-title {
-    margin: 0 0 1rem;
-    color: var(--accent);
-    font: 700 .84rem/1.4 var(--mono);
+    margin: 0 0 .85rem;
+    color: var(--ink);
+    font: 600 .875rem/1.4 var(--sans);
   }
 
   .fallback-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: .9rem;
+    gap: 1rem;
   }
 
   .fallback-grid article {
-    padding: .95rem;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: var(--paper-elevated);
+    padding-top: .75rem;
+    border-top: 1px solid var(--line);
   }
 
   .fallback-grid h3 {
-    margin: 0 0 .35rem;
-    font: 750 .92rem/1.3 var(--mono);
+    margin: 0 0 .3rem;
+    font: 600 .875rem/1.3 var(--sans);
   }
 
   .fallback-grid p {
-    margin: 0 0 .6rem;
+    margin: 0 0 .5rem;
     color: var(--ink-soft);
-    font-size: .82rem;
+    font-size: .875rem;
   }
 
   .fallback-grid ul {
     margin: 0;
     padding-inline-start: 1.1rem;
     color: var(--ink);
-    font-size: .79rem;
+    font-size: .8125rem;
   }
 
   .fallback-grid code {
-    color: var(--accent);
     font-family: var(--mono);
-  }
-
-  /* Responsive tablet / mobile: hero 3D drops cleanly beneath the editorial text with zero overlap */
-  @media (max-width: 1040px) {
-    .cluster-3d.is-hero:not(:fullscreen):not(.is-fullscreen) {
-      position: relative;
-      inset: auto;
-      display: grid;
-      grid-template-rows: auto minmax(0, 1fr) auto;
-      margin-inline: auto;
-      margin-top: 1.5rem;
-      width: var(--shell);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      background: color-mix(in srgb, var(--paper-elevated) 72%, transparent);
-    }
-
-    .cluster-3d.is-hero:not(:fullscreen):not(.is-fullscreen) .cluster-3d-top {
-      position: static;
-      width: auto;
-      max-width: none;
-      border: 0;
-      border-bottom: 1px solid var(--line);
-      border-radius: 18px 18px 0 0;
-      box-shadow: none;
-    }
-
-    .cluster-3d.is-hero:not(:fullscreen):not(.is-fullscreen) .cluster-3d-stage {
-      position: relative;
-      inset: auto;
-      display: grid;
-      grid-template-rows: minmax(340px, 46svh) auto;
-    }
-
-    .cluster-3d.is-hero:not(:fullscreen):not(.is-fullscreen) .cluster-canvas-wrap {
-      position: relative;
-      inset: auto;
-    }
-
-    .cluster-3d.is-hero:not(:fullscreen):not(.is-fullscreen) .cluster-inspector {
-      position: static;
-      width: auto;
-      max-height: none;
-      border: 0;
-      border-top: 1px solid var(--line);
-      border-radius: 0;
-      box-shadow: none;
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-      transform: none;
-    }
-
-    .cluster-3d.is-hero:not(:fullscreen):not(.is-fullscreen)[data-depth="cluster"] .cluster-inspector {
-      display: none;
-    }
-
-    .cluster-3d.is-hero:not(:fullscreen):not(.is-fullscreen) .cluster-3d-dock {
-      position: static;
-      left: auto;
-      bottom: auto;
-      transform: none;
-      width: auto;
-      border: 0;
-      border-top: 1px solid var(--line);
-      border-radius: 0 0 18px 18px;
-      box-shadow: none;
-    }
-
-    .cluster-3d.is-hero .canvas-hint {
-      inset: 10px auto auto 10px;
-      font-size: .64rem;
-    }
   }
 
   @media (max-width: 960px) {
@@ -799,7 +531,7 @@ const fr = locale === 'fr';
     .cluster-3d:fullscreen .cluster-3d-stage,
     .cluster-3d.is-fullscreen .cluster-3d-stage {
       grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: minmax(280px, 1fr) auto;
+      grid-template-rows: minmax(260px, 1fr) auto;
       min-height: 0;
     }
 
@@ -808,13 +540,12 @@ const fr = locale === 'fr';
     .cluster-3d.is-fullscreen .cluster-inspector {
       border-inline-start: 0;
       border-top: 1px solid var(--line);
-      max-height: 38dvh;
+      max-height: 40dvh;
     }
   }
 
   @media (max-width: 600px) {
-    .hud-zoom-group,
-    .dock-btn small {
+    .hud-zoom-group {
       display: none;
     }
 
@@ -824,7 +555,7 @@ const fr = locale === 'fr';
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .hud-btn, .hud-icon-btn, .dock-btn, .cluster-inspector, .cluster-inspector :global(.pod-chip) {
+    .hud-btn, .hud-icon-btn, .dock-btn, .cluster-inspector :global(.pod-chip) {
       transition: none;
     }
   }
